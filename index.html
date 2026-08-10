@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
     <style>
         :root {
             --bg: #FDF6EC;
@@ -29,6 +32,7 @@
             --greentea-light: #EDF7ED;
             --greentea-dark: #1B5E20;
             --cream: #FFF8F0;
+            --danger: #C62828;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -40,30 +44,19 @@
             min-height: 100vh;
         }
         .font-display { font-family: 'Cormorant Garamond', serif; }
-
-        /* === TEXTURE OVERLAY === */
         body::before {
             content: '';
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            opacity: 0.025;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23000000'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
-
-        /* === NAVBAR === */
         .navbar {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            background: rgba(253,246,236,0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid transparent;
-            transition: all 0.4s;
+            background: rgba(253,246,236,0.82);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent; transition: all 0.4s;
         }
-        .navbar.scrolled {
-            border-bottom-color: var(--border);
-            box-shadow: 0 1px 30px rgba(26,46,26,0.04);
-        }
-
-        /* === HERO === */
+        .navbar.scrolled { border-bottom-color: var(--border); box-shadow: 0 1px 30px rgba(26,46,26,0.04); }
         .hero {
             min-height: 100vh;
             background:
@@ -73,86 +66,39 @@
                 linear-gradient(175deg, var(--cream) 0%, var(--bg) 40%, var(--bg-deep) 100%);
             position: relative; overflow: hidden;
         }
-
-        /* === GARIS DEKORATIF === */
-        .deco-line {
-            position: absolute; width: 1px; opacity: 0.08;
-            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
-        }
-
-        /* === HERO BLOB === */
-        .hero-blob {
-            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.2;
-            animation: blobFloat 10s ease-in-out infinite alternate;
-        }
-        @keyframes blobFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(20px, -15px) scale(1.08); }
-        }
-
-        /* === DAUN TEH MENGAMBANG === */
-        .tea-leaf {
-            position: absolute; border-radius: 0 50% 50% 50%; opacity: 0;
-            animation: leafFloat linear infinite;
-        }
+        .deco-line { position: absolute; width: 1px; opacity: 0.06; background: linear-gradient(to bottom, transparent, var(--accent), transparent); }
+        .hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; animation: blobFloat 10s ease-in-out infinite alternate; }
+        @keyframes blobFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(20px,-15px) scale(1.08); } }
+        .tea-leaf { position: absolute; border-radius: 0 50% 50% 50%; opacity: 0; animation: leafFloat linear infinite; }
         @keyframes leafFloat {
             0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0; }
-            8% { opacity: 0.4; }
-            85% { opacity: 0.2; }
+            8% { opacity: 0.35; } 85% { opacity: 0.15; }
             100% { transform: translateY(-10vh) rotate(400deg) scale(1); opacity: 0; }
         }
-
-        /* === UAP TEH === */
-        .steam-line {
-            animation: steamRise 3s ease-in-out infinite;
-            transform-origin: bottom center;
-        }
+        .steam-line { animation: steamRise 3s ease-in-out infinite; transform-origin: bottom center; }
         @keyframes steamRise {
-            0% { transform: translateY(0) scaleX(1); opacity: 0.4; }
-            50% { transform: translateY(-20px) scaleX(1.4); opacity: 0.15; }
+            0% { transform: translateY(0) scaleX(1); opacity: 0.35; }
+            50% { transform: translateY(-20px) scaleX(1.4); opacity: 0.12; }
             100% { transform: translateY(-40px) scaleX(0.6); opacity: 0; }
         }
-
-        /* === MENU CARD === */
         .menu-card {
-            background: var(--card);
-            border-radius: 28px;
-            overflow: hidden;
-            border: 1px solid var(--border);
+            background: var(--card); border-radius: 28px; overflow: hidden;
+            border: 1px solid var(--border); cursor: pointer;
             transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s;
-            cursor: pointer;
-            opacity: 0; transform: translateY(50px);
-            position: relative;
+            opacity: 0; transform: translateY(50px); position: relative;
         }
-        .menu-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            opacity: 0; transition: opacity 0.4s;
-        }
+        .menu-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: 0; transition: opacity 0.4s; }
         .menu-card.thaitea-card::before { background: linear-gradient(90deg, var(--thaitea), var(--gold)); }
         .menu-card.greentea-card::before { background: linear-gradient(90deg, var(--greentea), #66BB6A); }
         .menu-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.23,1,0.32,1); }
-        .menu-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 24px 60px rgba(26,46,26,0.08), 0 8px 20px rgba(200,155,30,0.06);
-        }
+        .menu-card:hover { transform: translateY(-10px); box-shadow: 0 24px 60px rgba(26,46,26,0.08), 0 8px 20px rgba(200,155,30,0.06); }
         .menu-card:hover::before { opacity: 1; }
-
-        .menu-card-visual {
-            height: 240px; position: relative; overflow: hidden;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .menu-card-visual::after {
-            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
-            background: linear-gradient(transparent, white);
-        }
+        .menu-card-visual { height: 240px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .menu-card-visual::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(transparent, white); }
         .cup-shadow { filter: drop-shadow(0 12px 28px rgba(0,0,0,0.12)); }
-
-        /* === SIZE OPTION === */
         .size-option {
-            border: 1.5px solid var(--border);
-            border-radius: 18px; padding: 18px 20px;
-            cursor: pointer; transition: all 0.35s;
-            background: var(--card); position: relative; overflow: hidden;
+            border: 1.5px solid var(--border); border-radius: 18px; padding: 18px 20px;
+            cursor: pointer; transition: all 0.35s; background: var(--card); position: relative; overflow: hidden;
         }
         .size-option::after {
             content: ''; position: absolute; top: 0; right: 0; width: 40px; height: 40px;
@@ -161,228 +107,159 @@
         .size-option.thaitea-opt::after { background: var(--thaitea-light); }
         .size-option.greentea-opt::after { background: var(--greentea-light); }
         .size-option:hover { border-color: var(--accent); }
-        .size-option.selected {
-            border-color: var(--accent);
-            box-shadow: 0 4px 20px rgba(200,155,30,0.12);
-        }
+        .size-option.selected { border-color: var(--accent); box-shadow: 0 4px 20px rgba(200,155,30,0.12); }
         .size-option.selected::after { opacity: 1; }
         .size-check {
             width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border);
             display: flex; align-items: center; justify-content: center;
             transition: all 0.3s; font-size: 11px; color: white;
         }
-        .size-option.selected .size-check {
-            border-color: var(--accent); background: var(--accent);
-        }
-
-        /* === MODAL OVERLAY === */
+        .size-option.selected .size-check { border-color: var(--accent); background: var(--accent); }
         .modal-overlay {
-            position: fixed; inset: 0; z-index: 200;
-            background: rgba(26,46,26,0.4);
-            backdrop-filter: blur(6px);
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.35s;
+            position: fixed; inset: 0; z-index: 200; background: rgba(26,46,26,0.4);
+            backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.35s;
         }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
         .modal-content {
-            background: var(--card);
-            border-radius: 28px;
-            max-width: 460px; width: 92%;
+            background: var(--card); border-radius: 28px; max-width: 460px; width: 92%;
             max-height: 90vh; overflow-y: auto;
             transform: translateY(30px) scale(0.96);
             transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
             box-shadow: 0 32px 100px rgba(26,46,26,0.15);
         }
-        .modal-overlay.active .modal-content {
-            transform: translateY(0) scale(1);
-        }
-
-        /* === CART PANEL === */
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
         .cart-panel {
-            position: fixed; top: 0; right: 0; bottom: 0; z-index: 150;
-            width: 420px; max-width: 100vw;
-            background: var(--card);
-            box-shadow: -10px 0 50px rgba(26,46,26,0.08);
-            transform: translateX(100%);
-            transition: transform 0.45s cubic-bezier(0.23,1,0.32,1);
+            position: fixed; top: 0; right: 0; bottom: 0; z-index: 150; width: 420px; max-width: 100vw;
+            background: var(--card); box-shadow: -10px 0 50px rgba(26,46,26,0.08);
+            transform: translateX(100%); transition: transform 0.45s cubic-bezier(0.23,1,0.32,1);
             display: flex; flex-direction: column;
         }
         .cart-panel.open { transform: translateX(0); }
-        .cart-backdrop {
-            position: fixed; inset: 0; z-index: 140;
-            background: rgba(26,46,26,0.25);
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.35s;
-        }
+        .cart-backdrop { position: fixed; inset: 0; z-index: 140; background: rgba(26,46,26,0.25); opacity: 0; pointer-events: none; transition: opacity 0.35s; }
         .cart-backdrop.open { opacity: 1; pointer-events: auto; }
-
-        /* === TOMBOL === */
         .btn-primary {
             background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-            color: white; border: none; border-radius: 16px;
-            padding: 15px 30px; font-weight: 600;
-            font-size: 15px; cursor: pointer;
-            transition: all 0.35s; position: relative; overflow: hidden;
-            font-family: 'Poppins', sans-serif;
-            letter-spacing: 0.3px;
+            color: white; border: none; border-radius: 16px; padding: 15px 30px;
+            font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.35s;
+            position: relative; overflow: hidden; font-family: 'Poppins', sans-serif; letter-spacing: 0.3px;
         }
-        .btn-primary::before {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
-            opacity: 0; transition: opacity 0.3s;
-        }
+        .btn-primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent); opacity: 0; transition: opacity 0.3s; }
         .btn-primary:hover::before { opacity: 1; }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,155,30,0.3); }
         .btn-primary:active { transform: translateY(0); }
-
         .btn-outline {
-            background: transparent; color: var(--accent);
-            border: 1.5px solid var(--accent); border-radius: 16px;
-            padding: 13px 26px; font-weight: 600;
-            font-size: 15px; cursor: pointer;
-            transition: all 0.3s; font-family: 'Poppins', sans-serif;
+            background: transparent; color: var(--accent); border: 1.5px solid var(--accent);
+            border-radius: 16px; padding: 13px 26px; font-weight: 600; font-size: 15px;
+            cursor: pointer; transition: all 0.3s; font-family: 'Poppins', sans-serif;
         }
         .btn-outline:hover { background: var(--accent-light); }
-
-        /* === FAB CART === */
         .cart-fab {
-            position: fixed; bottom: 28px; right: 28px; z-index: 90;
-            width: 62px; height: 62px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            position: fixed; bottom: 28px; right: 28px; z-index: 90; width: 62px; height: 62px;
+            border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-hover));
             color: white; border: none; cursor: pointer;
             box-shadow: 0 8px 30px rgba(200,155,30,0.3);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 22px; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center; font-size: 22px; transition: all 0.3s;
         }
         .cart-fab:hover { transform: scale(1.08); box-shadow: 0 10px 36px rgba(200,155,30,0.4); }
         .cart-fab-badge {
-            position: absolute; top: -3px; right: -3px;
-            background: var(--greentea-dark); color: white;
-            min-width: 22px; height: 22px; border-radius: 11px;
-            font-size: 11px; font-weight: 700;
+            position: absolute; top: -3px; right: -3px; background: var(--greentea-dark); color: white;
+            min-width: 22px; height: 22px; border-radius: 11px; font-size: 11px; font-weight: 700;
             display: flex; align-items: center; justify-content: center;
-            border: 2.5px solid var(--card);
-            transform: scale(0); transition: transform 0.35s cubic-bezier(0.68,-0.55,0.27,1.55);
-            padding: 0 4px;
+            border: 2.5px solid var(--card); transform: scale(0);
+            transition: transform 0.35s cubic-bezier(0.68,-0.55,0.27,1.55); padding: 0 4px;
         }
         .cart-fab-badge.show { transform: scale(1); }
-
-        /* === TOAST === */
         .toast-container { position: fixed; top: 84px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 10px; }
         .toast {
-            background: var(--fg); color: var(--cream);
-            padding: 16px 22px; border-radius: 16px;
-            font-size: 13px; font-weight: 500;
-            box-shadow: 0 10px 40px rgba(26,46,26,0.2);
+            background: var(--fg); color: var(--cream); padding: 16px 22px; border-radius: 16px;
+            font-size: 13px; font-weight: 500; box-shadow: 0 10px 40px rgba(26,46,26,0.2);
             transform: translateX(130%); transition: transform 0.45s cubic-bezier(0.23,1,0.32,1);
-            display: flex; align-items: center; gap: 10px;
-            max-width: 320px; border-left: 3px solid var(--accent);
+            display: flex; align-items: center; gap: 10px; max-width: 340px; border-left: 3px solid var(--accent);
         }
         .toast.show { transform: translateX(0); }
-
-        /* === QUANTITY CONTROL === */
         .qty-btn {
-            width: 38px; height: 38px; border-radius: 12px;
-            border: 1.5px solid var(--border); background: var(--card);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 16px; font-weight: 700;
-            color: var(--fg); transition: all 0.25s;
-            font-family: 'Poppins', sans-serif;
+            width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid var(--border);
+            background: var(--card); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 16px; font-weight: 700; color: var(--fg);
+            transition: all 0.25s; font-family: 'Poppins', sans-serif;
         }
         .qty-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
-
-        /* === INPUT === */
         .form-input {
-            width: 100%; padding: 15px 18px;
-            border: 1.5px solid var(--border); border-radius: 16px;
-            font-family: 'Poppins', sans-serif; font-size: 14px;
-            background: var(--bg); color: var(--fg);
-            transition: all 0.3s; outline: none;
+            width: 100%; padding: 15px 18px; border: 1.5px solid var(--border); border-radius: 16px;
+            font-family: 'Poppins', sans-serif; font-size: 14px; background: var(--bg);
+            color: var(--fg); transition: all 0.3s; outline: none;
         }
         .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,155,30,0.1); }
         .form-input::placeholder { color: var(--muted); opacity: 0.5; }
-
-        /* === STATUS BADGE === */
         .status-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 6px 16px; border-radius: 24px;
-            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px;
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px;
+            border-radius: 24px; font-size: 11px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.8px;
         }
         .status-pending { background: var(--gold-light); color: var(--thaitea-dark); }
         .status-preparing { background: var(--greentea-light); color: var(--greentea-dark); }
         .status-done { background: #E8F5E9; color: #1B5E20; }
-
-        /* === FULL VIEW === */
-        .full-view {
-            position: fixed; inset: 0; z-index: 500;
-            background: var(--bg); overflow-y: auto;
-            display: none;
-        }
+        .full-view { position: fixed; inset: 0; z-index: 500; background: var(--bg); overflow-y: auto; display: none; }
         .full-view.active { display: block; }
-
-        /* === SUCCESS ANIMATION === */
         .success-circle {
             width: 110px; height: 110px; border-radius: 50%;
             background: linear-gradient(135deg, var(--greentea), #4CAF50);
             display: flex; align-items: center; justify-content: center;
-            color: white; font-size: 44px;
-            animation: successPop 0.6s cubic-bezier(0.68,-0.55,0.27,1.55);
+            color: white; font-size: 44px; animation: successPop 0.6s cubic-bezier(0.68,-0.55,0.27,1.55);
             box-shadow: 0 12px 40px rgba(46,125,50,0.25);
         }
-        @keyframes successPop {
-            0% { transform: scale(0); }
-            100% { transform: scale(1); }
-        }
-
-        /* === PIN DOTS === */
-        .pin-dot {
-            width: 18px; height: 18px; border-radius: 50%;
-            border: 2px solid var(--accent); transition: all 0.25s;
-        }
+        @keyframes successPop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        .pin-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--accent); transition: all 0.25s; }
         .pin-dot.filled { background: var(--accent); transform: scale(1.1); }
-
-        /* === SCROLL REVEAL === */
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.23,1,0.32,1); }
         .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* === DIVIDER ELEGAN === */
-        .elegant-divider {
-            display: flex; align-items: center; gap: 16px;
-            color: var(--border);
+        .elegant-divider { display: flex; align-items: center; gap: 16px; color: var(--border); }
+        .elegant-divider::before, .elegant-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+        @keyframes newOrderPulse {
+            0% { box-shadow: 0 0 0 0 rgba(200,155,30,0.35); }
+            70% { box-shadow: 0 0 0 14px rgba(200,155,30,0); }
+            100% { box-shadow: 0 0 0 0 rgba(200,155,30,0); }
         }
-        .elegant-divider::before, .elegant-divider::after {
-            content: ''; flex: 1; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        .order-new { animation: newOrderPulse 1.2s ease-out 2; }
+        .live-dot {
+            width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+            animation: livePulse 2s ease-in-out infinite;
         }
-
-        /* === HARGA TAG === */
-        .price-tag {
-            display: inline-flex; align-items: baseline; gap: 2px;
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
         }
-        .price-tag .currency { font-size: 0.7em; font-weight: 500; opacity: 0.8; }
-        .price-tag .amount { font-weight: 700; }
-        .price-tag .suffix { font-size: 0.75em; font-weight: 600; opacity: 0.7; }
-
-        /* === RESPONSIVE === */
+        .setup-banner {
+            background: linear-gradient(135deg, var(--accent-light), var(--gold-light));
+            border: 1px solid rgba(200,155,30,0.15); border-radius: 20px;
+            padding: 24px; margin-bottom: 24px;
+        }
+        .setup-step {
+            display: flex; gap: 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.6;
+        }
+        .setup-step-num {
+            width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+            background: var(--accent); color: white; font-size: 11px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .code-block {
+            background: var(--fg); color: var(--cream); padding: 12px 16px;
+            border-radius: 12px; font-family: 'Courier New', monospace; font-size: 11px;
+            overflow-x: auto; white-space: pre; margin: 8px 0; line-height: 1.6;
+        }
         @media (max-width: 640px) {
             .cart-panel { width: 100vw; }
             .menu-card-visual { height: 200px; }
             .hero-title { font-size: 4rem !important; }
         }
-
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
-
         @media print {
             .navbar, .cart-fab, .cart-panel, .cart-backdrop, .modal-overlay, footer { display: none !important; }
             .full-view { position: static; }
         }
-
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
@@ -391,7 +268,7 @@
 </head>
 <body>
 
-    <!-- ============ NAVBAR ============ -->
+    <!-- NAVBAR -->
     <nav class="navbar" id="navbar" role="navigation" aria-label="Navigasi utama">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 no-underline" onclick="goHome()">
@@ -402,9 +279,7 @@
                 </div>
             </a>
             <div class="flex items-center gap-2">
-                <a href="#menu" class="hidden sm:inline-flex items-center gap-2 text-sm font-medium no-underline px-4 py-2 rounded-xl" style="color:var(--muted);transition:all 0.25s;" onmouseover="this.style.color='var(--accent)';this.style.background='var(--accent-light)'" onmouseout="this.style.color='var(--muted)';this.style.background='transparent'">
-                    <i class="fas fa-mug-hot text-xs"></i> Menu
-                </a>
+                <a href="#menu" class="hidden sm:inline-flex items-center gap-2 text-sm font-medium no-underline px-4 py-2 rounded-xl" style="color:var(--muted);transition:all 0.25s;" onmouseover="this.style.color='var(--accent)';this.style.background='var(--accent-light)'" onmouseout="this.style.color='var(--muted)';this.style.background='transparent'"><i class="fas fa-mug-hot text-xs"></i> Menu</a>
                 <button onclick="openCart()" class="relative w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg-deep);border:1px solid var(--border);cursor:pointer;color:var(--fg);transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'" aria-label="Buka keranjang">
                     <i class="fas fa-shopping-bag text-sm"></i>
                     <span id="navCartBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 rounded-full text-white text-[10px] font-bold flex items-center justify-center px-1" style="background:var(--greentea-dark);display:none;border:2px solid var(--bg);">0</span>
@@ -413,72 +288,43 @@
         </div>
     </nav>
 
-    <!-- ============ HALAMAN UTAMA ============ -->
+    <!-- HALAMAN UTAMA -->
     <main id="mainPage">
-
         <!-- HERO -->
         <section class="hero flex items-center justify-center pt-16" id="hero" aria-label="Hero">
-            <!-- Garis dekoratif -->
             <div class="deco-line" style="height:30%;top:10%;left:15%;"></div>
             <div class="deco-line" style="height:25%;top:25%;right:20%;"></div>
             <div class="deco-line" style="height:35%;bottom:10%;left:70%;"></div>
-
-            <!-- Blob dekoratif -->
-            <div class="hero-blob" style="width:350px;height:350px;background:rgba(200,155,30,0.12);top:5%;left:-8%;animation-delay:0s;"></div>
+            <div class="hero-blob" style="width:350px;height:350px;background:rgba(200,155,30,0.12);top:5%;left:-8%;"></div>
             <div class="hero-blob" style="width:250px;height:250px;background:rgba(46,125,50,0.08);bottom:10%;right:-5%;animation-delay:4s;"></div>
             <div class="hero-blob" style="width:180px;height:180px;background:rgba(200,155,30,0.07);top:55%;left:35%;animation-delay:7s;"></div>
-
-            <!-- Daun teh mengambang -->
             <div id="leafContainer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
-
             <div class="relative z-10 text-center px-5 max-w-3xl mx-auto">
-                <!-- Ilustrasi cangkir teh SVG -->
                 <div class="flex justify-center mb-10">
                     <svg viewBox="0 0 220 200" width="200" height="180" class="cup-shadow" aria-hidden="true">
-                        <!-- Piring -->
                         <ellipse cx="105" cy="180" rx="85" ry="16" fill="var(--bg-deep)" stroke="var(--border)" stroke-width="1"/>
-                        <!-- Badan cangkir -->
                         <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="var(--cream)" stroke="var(--border)" stroke-width="1.5"/>
-                        <!-- Gagang -->
                         <path d="M148 96 Q185 96 185 130 Q185 162 148 162" fill="none" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
-                        <!-- Teh -->
                         <path d="M53 90 L61 158 Q78 176 125 176 L145 158 Q153 90 145 90 Z" fill="url(#teaGradHero)" opacity="0.82"/>
-                        <!-- Efek cream atas -->
                         <ellipse cx="100" cy="93" rx="42" ry="7" fill="rgba(255,255,255,0.35)"/>
-                        <!-- Garis cream di tengah -->
                         <path d="M65 130 Q100 125 140 132" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none" stroke-linecap="round"/>
-                        <!-- Uap -->
                         <path class="steam-line" d="M82 64 Q76 42 82 20" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.25"/>
                         <path class="steam-line" d="M105 58 Q99 36 105 14" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.2" style="animation-delay:0.5s"/>
                         <path class="steam-line" d="M128 64 Q122 42 128 20" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.25" style="animation-delay:1s"/>
-                        <defs>
-                            <linearGradient id="teaGradHero" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="var(--thaitea)"/>
-                                <stop offset="100%" stop-color="var(--thaitea-dark)"/>
-                            </linearGradient>
-                        </defs>
+                        <defs><linearGradient id="teaGradHero" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--thaitea)"/><stop offset="100%" stop-color="var(--thaitea-dark)"/></linearGradient></defs>
                     </svg>
                 </div>
-
-                <!-- Label kecil -->
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);">
                     <div class="w-2 h-2 rounded-full" style="background:var(--accent);"></div>
                     <span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--thaitea-dark);">Premium Tea Drink</span>
                 </div>
-
                 <h1 class="font-display font-bold hero-title" style="font-size:5.5rem;line-height:0.95;color:var(--fg);letter-spacing:-1px;">EsKa</h1>
                 <p class="mt-5 text-lg sm:text-xl font-light tracking-wide" style="color:var(--muted);line-height:1.6;">Rasanya Creamy Kental<br class="sm:hidden"> Dan Authentic</p>
                 <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center items-center">
-                    <a href="#menu" class="btn-primary inline-flex items-center gap-2.5" style="text-decoration:none;">
-                        <i class="fas fa-mug-hot text-sm"></i> Lihat Menu
-                    </a>
-                    <button onclick="sharePage()" class="btn-outline inline-flex items-center gap-2.5">
-                        <i class="fas fa-share-nodes text-sm"></i> Share EsKa
-                    </button>
+                    <a href="#menu" class="btn-primary inline-flex items-center gap-2.5" style="text-decoration:none;"><i class="fas fa-mug-hot text-sm"></i> Lihat Menu</a>
+                    <button onclick="sharePage()" class="btn-outline inline-flex items-center gap-2.5"><i class="fas fa-share-nodes text-sm"></i> Share EsKa</button>
                 </div>
-                <div class="mt-20 animate-bounce" style="color:var(--border);">
-                    <i class="fas fa-chevron-down"></i>
-                </div>
+                <div class="mt-20 animate-bounce" style="color:var(--border);"><i class="fas fa-chevron-down"></i></div>
             </div>
         </section>
 
@@ -486,9 +332,7 @@
         <section id="menu" class="py-24 sm:py-32 px-5 sm:px-8" aria-label="Daftar Menu">
             <div class="max-w-4xl mx-auto">
                 <div class="text-center mb-16 reveal">
-                    <div class="elegant-divider mb-6">
-                        <i class="fas fa-diamond text-[8px]" style="color:var(--accent);"></i>
-                    </div>
+                    <div class="elegant-divider mb-6"><i class="fas fa-diamond text-[8px]" style="color:var(--accent);"></i></div>
                     <h2 class="font-display text-4xl sm:text-5xl font-bold" style="color:var(--fg);">Menu Kami</h2>
                     <p class="mt-4 text-sm leading-relaxed" style="color:var(--muted);max-width:420px;margin-left:auto;margin-right:auto;">Dua varian rasa istimewa, disajikan dengan bahan pilihan untuk pengalaman minum teh terbaik.</p>
                 </div>
@@ -496,31 +340,23 @@
             </div>
         </section>
 
-        <!-- INFO SECTION -->
+        <!-- INFO -->
         <section class="py-20 px-5 sm:px-8 reveal" aria-label="Informasi">
             <div class="max-w-4xl mx-auto">
-                <div class="elegant-divider mb-12">
-                    <span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--muted);">Kenapa EsKa</span>
-                </div>
+                <div class="elegant-divider mb-12"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--muted);">Kenapa EsKa</span></div>
                 <div class="grid sm:grid-cols-3 gap-5">
                     <div class="text-center p-7 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--accent-light);">
-                            <i class="fas fa-leaf text-lg" style="color:var(--accent);"></i>
-                        </div>
+                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--accent-light);"><i class="fas fa-leaf text-lg" style="color:var(--accent);"></i></div>
                         <h3 class="font-semibold mb-2 text-sm">Bahan Premium</h3>
                         <p class="text-xs leading-relaxed" style="color:var(--muted);">Teh asli pilihan dari petani terbaik, tanpa bahan pengawet</p>
                     </div>
                     <div class="text-center p-7 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--greentea-light);">
-                            <i class="fas fa-droplet text-lg" style="color:var(--greentea);"></i>
-                        </div>
+                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--greentea-light);"><i class="fas fa-droplet text-lg" style="color:var(--greentea);"></i></div>
                         <h3 class="font-semibold mb-2 text-sm">Creamy Kental</h3>
                         <p class="text-xs leading-relaxed" style="color:var(--muted);">Susu kental berkualitas tinggi dengan tekstur yang sempurna</p>
                     </div>
                     <div class="text-center p-7 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--gold-light);">
-                            <i class="fas fa-certificate text-lg" style="color:var(--thaitea-dark);"></i>
-                        </div>
+                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--gold-light);"><i class="fas fa-certificate text-lg" style="color:var(--thaitea-dark);"></i></div>
                         <h3 class="font-semibold mb-2 text-sm">Rasa Authentic</h3>
                         <p class="text-xs leading-relaxed" style="color:var(--muted);">Resep asli yang telah teruji dan dijamin keasliannya</p>
                     </div>
@@ -529,210 +365,190 @@
         </section>
     </main>
 
-    <!-- ============ FOOTER ============ -->
+    <!-- FOOTER -->
     <footer id="mainFooter" class="py-12 px-5 sm:px-8" style="background:var(--fg);color:rgba(253,246,236,0.5);">
         <div class="max-w-4xl mx-auto text-center">
-            <div class="elegant-divider mb-8" style="color:rgba(253,246,236,0.15);">
-                <i class="fas fa-diamond text-[6px]" style="color:var(--accent);"></i>
-            </div>
+            <div class="elegant-divider mb-8" style="color:rgba(253,246,236,0.15);"><i class="fas fa-diamond text-[6px]" style="color:var(--accent);"></i></div>
             <div class="font-display text-3xl font-bold mb-2" style="color:var(--cream);">EsKa</div>
             <p class="text-sm mb-6" style="color:rgba(253,246,236,0.4);">Rasanya Creamy Kental Dan Authentic</p>
             <div class="flex justify-center gap-3 mb-8">
-                <a href="#" onclick="sharePage();return false;" class="w-10 h-10 rounded-full flex items-center justify-center transition-all" style="background:rgba(253,246,236,0.06);color:rgba(253,246,236,0.5);" onmouseover="this.style.background='rgba(200,155,30,0.2)';this.style.color='var(--accent)'" onmouseout="this.style.background='rgba(253,246,236,0.06)';this.style.color='rgba(253,246,236,0.5)'" aria-label="Share">
-                    <i class="fas fa-share-nodes text-sm"></i>
-                </a>
-                <a href="#" onclick="openDashboard();return false;" class="w-10 h-10 rounded-full flex items-center justify-center transition-all" style="background:rgba(253,246,236,0.06);color:rgba(253,246,236,0.5);" onmouseover="this.style.background='rgba(200,155,30,0.2)';this.style.color='var(--accent)'" onmouseout="this.style.background='rgba(253,246,236,0.06)';this.style.color='rgba(253,246,236,0.5)'" aria-label="Dashboard">
-                    <i class="fas fa-lock text-sm"></i>
-                </a>
+                <a href="#" onclick="sharePage();return false;" class="w-10 h-10 rounded-full flex items-center justify-center transition-all" style="background:rgba(253,246,236,0.06);color:rgba(253,246,236,0.5);" onmouseover="this.style.background='rgba(200,155,30,0.2)';this.style.color='var(--accent)'" onmouseout="this.style.background='rgba(253,246,236,0.06)';this.style.color='rgba(253,246,236,0.5)'" aria-label="Share"><i class="fas fa-share-nodes text-sm"></i></a>
+                <a href="#" onclick="openDashboard();return false;" class="w-10 h-10 rounded-full flex items-center justify-center transition-all" style="background:rgba(253,246,236,0.06);color:rgba(253,246,236,0.5);" onmouseover="this.style.background='rgba(200,155,30,0.2)';this.style.color='var(--accent)'" onmouseout="this.style.background='rgba(253,246,236,0.06)';this.style.color='rgba(253,246,236,0.5)'" aria-label="Dashboard"><i class="fas fa-lock text-sm"></i></a>
             </div>
             <p class="text-xs" style="opacity:0.3;">&copy; 2025 EsKa. Semua hak dilindungi.</p>
         </div>
     </footer>
 
-    <!-- ============ MODAL PILIH UKURAN ============ -->
-    <div class="modal-overlay" id="sizeModal" role="dialog" aria-modal="true" aria-label="Pilih ukuran minuman">
+    <!-- MODAL PILIH UKURAN -->
+    <div class="modal-overlay" id="sizeModal" role="dialog" aria-modal="true">
         <div class="modal-content p-7 sm:p-8">
             <div class="flex items-center justify-between mb-6">
-                <h3 class="font-display text-2xl font-bold" id="sizeModalTitle">Pilih Ukuran</h3>
-                <button onclick="closeSizeModal()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);font-size:16px;transition:all 0.2s;" onmouseover="this.style.color='var(--fg)'" onmouseout="this.style.color='var(--muted)'" aria-label="Tutup">
-                    <i class="fas fa-xmark"></i>
-                </button>
+                <h3 class="font-display text-2xl font-bold">Pilih Ukuran</h3>
+                <button onclick="closeSizeModal()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
             </div>
             <div class="flex items-center gap-3 mb-7 p-4 rounded-2xl" id="sizeModalDrinkInfo" style="background:var(--bg);border:1px solid var(--border);"></div>
             <div class="space-y-3 mb-6" id="sizeOptions"></div>
             <div class="flex items-center justify-between mb-6 p-4 rounded-2xl" style="background:var(--bg);border:1px solid var(--border);">
                 <span class="font-medium text-sm" style="color:var(--muted);">Jumlah</span>
                 <div class="flex items-center gap-4">
-                    <button class="qty-btn" onclick="changeQty(-1)" aria-label="Kurangi jumlah">-</button>
+                    <button class="qty-btn" onclick="changeQty(-1)" aria-label="Kurangi">-</button>
                     <span class="font-bold text-lg w-8 text-center" id="sizeQty">1</span>
-                    <button class="qty-btn" onclick="changeQty(1)" aria-label="Tambah jumlah">+</button>
+                    <button class="qty-btn" onclick="changeQty(1)" aria-label="Tambah">+</button>
                 </div>
             </div>
             <div class="flex items-center justify-between mb-7 p-4 rounded-2xl" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.12);">
                 <span class="font-medium text-sm" style="color:var(--thaitea-dark);">Subtotal</span>
                 <span class="font-bold text-xl" style="color:var(--accent);" id="sizeSubtotal">Rp 0</span>
             </div>
-            <button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="addToCart()">
-                <i class="fas fa-cart-plus text-sm"></i> Tambah ke Keranjang
-            </button>
+            <button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="addToCart()"><i class="fas fa-cart-plus text-sm"></i> Tambah ke Keranjang</button>
         </div>
     </div>
 
-    <!-- ============ CART BACKDROP ============ -->
+    <!-- CART BACKDROP -->
     <div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
 
-    <!-- ============ CART PANEL ============ -->
-    <aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Keranjang belanja">
+    <!-- CART PANEL -->
+    <aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Keranjang">
         <div class="p-6 flex items-center justify-between" style="border-bottom:1px solid var(--border);">
-            <div>
-                <h3 class="font-display text-xl font-bold">Keranjang</h3>
-                <p class="text-xs" style="color:var(--muted);" id="cartCount">0 item</p>
-            </div>
-            <button onclick="closeCart()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);font-size:16px;" aria-label="Tutup keranjang">
-                <i class="fas fa-xmark"></i>
-            </button>
+            <div><h3 class="font-display text-xl font-bold">Keranjang</h3><p class="text-xs" style="color:var(--muted);" id="cartCount">0 item</p></div>
+            <button onclick="closeCart()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
         </div>
         <div class="flex-1 overflow-y-auto p-6" id="cartItems"></div>
         <div class="p-6" style="border-top:1px solid var(--border);" id="cartFooter"></div>
     </aside>
 
-    <!-- ============ MODAL CHECKOUT ============ -->
-    <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Form checkout">
+    <!-- MODAL CHECKOUT -->
+    <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true">
         <div class="modal-content p-7 sm:p-8">
             <div class="flex items-center justify-between mb-6">
                 <h3 class="font-display text-2xl font-bold">Checkout</h3>
-                <button onclick="closeCheckout()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);font-size:16px;" aria-label="Tutup">
-                    <i class="fas fa-xmark"></i>
-                </button>
+                <button onclick="closeCheckout()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
             </div>
             <form id="checkoutForm" onsubmit="submitOrder(event)" novalidate>
                 <div class="space-y-4 mb-6">
-                    <div>
-                        <label class="block text-sm font-medium mb-2" for="custName">Nama Lengkap</label>
-                        <input type="text" id="custName" class="form-input" placeholder="Masukkan nama Anda" required>
-                        <p class="text-xs mt-1.5 hidden" style="color:#C62828;" id="errName">Nama wajib diisi</p>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium mb-2" for="custPhone">No. WhatsApp</label>
-                        <input type="tel" id="custPhone" class="form-input" placeholder="08xxxxxxxxxx" required>
-                        <p class="text-xs mt-1.5 hidden" style="color:#C62828;" id="errPhone">Nomor HP wajib diisi</p>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium mb-2" for="custAddress">Alamat Pengiriman</label>
-                        <textarea id="custAddress" class="form-input" rows="3" placeholder="Tulis alamat lengkap Anda" required style="resize:vertical;"></textarea>
-                        <p class="text-xs mt-1.5 hidden" style="color:#C62828;" id="errAddress">Alamat wajib diisi</p>
-                    </div>
+                    <div><label class="block text-sm font-medium mb-2" for="custName">Nama Lengkap</label><input type="text" id="custName" class="form-input" placeholder="Masukkan nama Anda" required><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errName">Nama wajib diisi</p></div>
+                    <div><label class="block text-sm font-medium mb-2" for="custPhone">No. WhatsApp</label><input type="tel" id="custPhone" class="form-input" placeholder="08xxxxxxxxxx" required><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errPhone">Nomor HP wajib diisi</p></div>
+                    <div><label class="block text-sm font-medium mb-2" for="custAddress">Alamat Pengiriman</label><textarea id="custAddress" class="form-input" rows="3" placeholder="Tulis alamat lengkap Anda" required style="resize:vertical;"></textarea><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errAddress">Alamat wajib diisi</p></div>
                 </div>
                 <div class="p-5 rounded-2xl mb-6" style="background:var(--bg);border:1px solid var(--border);">
                     <p class="text-xs font-semibold uppercase tracking-wider mb-3" style="color:var(--muted);">Ringkasan Pesanan</p>
                     <div id="checkoutSummary"></div>
-                    <div class="flex items-center justify-between mt-4 pt-4" style="border-top:1px dashed var(--border);">
-                        <span class="font-bold text-sm">Total</span>
-                        <span class="font-bold text-xl" style="color:var(--accent);" id="checkoutTotal">Rp 0</span>
-                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-4" style="border-top:1px dashed var(--border);"><span class="font-bold text-sm">Total</span><span class="font-bold text-xl" style="color:var(--accent);" id="checkoutTotal">Rp 0</span></div>
                 </div>
-                <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2.5">
-                    <i class="fas fa-check text-sm"></i> Konfirmasi Pesanan
-                </button>
+                <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2.5"><i class="fas fa-check text-sm"></i> Konfirmasi Pesanan</button>
             </form>
         </div>
     </div>
 
-    <!-- ============ MODAL KONFIRMASI ============ -->
-    <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-label="Pesanan berhasil">
+    <!-- MODAL KONFIRMASI -->
+    <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true">
         <div class="modal-content p-8 text-center">
-            <div class="flex justify-center mb-6">
-                <div class="success-circle"><i class="fas fa-check"></i></div>
-            </div>
+            <div class="flex justify-center mb-6"><div class="success-circle"><i class="fas fa-check"></i></div></div>
             <h3 class="font-display text-2xl font-bold mb-2">Pesanan Berhasil</h3>
             <p class="text-xs font-medium uppercase tracking-wider mb-1" style="color:var(--muted);">Nomor Pesanan</p>
             <p class="text-2xl font-bold mb-6" style="color:var(--accent);" id="confirmOrderId">ESK-000001</p>
             <div class="text-left p-5 rounded-2xl mb-6" style="background:var(--bg);border:1px solid var(--border);" id="confirmDetails"></div>
             <div class="flex flex-col gap-3">
-                <button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="shareOrder()">
-                    <i class="fas fa-share-nodes text-sm"></i> Share Pesanan
-                </button>
+                <button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="shareOrder()"><i class="fas fa-share-nodes text-sm"></i> Share Pesanan</button>
                 <button class="btn-outline w-full" onclick="goHome()">Kembali ke Menu</button>
             </div>
         </div>
     </div>
 
-    <!-- ============ MODAL PIN DASHBOARD ============ -->
-    <div class="modal-overlay" id="pinModal" role="dialog" aria-modal="true" aria-label="Masukkan PIN">
+    <!-- MODAL PIN -->
+    <div class="modal-overlay" id="pinModal" role="dialog" aria-modal="true">
         <div class="modal-content p-8 text-center">
-            <div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);">
-                <i class="fas fa-lock text-xl" style="color:var(--accent);"></i>
-            </div>
+            <div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);"><i class="fas fa-lock text-xl" style="color:var(--accent);"></i></div>
             <h3 class="font-display text-2xl font-bold mb-2">Dashboard Pemilik</h3>
             <p class="text-sm mb-7" style="color:var(--muted);">Masukkan PIN untuk mengakses pesanan</p>
-            <div class="flex justify-center gap-4 mb-6" id="pinDots">
-                <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-            </div>
+            <div class="flex justify-center gap-4 mb-6" id="pinDots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
             <input type="password" id="pinInput" class="form-input text-center text-2xl tracking-[1em] mb-2" maxlength="4" style="letter-spacing:1em;" oninput="handlePinInput(this)" aria-label="Masukkan 4 digit PIN">
             <p class="text-xs mb-5" style="color:var(--muted);opacity:0.6;">PIN default: 1234</p>
-            <p class="text-xs hidden mb-3" style="color:#C62828;" id="pinError">PIN salah, coba lagi</p>
+            <p class="text-xs hidden mb-3" style="color:var(--danger);" id="pinError">PIN salah, coba lagi</p>
             <button class="btn-outline w-full" onclick="closePinModal()">Batal</button>
         </div>
     </div>
 
-    <!-- ============ FULL VIEW: DASHBOARD ============ -->
+    <!-- FULL VIEW: DASHBOARD -->
     <div class="full-view" id="dashboardView">
         <nav class="navbar scrolled" style="position:sticky;">
             <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <button onclick="closeDashboard()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--fg);" aria-label="Kembali">
-                        <i class="fas fa-arrow-left text-sm"></i>
-                    </button>
+                    <button onclick="closeDashboard()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--fg);" aria-label="Kembali"><i class="fas fa-arrow-left text-sm"></i></button>
                     <span class="font-display text-lg font-bold">Dashboard Pesanan</span>
+                    <span id="liveIndicator" class="hidden items-center gap-1.5 ml-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:var(--greentea-light);color:var(--greentea-dark);">
+                        <span class="live-dot" style="background:var(--greentea);"></span> Live
+                    </span>
+                    <span id="offlineIndicator" class="hidden items-center gap-1.5 ml-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:var(--bg-deep);color:var(--muted);">
+                        <i class="fas fa-database text-[8px]"></i> Lokal
+                    </span>
                 </div>
-                <button onclick="clearAllOrders()" class="text-xs font-medium px-4 py-2.5 rounded-xl" style="background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--muted);font-family:'Poppins',sans-serif;transition:all 0.2s;" onmouseover="this.style.borderColor='#C62828';this.style.color='#C62828'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
-                    <i class="fas fa-trash-can mr-1"></i> Hapus Semua
-                </button>
+                <button onclick="clearAllOrders()" class="text-xs font-medium px-4 py-2.5 rounded-xl" style="background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--muted);font-family:'Poppins',sans-serif;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--danger)';this.style.color='var(--danger)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'"><i class="fas fa-trash-can mr-1"></i> Hapus Semua</button>
             </div>
         </nav>
         <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8" id="dashboardContent"></div>
     </div>
 
-    <!-- ============ FULL VIEW: SHARED ORDER ============ -->
+    <!-- FULL VIEW: SHARED ORDER -->
     <div class="full-view" id="sharedOrderView">
         <nav class="navbar scrolled" style="position:sticky;">
             <div class="max-w-3xl mx-auto px-5 sm:px-8 h-16 flex items-center gap-3">
-                <button onclick="closeSharedOrder()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--fg);" aria-label="Kembali">
-                    <i class="fas fa-arrow-left text-sm"></i>
-                </button>
+                <button onclick="closeSharedOrder()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--fg);" aria-label="Kembali"><i class="fas fa-arrow-left text-sm"></i></button>
                 <span class="font-display text-lg font-bold">Detail Pesanan</span>
             </div>
         </nav>
         <div class="max-w-3xl mx-auto px-5 sm:px-8 py-8" id="sharedOrderContent"></div>
     </div>
 
-    <!-- ============ FAB CART ============ -->
+    <!-- FAB CART -->
     <button class="cart-fab sm:hidden" id="cartFab" onclick="openCart()" aria-label="Buka keranjang">
         <i class="fas fa-shopping-bag"></i>
         <span class="cart-fab-badge" id="cartFabBadge">0</span>
     </button>
 
-    <!-- ============ TOAST CONTAINER ============ -->
+    <!-- TOAST -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script>
-    /* ==========================================
-       DATA & KONFIGURASI
-    ========================================== */
+    /* =================================================================
+       KONFIGURASI FIREBASE — GANTI DENGAN DATA PROJECT FIREBASE ANDA
+       =================================================================
+       Panduan Setup:
+       1. Buka https://console.firebase.google.com
+       2. Buat project baru (misal: "eska-tea")
+       3. Di menu Realtime Database, klik "Create Database" → pilih region → pilih "Start in test mode"
+       4. Klik icon gear (Project Settings) → scroll ke "Your apps" → Add Web app
+       5. Copy config yang muncul, lalu paste di bawah ini
+       6. Di tab "Realtime Database" → Rules, ganti menjadi:
+
+       {
+         "rules": {
+           ".read": true,
+           ".write": true
+         }
+       }
+
+       7. Save & deploy — selesai!
+       ================================================================= */
+    const FIREBASE_CONFIG = {
+        apiKey: "",
+        authDomain: "",
+        databaseURL: "",
+        projectId: "",
+        storageBucket: "",
+        messagingSenderId: "",
+        appId: ""
+    };
+    /* ================================================================= */
+
     const PIN = '1234';
 
     const menuData = [
         {
-            id: 'thaitea',
-            name: 'Thai Tea',
-            variant: 'Original',
+            id: 'thaitea', name: 'Thai Tea', variant: 'Original',
             description: 'Teh Thailand asli dengan campuran susu kental creamy yang khas. Rasa manis gurih yang tak terlupakan.',
-            color: '#C89B1E',
-            colorLight: '#FFF8E1',
-            colorDark: '#8B6A10',
-            optClass: 'thaitea-opt',
-            cardClass: 'thaitea-card',
-            icon: 'fa-mug-hot',
+            color: '#C89B1E', colorLight: '#FFF8E1', colorDark: '#8B6A10',
+            optClass: 'thaitea-opt', cardClass: 'thaitea-card', icon: 'fa-mug-hot',
             sizes: [
                 { name: '150ml', price: 10000, label: 'Regular', icon: 'fa-glass-water' },
                 { name: '250ml', price: 16000, label: 'Medium', icon: 'fa-glass-water' },
@@ -740,16 +556,10 @@
             ]
         },
         {
-            id: 'greentea',
-            name: 'Green Tea',
-            variant: 'Original',
+            id: 'greentea', name: 'Green Tea', variant: 'Original',
             description: 'Matcha green tea premium dengan susu creamy yang menyegarkan. Kaya antioksidan dan rasa alami teh hijau.',
-            color: '#2E7D32',
-            colorLight: '#EDF7ED',
-            colorDark: '#1B5E20',
-            optClass: 'greentea-opt',
-            cardClass: 'greentea-card',
-            icon: 'fa-leaf',
+            color: '#2E7D32', colorLight: '#EDF7ED', colorDark: '#1B5E20',
+            optClass: 'greentea-opt', cardClass: 'greentea-card', icon: 'fa-leaf',
             sizes: [
                 { name: '150ml', price: 10000, label: 'Regular', icon: 'fa-glass-water' },
                 { name: '250ml', price: 16000, label: 'Medium', icon: 'fa-glass-water' },
@@ -758,794 +568,606 @@
         }
     ];
 
-    /* ==========================================
-       STATE
-    ========================================== */
+    /* ===== STATE ===== */
     let cart = [];
     let selectedDrink = null;
     let selectedSizeIdx = 0;
     let sizeQty = 1;
     let currentOrder = null;
 
-    /* ==========================================
-       UTILITAS
-    ========================================== */
-    function formatPrice(price) {
-        if (price >= 1000) {
-            const k = Math.round(price / 1000);
-            return k + 'K';
+    /* ===== FIREBASE INIT ===== */
+    let fbDb = null;
+    let useFirebase = false;
+    let fbConnected = false;
+    let ordersListener = null;
+    let knownOrderIds = new Set(); // untuk deteksi pesanan baru
+
+    function initFirebase() {
+        try {
+            if (!FIREBASE_CONFIG.databaseURL) return false;
+            firebase.initializeApp(FIREBASE_CONFIG);
+            fbDb = firebase.database();
+            useFirebase = true;
+            // Monitor koneksi
+            fbDb.ref('.info/connected').on('value', snap => {
+                fbConnected = snap.val() === true;
+                updateLiveUI();
+            });
+            return true;
+        } catch (e) {
+            console.warn('Firebase gagal init:', e);
+            return false;
         }
-        return 'Rp ' + price.toLocaleString('id-ID');
     }
 
-    function formatPriceFull(price) {
-        return 'Rp ' + price.toLocaleString('id-ID');
+    function updateLiveUI() {
+        const live = document.getElementById('liveIndicator');
+        const off = document.getElementById('offlineIndicator');
+        if (!live || !off) return;
+        if (useFirebase && fbConnected) {
+            live.classList.remove('hidden'); live.classList.add('inline-flex');
+            off.classList.add('hidden'); off.classList.remove('inline-flex');
+        } else {
+            off.classList.remove('hidden'); off.classList.add('inline-flex');
+            live.classList.add('hidden'); live.classList.remove('inline-flex');
+        }
     }
 
-    function generateOrderId() {
-        let lastId = parseInt(localStorage.getItem('eska_last_id') || '0');
-        lastId++;
-        localStorage.setItem('eska_last_id', lastId.toString());
-        return 'ESK-' + lastId.toString().padStart(6, '0');
+    /* ===== DATA LAYER (Abstraksi Firebase / LocalStorage) ===== */
+    const DB = {
+        async getOrders() {
+            if (useFirebase) {
+                const snap = await fbDb.ref('eska/orders').once('value');
+                const data = snap.val();
+                return data ? Object.values(data).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)) : [];
+            }
+            return JSON.parse(localStorage.getItem('eska_orders') || '[]');
+        },
+
+        async saveOrder(order) {
+            if (useFirebase) {
+                await fbDb.ref('eska/orders/' + order.id).set(order);
+            } else {
+                const orders = JSON.parse(localStorage.getItem('eska_orders') || '[]');
+                orders.unshift(order);
+                localStorage.setItem('eska_orders', JSON.stringify(orders));
+            }
+        },
+
+        async updateStatus(orderId, newStatus) {
+            if (useFirebase) {
+                await fbDb.ref('eska/orders/' + orderId + '/status').set(newStatus);
+            } else {
+                const orders = JSON.parse(localStorage.getItem('eska_orders') || '[]');
+                const o = orders.find(x => x.id === orderId);
+                if (o) { o.status = newStatus; localStorage.setItem('eska_orders', JSON.stringify(orders)); }
+            }
+        },
+
+        async deleteOrder(orderId) {
+            if (useFirebase) {
+                await fbDb.ref('eska/orders/' + orderId).remove();
+            } else {
+                let orders = JSON.parse(localStorage.getItem('eska_orders') || '[]');
+                orders = orders.filter(x => x.id !== orderId);
+                localStorage.setItem('eska_orders', JSON.stringify(orders));
+            }
+        },
+
+        async deleteAllOrders() {
+            if (useFirebase) {
+                await fbDb.ref('eska/orders').remove();
+            } else {
+                localStorage.removeItem('eska_orders');
+            }
+        },
+
+        async generateId() {
+            if (useFirebase) {
+                let newId;
+                await fbDb.ref('eska/meta/last_id').transaction(cur => {
+                    newId = (cur || 0) + 1;
+                    return newId;
+                });
+                return 'ESK-' + newId.toString().padStart(6, '0');
+            }
+            let last = parseInt(localStorage.getItem('eska_last_id') || '0');
+            last++;
+            localStorage.setItem('eska_last_id', last.toString());
+            return 'ESK-' + last.toString().padStart(6, '0');
+        },
+
+        onOrdersChange(callback) {
+            if (!useFirebase) return null;
+            fbDb.ref('eska/orders').on('value', snap => {
+                const data = snap.val();
+                const orders = data ? Object.values(data).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)) : [];
+                callback(orders);
+            });
+            // Return unsubscribe function
+            return () => fbDb.ref('eska/orders').off();
+        }
+    };
+
+    /* ===== UTILITAS ===== */
+    function formatPrice(p) { return (p >= 1000 ? Math.round(p / 1000) + 'K' : 'Rp ' + p.toLocaleString('id-ID')); }
+    function formatFull(p) { return 'Rp ' + p.toLocaleString('id-ID'); }
+    function formatDate(iso) {
+        const d = new Date(iso);
+        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + ' ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+    function statusLabel(s) { return { pending: 'Menunggu', preparing: 'Disiapkan', done: 'Selesai' }[s] || s; }
+    function statusClass(s) { return { pending: 'status-pending', preparing: 'status-preparing', done: 'status-done' }[s] || ''; }
+    function nextStatus(s) { return { pending: 'preparing', preparing: 'done', done: null }[s]; }
+    function nextStatusLabel(s) { return { pending: 'Disiapkan', preparing: 'Selesai', done: null }[s]; }
+
+    /* ===== NOTIFIKASI SUARA ===== */
+    function playChime() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            [880, 1100].forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime + i * 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.4);
+                osc.start(ctx.currentTime + i * 0.12);
+                osc.stop(ctx.currentTime + i * 0.12 + 0.4);
+            });
+        } catch (e) {}
     }
 
-    function getOrders() {
-        return JSON.parse(localStorage.getItem('eska_orders') || '[]');
+    /* ===== BROWSER NOTIFICATION ===== */
+    function sendBrowserNotification(title, body) {
+        if (!('Notification' in window)) return;
+        if (Notification.permission === 'granted') {
+            new Notification(title, { body, icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🍵</text></svg>' });
+        } else if (Notification.permission !== 'denied') {
+            Notification.requestPermission().then(p => { if (p === 'granted') new Notification(title, { body }); });
+        }
     }
 
-    function saveOrders(orders) {
-        localStorage.setItem('eska_orders', JSON.stringify(orders));
+    /* ===== TOAST ===== */
+    function showToast(msg, icon = 'fa-circle-check') {
+        const c = document.getElementById('toastContainer');
+        const t = document.createElement('div'); t.className = 'toast';
+        t.innerHTML = `<i class="fas ${icon} text-sm"></i> ${msg}`;
+        c.appendChild(t);
+        requestAnimationFrame(() => t.classList.add('show'));
+        setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 450); }, 3000);
     }
 
-    function formatDate(isoStr) {
-        const d = new Date(isoStr);
-        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) +
-               ' ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    }
-
-    function getStatusLabel(s) {
-        return { pending: 'Menunggu', preparing: 'Disiapkan', done: 'Selesai' }[s] || s;
-    }
-    function getStatusClass(s) {
-        return { pending: 'status-pending', preparing: 'status-preparing', done: 'status-done' }[s] || '';
-    }
-    function getNextStatus(s) {
-        return { pending: 'preparing', preparing: 'done', done: null }[s];
-    }
-    function getNextStatusLabel(s) {
-        return { pending: 'Disiapkan', preparing: 'Selesai', done: null }[s];
-    }
-
-    /* ==========================================
-       TOAST
-    ========================================== */
-    function showToast(message, icon = 'fa-circle-check') {
-        const container = document.getElementById('toastContainer');
-        const toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.innerHTML = `<i class="fas ${icon} text-sm"></i> ${message}`;
-        container.appendChild(toast);
-        requestAnimationFrame(() => toast.classList.add('show'));
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 450);
-        }, 3000);
-    }
-
-    /* ==========================================
-       RENDER MENU CARDS
-    ========================================== */
+    /* ===== RENDER MENU ===== */
     function renderMenu() {
-        const grid = document.getElementById('menuGrid');
-        grid.innerHTML = menuData.map((drink, idx) => `
-            <article class="menu-card ${drink.cardClass}" data-idx="${idx}" onclick="openSizeModal('${drink.id}')" tabindex="0" role="button" aria-label="Pesan ${drink.name} ${drink.variant}" onkeydown="if(event.key==='Enter')openSizeModal('${drink.id}')">
-                <div class="menu-card-visual" style="background:linear-gradient(160deg, ${drink.colorLight} 0%, ${drink.color}08 100%);">
+        const g = document.getElementById('menuGrid');
+        g.innerHTML = menuData.map((d, i) => `
+            <article class="menu-card ${d.cardClass}" onclick="openSizeModal('${d.id}')" tabindex="0" role="button" aria-label="Pesan ${d.name}" onkeydown="if(event.key==='Enter')openSizeModal('${d.id}')">
+                <div class="menu-card-visual" style="background:linear-gradient(160deg, ${d.colorLight} 0%, ${d.color}08 100%);">
                     <svg viewBox="0 0 140 130" width="160" height="130" class="cup-shadow" aria-hidden="true">
-                        <ellipse cx="68" cy="118" rx="55" ry="10" fill="${drink.color}15"/>
-                        <path d="M26 44 L34 105 Q48 122 86 122 L102 105 Q110 44 102 44 Z" fill="var(--cream)" stroke="${drink.color}30" stroke-width="1"/>
-                        <path d="M102 56 Q125 56 125 80 Q125 100 102 100" fill="none" stroke="${drink.color}40" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M30 54 L36 100 Q48 114 84 114 L100 100 Q106 54 100 54 Z" fill="${drink.color}" opacity="0.7"/>
+                        <ellipse cx="68" cy="118" rx="55" ry="10" fill="${d.color}15"/>
+                        <path d="M26 44 L34 105 Q48 122 86 122 L102 105 Q110 44 102 44 Z" fill="var(--cream)" stroke="${d.color}30" stroke-width="1"/>
+                        <path d="M102 56 Q125 56 125 80 Q125 100 102 100" fill="none" stroke="${d.color}40" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M30 54 L36 100 Q48 114 84 114 L100 100 Q106 54 100 54 Z" fill="${d.color}" opacity="0.7"/>
                         <ellipse cx="66" cy="57" rx="32" ry="5" fill="rgba(255,255,255,0.3)"/>
                         <path d="M45 82 Q66 78 88 83" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none" stroke-linecap="round"/>
-                        <path class="steam-line" d="M50 36 Q46 22 50 8" stroke="${drink.color}44" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-                        <path class="steam-line" d="M66 32 Q62 18 66 4" stroke="${drink.color}33" stroke-width="1.5" fill="none" stroke-linecap="round" style="animation-delay:0.4s"/>
-                        <path class="steam-line" d="M82 36 Q78 22 82 8" stroke="${drink.color}44" stroke-width="1.5" fill="none" stroke-linecap="round" style="animation-delay:0.8s"/>
+                        <path class="steam-line" d="M50 36 Q46 22 50 8" stroke="${d.color}44" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <path class="steam-line" d="M66 32 Q62 18 66 4" stroke="${d.color}33" stroke-width="1.5" fill="none" stroke-linecap="round" style="animation-delay:0.4s"/>
+                        <path class="steam-line" d="M82 36 Q78 22 82 8" stroke="${d.color}44" stroke-width="1.5" fill="none" stroke-linecap="round" style="animation-delay:0.8s"/>
                     </svg>
                 </div>
                 <div class="p-7">
                     <div class="flex items-center gap-2 mb-2">
-                        <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background:${drink.colorLight};">
-                            <i class="fas ${drink.icon} text-[9px]" style="color:${drink.color};"></i>
-                        </div>
-                        <span class="text-[10px] font-semibold uppercase tracking-widest" style="color:${drink.color};">${drink.variant}</span>
+                        <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background:${d.colorLight};"><i class="fas ${d.icon} text-[9px]" style="color:${d.color};"></i></div>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest" style="color:${d.color};">${d.variant}</span>
                     </div>
-                    <h3 class="font-display text-3xl font-bold mb-2">${drink.name}</h3>
-                    <p class="text-xs leading-relaxed mb-5" style="color:var(--muted);line-height:1.7;">${drink.description}</p>
+                    <h3 class="font-display text-3xl font-bold mb-2">${d.name}</h3>
+                    <p class="text-xs leading-relaxed mb-5" style="color:var(--muted);line-height:1.7;">${d.description}</p>
                     <div class="flex items-end justify-between">
-                        <div>
-                            <p class="text-[10px] uppercase tracking-wider mb-1" style="color:var(--muted);">Mulai dari</p>
-                            <p class="text-2xl font-bold" style="color:${drink.color};">${formatPrice(drink.sizes[0].price)}</p>
-                        </div>
-                        <span class="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl" style="color:${drink.color};background:${drink.colorLight};transition:all 0.3s;">
-                            Pesan <i class="fas fa-arrow-right text-[10px]"></i>
-                        </span>
+                        <div><p class="text-[10px] uppercase tracking-wider mb-1" style="color:var(--muted);">Mulai dari</p><p class="text-2xl font-bold" style="color:${d.color};">${formatPrice(d.sizes[0].price)}</p></div>
+                        <span class="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl" style="color:${d.color};background:${d.colorLight};"><span class="hidden sm:inline">Pesan</span><i class="fas fa-arrow-right text-[10px]"></i></span>
                     </div>
                 </div>
             </article>
         `).join('');
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, i) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => entry.target.classList.add('visible'), i * 200);
-                    observer.unobserve(entry.target);
-                }
-            });
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 200); obs.unobserve(e.target); } });
         }, { threshold: 0.12 });
-        grid.querySelectorAll('.menu-card').forEach(card => observer.observe(card));
+        g.querySelectorAll('.menu-card').forEach(c => obs.observe(c));
     }
 
-    /* ==========================================
-       MODAL PILIH UKURAN
-    ========================================== */
-    function openSizeModal(drinkId) {
-        selectedDrink = menuData.find(d => d.id === drinkId);
-        if (!selectedDrink) return;
-        selectedSizeIdx = 0;
-        sizeQty = 1;
-
-        document.getElementById('sizeModalTitle').textContent = 'Pilih Ukuran';
+    /* ===== MODAL UKURAN ===== */
+    function openSizeModal(id) {
+        selectedDrink = menuData.find(d => d.id === id); if (!selectedDrink) return;
+        selectedSizeIdx = 0; sizeQty = 1;
         document.getElementById('sizeModalDrinkInfo').innerHTML = `
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:${selectedDrink.colorLight};border:1px solid ${selectedDrink.color}20;">
-                <i class="fas ${selectedDrink.icon}" style="color:${selectedDrink.color};"></i>
-            </div>
-            <div>
-                <p class="font-semibold">${selectedDrink.name}</p>
-                <p class="text-xs" style="color:var(--muted);">${selectedDrink.variant}</p>
-            </div>
-        `;
-
-        renderSizeOptions();
-        updateSizeSubtotal();
-        document.getElementById('sizeModal').classList.add('active');
-        document.body.style.overflow = 'hidden';
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:${selectedDrink.colorLight};border:1px solid ${selectedDrink.color}20;"><i class="fas ${selectedDrink.icon}" style="color:${selectedDrink.color};"></i></div>
+            <div><p class="font-semibold">${selectedDrink.name}</p><p class="text-xs" style="color:var(--muted);">${selectedDrink.variant}</p></div>`;
+        renderSizeOpts(); updateSub();
+        document.getElementById('sizeModal').classList.add('active'); document.body.style.overflow = 'hidden';
     }
-
-    function renderSizeOptions() {
-        const container = document.getElementById('sizeOptions');
-        container.innerHTML = selectedDrink.sizes.map((size, idx) => `
-            <div class="size-option ${selectedDrink.optClass} ${idx === selectedSizeIdx ? 'selected' : ''}" onclick="selectSize(${idx})" role="radio" aria-checked="${idx === selectedSizeIdx}" tabindex="0" onkeydown="if(event.key==='Enter')selectSize(${idx})">
+    function renderSizeOpts() {
+        document.getElementById('sizeOptions').innerHTML = selectedDrink.sizes.map((s, i) => `
+            <div class="size-option ${selectedDrink.optClass} ${i === selectedSizeIdx ? 'selected' : ''}" onclick="selSize(${i})" role="radio" tabindex="0" onkeydown="if(event.key==='Enter')selSize(${i})">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="size-check"><i class="fas fa-check"></i></div>
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:${idx === selectedSizeIdx ? selectedDrink.colorLight : 'var(--bg)'};transition:background 0.3s;">
-                            <i class="fas ${size.icon}" style="color:${selectedDrink.color};"></i>
-                        </div>
-                        <div>
-                            <p class="font-semibold text-sm">${size.label}</p>
-                            <p class="text-xs" style="color:var(--muted);">${size.name}</p>
-                        </div>
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:${i === selectedSizeIdx ? selectedDrink.colorLight : 'var(--bg)'};transition:background 0.3s;"><i class="fas ${s.icon}" style="color:${selectedDrink.color};"></i></div>
+                        <div><p class="font-semibold text-sm">${s.label}</p><p class="text-xs" style="color:var(--muted);">${s.name}</p></div>
                     </div>
-                    <p class="font-bold text-lg" style="color:${selectedDrink.color};">${formatPrice(size.price)}</p>
+                    <p class="font-bold text-lg" style="color:${selectedDrink.color};">${formatPrice(s.price)}</p>
                 </div>
-            </div>
-        `).join('');
+            </div>`).join('');
     }
+    function selSize(i) { selectedSizeIdx = i; renderSizeOpts(); updateSub(); }
+    function changeQty(d) { sizeQty = Math.max(1, Math.min(20, sizeQty + d)); document.getElementById('sizeQty').textContent = sizeQty; updateSub(); }
+    function updateSub() { document.getElementById('sizeSubtotal').textContent = formatFull(selectedDrink.sizes[selectedSizeIdx].price * sizeQty); }
+    function closeSizeModal() { document.getElementById('sizeModal').classList.remove('active'); document.body.style.overflow = ''; }
 
-    function selectSize(idx) {
-        selectedSizeIdx = idx;
-        renderSizeOptions();
-        updateSizeSubtotal();
-    }
-
-    function changeQty(delta) {
-        sizeQty = Math.max(1, Math.min(20, sizeQty + delta));
-        document.getElementById('sizeQty').textContent = sizeQty;
-        updateSizeSubtotal();
-    }
-
-    function updateSizeSubtotal() {
-        const price = selectedDrink.sizes[selectedSizeIdx].price * sizeQty;
-        document.getElementById('sizeSubtotal').textContent = formatPriceFull(price);
-    }
-
-    function closeSizeModal() {
-        document.getElementById('sizeModal').classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    /* ==========================================
-       KERANJANG
-    ========================================== */
+    /* ===== KERANJANG ===== */
     function addToCart() {
-        const size = selectedDrink.sizes[selectedSizeIdx];
-        const existIdx = cart.findIndex(item =>
-            item.drinkId === selectedDrink.id && item.sizeName === size.name
-        );
-        if (existIdx >= 0) {
-            cart[existIdx].quantity += sizeQty;
-        } else {
-            cart.push({
-                drinkId: selectedDrink.id,
-                drinkName: selectedDrink.name + ' ' + selectedDrink.variant,
-                sizeName: size.name,
-                sizeLabel: size.label,
-                price: size.price,
-                quantity: sizeQty,
-                color: selectedDrink.color
-            });
-        }
-        updateCartBadge();
-        closeSizeModal();
-        showToast(`${selectedDrink.name} ${size.label} ditambahkan`, 'fa-cart-plus');
+        const s = selectedDrink.sizes[selectedSizeIdx];
+        const idx = cart.findIndex(x => x.drinkId === selectedDrink.id && x.sizeName === s.name);
+        if (idx >= 0) cart[idx].quantity += sizeQty;
+        else cart.push({ drinkId: selectedDrink.id, drinkName: selectedDrink.name + ' ' + selectedDrink.variant, sizeName: s.name, sizeLabel: s.label, price: s.price, quantity: sizeQty, color: selectedDrink.color });
+        updateBadge(); closeSizeModal();
+        showToast(`${selectedDrink.name} ${s.label} ditambahkan`, 'fa-cart-plus');
     }
-
-    function updateCartBadge() {
-        const total = cart.reduce((s, i) => s + i.quantity, 0);
-        const navBadge = document.getElementById('navCartBadge');
-        const fabBadge = document.getElementById('cartFabBadge');
-        if (total > 0) {
-            navBadge.style.display = 'flex';
-            navBadge.textContent = total;
-            fabBadge.textContent = total;
-            fabBadge.classList.add('show');
-        } else {
-            navBadge.style.display = 'none';
-            fabBadge.classList.remove('show');
-        }
+    function updateBadge() {
+        const t = cart.reduce((s, i) => s + i.quantity, 0);
+        const nb = document.getElementById('navCartBadge'), fb = document.getElementById('cartFabBadge');
+        if (t > 0) { nb.style.display = 'flex'; nb.textContent = t; fb.textContent = t; fb.classList.add('show'); }
+        else { nb.style.display = 'none'; fb.classList.remove('show'); }
     }
-
-    function openCart() {
-        renderCart();
-        document.getElementById('cartPanel').classList.add('open');
-        document.getElementById('cartBackdrop').classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeCart() {
-        document.getElementById('cartPanel').classList.remove('open');
-        document.getElementById('cartBackdrop').classList.remove('open');
-        document.body.style.overflow = '';
-    }
-
+    function openCart() { renderCart(); document.getElementById('cartPanel').classList.add('open'); document.getElementById('cartBackdrop').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { document.getElementById('cartPanel').classList.remove('open'); document.getElementById('cartBackdrop').classList.remove('open'); document.body.style.overflow = ''; }
     function renderCart() {
-        const itemsEl = document.getElementById('cartItems');
-        const footerEl = document.getElementById('cartFooter');
-        const countEl = document.getElementById('cartCount');
-        const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
-        countEl.textContent = totalItems + ' item';
-
-        if (cart.length === 0) {
-            itemsEl.innerHTML = `
-                <div class="flex flex-col items-center justify-center h-full text-center" style="min-height:220px;">
-                    <div class="w-20 h-20 rounded-full flex items-center justify-center mb-5" style="background:var(--bg);border:1px solid var(--border);">
-                        <i class="fas fa-bag-shopping text-2xl" style="color:var(--border);"></i>
-                    </div>
-                    <p class="font-semibold mb-1" style="color:var(--muted);">Keranjang Kosong</p>
-                    <p class="text-xs" style="color:var(--muted);opacity:0.6;">Pilih menu untuk mulai memesan</p>
-                </div>
-            `;
-            footerEl.innerHTML = '';
-            return;
-        }
-
-        itemsEl.innerHTML = cart.map((item, idx) => `
+        const el = document.getElementById('cartItems'), ft = document.getElementById('cartFooter');
+        const tc = cart.reduce((s, i) => s + i.quantity, 0);
+        document.getElementById('cartCount').textContent = tc + ' item';
+        if (!cart.length) { el.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-center" style="min-height:220px;"><div class="w-20 h-20 rounded-full flex items-center justify-center mb-5" style="background:var(--bg);border:1px solid var(--border);"><i class="fas fa-bag-shopping text-2xl" style="color:var(--border);"></i></div><p class="font-semibold mb-1" style="color:var(--muted);">Keranjang Kosong</p><p class="text-xs" style="color:var(--muted);opacity:0.6;">Pilih menu untuk mulai memesan</p></div>`; ft.innerHTML = ''; return; }
+        el.innerHTML = cart.map((item, idx) => `
             <div class="flex items-center gap-3 p-4 rounded-2xl mb-3" style="background:var(--bg);border:1px solid var(--border);">
-                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:${item.color}12;border:1px solid ${item.color}18;">
-                    <div class="w-3.5 h-3.5 rounded-full" style="background:${item.color};"></div>
-                </div>
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:${item.color}12;border:1px solid ${item.color}18;"><div class="w-3.5 h-3.5 rounded-full" style="background:${item.color};"></div></div>
                 <div class="flex-1 min-w-0">
                     <p class="font-semibold text-sm truncate">${item.drinkName}</p>
                     <p class="text-[11px] mt-0.5" style="color:var(--muted);">${item.sizeLabel} (${item.sizeName})</p>
                     <p class="text-sm font-bold mt-1" style="color:${item.color};">${formatPrice(item.price)} <span class="text-xs font-normal" style="color:var(--muted);">x${item.quantity}</span></p>
                 </div>
                 <div class="flex flex-col items-end gap-1.5">
-                    <button onclick="removeFromCart(${idx})" class="text-[11px] w-6 h-6 rounded-md flex items-center justify-center" style="color:var(--muted);background:none;border:none;cursor:pointer;transition:color 0.2s;" onmouseover="this.style.color='#C62828'" onmouseout="this.style.color='var(--muted)'" aria-label="Hapus item">
-                        <i class="fas fa-xmark"></i>
-                    </button>
+                    <button onclick="removeCart(${idx})" class="text-[11px] w-6 h-6 rounded-md flex items-center justify-center" style="color:var(--muted);background:none;border:none;cursor:pointer;" onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='var(--muted)'" aria-label="Hapus"><i class="fas fa-xmark"></i></button>
                     <div class="flex items-center gap-2">
-                        <button class="qty-btn" style="width:28px;height:28px;font-size:11px;border-radius:8px;" onclick="cartQty(${idx},-1)" aria-label="Kurangi">-</button>
+                        <button class="qty-btn" style="width:28px;height:28px;font-size:11px;border-radius:8px;" onclick="cartQty(${idx},-1)">-</button>
                         <span class="text-sm font-bold w-5 text-center">${item.quantity}</span>
-                        <button class="qty-btn" style="width:28px;height:28px;font-size:11px;border-radius:8px;" onclick="cartQty(${idx},1)" aria-label="Tambah">+</button>
+                        <button class="qty-btn" style="width:28px;height:28px;font-size:11px;border-radius:8px;" onclick="cartQty(${idx},1)">+</button>
                     </div>
                 </div>
-            </div>
-        `).join('');
-
+            </div>`).join('');
         const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
-        footerEl.innerHTML = `
-            <div class="flex items-center justify-between mb-5">
-                <span class="font-medium text-sm" style="color:var(--muted);">Total Pembayaran</span>
-                <span class="font-bold text-xl" style="color:var(--accent);">${formatPriceFull(total)}</span>
-            </div>
-            <button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="openCheckout()">
-                <i class="fas fa-credit-card text-sm"></i> Checkout (${totalItems} item)
-            </button>
-        `;
+        ft.innerHTML = `<div class="flex items-center justify-between mb-5"><span class="font-medium text-sm" style="color:var(--muted);">Total Pembayaran</span><span class="font-bold text-xl" style="color:var(--accent);">${formatFull(total)}</span></div><button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="openCheckout()"><i class="fas fa-credit-card text-sm"></i> Checkout (${tc} item)</button>`;
     }
+    function cartQty(i, d) { cart[i].quantity = Math.max(1, Math.min(20, cart[i].quantity + d)); updateBadge(); renderCart(); }
+    function removeCart(i) { cart.splice(i, 1); updateBadge(); renderCart(); showToast('Item dihapus', 'fa-trash-can'); }
 
-    function cartQty(idx, delta) {
-        cart[idx].quantity = Math.max(1, Math.min(20, cart[idx].quantity + delta));
-        updateCartBadge();
-        renderCart();
-    }
-
-    function removeFromCart(idx) {
-        cart.splice(idx, 1);
-        updateCartBadge();
-        renderCart();
-        showToast('Item dihapus dari keranjang', 'fa-trash-can');
-    }
-
-    /* ==========================================
-       CHECKOUT
-    ========================================== */
+    /* ===== CHECKOUT ===== */
     function openCheckout() {
-        if (cart.length === 0) return;
-        closeCart();
-        const summaryEl = document.getElementById('checkoutSummary');
-        summaryEl.innerHTML = cart.map(item => `
-            <div class="flex items-center justify-between py-2">
-                <div class="flex items-center gap-2">
-                    <div class="w-2.5 h-2.5 rounded-full" style="background:${item.color};"></div>
-                    <span class="text-sm">${item.drinkName} ${item.sizeLabel}</span>
-                    <span class="text-xs" style="color:var(--muted);">x${item.quantity}</span>
-                </div>
-                <span class="text-sm font-medium">${formatPriceFull(item.price * item.quantity)}</span>
-            </div>
-        `).join('');
-        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
-        document.getElementById('checkoutTotal').textContent = formatPriceFull(total);
-
+        if (!cart.length) return; closeCart();
+        document.getElementById('checkoutSummary').innerHTML = cart.map(i => `<div class="flex items-center justify-between py-2"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full" style="background:${i.color};"></div><span class="text-sm">${i.drinkName} ${i.sizeLabel}</span><span class="text-xs" style="color:var(--muted);">x${i.quantity}</span></div><span class="text-sm font-medium">${formatFull(i.price * i.quantity)}</span></div>`).join('');
+        document.getElementById('checkoutTotal').textContent = formatFull(cart.reduce((s, i) => s + i.price * i.quantity, 0));
         document.getElementById('checkoutForm').reset();
         ['errName','errPhone','errAddress'].forEach(id => document.getElementById(id).classList.add('hidden'));
-        document.getElementById('checkoutModal').classList.add('active');
-        document.body.style.overflow = 'hidden';
+        document.getElementById('checkoutModal').classList.add('active'); document.body.style.overflow = 'hidden';
         setTimeout(() => document.getElementById('custName').focus(), 400);
     }
+    function closeCheckout() { document.getElementById('checkoutModal').classList.remove('active'); document.body.style.overflow = ''; }
 
-    function closeCheckout() {
-        document.getElementById('checkoutModal').classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    function submitOrder(e) {
+    async function submitOrder(e) {
         e.preventDefault();
         const name = document.getElementById('custName').value.trim();
         const phone = document.getElementById('custPhone').value.trim();
         const address = document.getElementById('custAddress').value.trim();
-        let valid = true;
+        let ok = true;
+        if (!name) { document.getElementById('errName').classList.remove('hidden'); ok = false; } else document.getElementById('errName').classList.add('hidden');
+        if (!phone) { document.getElementById('errPhone').classList.remove('hidden'); ok = false; } else document.getElementById('errPhone').classList.add('hidden');
+        if (!address) { document.getElementById('errAddress').classList.remove('hidden'); ok = false; } else document.getElementById('errAddress').classList.add('hidden');
+        if (!ok) return;
 
-        if (!name) { document.getElementById('errName').classList.remove('hidden'); valid = false; }
-        else { document.getElementById('errName').classList.add('hidden'); }
-        if (!phone) { document.getElementById('errPhone').classList.remove('hidden'); valid = false; }
-        else { document.getElementById('errPhone').classList.add('hidden'); }
-        if (!address) { document.getElementById('errAddress').classList.remove('hidden'); valid = false; }
-        else { document.getElementById('errAddress').classList.add('hidden'); }
-        if (!valid) return;
-
-        const orderId = generateOrderId();
+        const orderId = await DB.generateId();
         const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        currentOrder = { id: orderId, customer: { name, phone, address }, items: cart.map(i => ({...i})), total, status: 'pending', createdAt: new Date().toISOString() };
 
-        currentOrder = {
-            id: orderId,
-            customer: { name, phone, address },
-            items: cart.map(i => ({...i})),
-            total,
-            status: 'pending',
-            createdAt: new Date().toISOString()
-        };
-
-        const orders = getOrders();
-        orders.unshift(currentOrder);
-        saveOrders(orders);
+        try {
+            await DB.saveOrder(currentOrder);
+        } catch (err) {
+            showToast('Gagal menyimpan pesanan, coba lagi', 'fa-circle-exclamation');
+            return;
+        }
 
         closeCheckout();
         document.getElementById('confirmOrderId').textContent = orderId;
         document.getElementById('confirmDetails').innerHTML = `
-            <p class="text-sm mb-2"><strong>Nama:</strong> ${name}</p>
-            <p class="text-sm mb-2"><strong>HP:</strong> ${phone}</p>
-            <p class="text-sm mb-3"><strong>Alamat:</strong> ${address}</p>
+            <p class="text-sm mb-2"><strong>Nama:</strong> ${name}</p><p class="text-sm mb-2"><strong>HP:</strong> ${phone}</p><p class="text-sm mb-3"><strong>Alamat:</strong> ${address}</p>
             <div style="border-top:1px dashed var(--border);margin:10px 0;"></div>
-            ${currentOrder.items.map(i => `
-                <div class="flex justify-between text-sm py-1.5">
-                    <span>${i.drinkName} ${i.sizeLabel} x${i.quantity}</span>
-                    <span class="font-medium">${formatPriceFull(i.price * i.quantity)}</span>
-                </div>
-            `).join('')}
-            <div class="flex justify-between font-bold text-sm pt-3" style="border-top:1px dashed var(--border);margin-top:6px;">
-                <span>Total</span><span style="color:var(--accent);">${formatPriceFull(total)}</span>
-            </div>
-        `;
-        document.getElementById('confirmModal').classList.add('active');
-        document.body.style.overflow = 'hidden';
-
-        cart = [];
-        updateCartBadge();
+            ${currentOrder.items.map(i => `<div class="flex justify-between text-sm py-1.5"><span>${i.drinkName} ${i.sizeLabel} x${i.quantity}</span><span class="font-medium">${formatFull(i.price * i.quantity)}</span></div>`).join('')}
+            <div class="flex justify-between font-bold text-sm pt-3" style="border-top:1px dashed var(--border);margin-top:6px;"><span>Total</span><span style="color:var(--accent);">${formatFull(total)}</span></div>`;
+        document.getElementById('confirmModal').classList.add('active'); document.body.style.overflow = 'hidden';
+        cart = []; updateBadge();
     }
 
-    /* ==========================================
-       SHARE
-    ========================================== */
+    /* ===== SHARE ===== */
     function sharePage() {
         const url = window.location.origin + window.location.pathname;
-        if (navigator.share) {
-            navigator.share({ title: 'EsKa - Thai Tea & Green Tea', text: 'Rasanya Creamy Kental Dan Authentic. Pesan sekarang!', url }).catch(() => {});
-        } else {
-            copyToClipboard(url);
-            showToast('Link menu berhasil disalin!', 'fa-link');
-        }
+        if (navigator.share) navigator.share({ title: 'EsKa - Thai Tea & Green Tea', text: 'Rasanya Creamy Kental Dan Authentic. Pesan sekarang!', url }).catch(() => {});
+        else { copyClip(url); showToast('Link menu berhasil disalin!', 'fa-link'); }
     }
-
     function shareOrder() {
         if (!currentOrder) return;
         try {
             const data = btoa(unescape(encodeURIComponent(JSON.stringify(currentOrder))));
             const url = window.location.origin + window.location.pathname + '#order/' + data;
-            if (navigator.share) {
-                navigator.share({ title: 'Pesanan ' + currentOrder.id + ' - EsKa', text: `Pesanan ${currentOrder.id} dari ${currentOrder.customer.name}. Total: ${formatPriceFull(currentOrder.total)}`, url }).catch(() => {});
-            } else {
-                copyToClipboard(url);
-                showToast('Link pesanan berhasil disalin!', 'fa-link');
-            }
-        } catch (err) {
-            showToast('Gagal membuat link pesanan', 'fa-circle-exclamation');
-        }
+            if (navigator.share) navigator.share({ title: 'Pesanan ' + currentOrder.id + ' - EsKa', text: `Pesanan ${currentOrder.id} dari ${currentOrder.customer.name}. Total: ${formatFull(currentOrder.total)}`, url }).catch(() => {});
+            else { copyClip(url); showToast('Link pesanan berhasil disalin!', 'fa-link'); }
+        } catch (e) { showToast('Gagal membuat link', 'fa-circle-exclamation'); }
     }
+    function copyClip(t) { if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); document.body.removeChild(a); }); else { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); document.body.removeChild(a); } }
 
-    function copyToClipboard(text) {
-        if (navigator.clipboard) { navigator.clipboard.writeText(text).catch(() => fallbackCopy(text)); }
-        else { fallbackCopy(text); }
-    }
-    function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-    }
-
-    /* ==========================================
-       SHARED ORDER VIEW
-    ========================================== */
+    /* ===== SHARED ORDER VIEW ===== */
     function showSharedOrder(order) {
         const el = document.getElementById('sharedOrderContent');
         el.innerHTML = `
             <div class="text-center mb-10">
-                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full mb-5" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);">
-                    <i class="fas fa-receipt text-2xl" style="color:var(--accent);"></i>
-                </div>
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full mb-5" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);"><i class="fas fa-receipt text-2xl" style="color:var(--accent);"></i></div>
                 <h2 class="font-display text-3xl sm:text-4xl font-bold mb-2">Detail Pesanan</h2>
                 <p class="text-sm" style="color:var(--muted);">${formatDate(order.createdAt)}</p>
             </div>
             <div class="p-6 rounded-2xl mb-5" style="background:var(--card);border:1px solid var(--border);">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                     <span class="font-bold text-lg" style="color:var(--accent);">${order.id}</span>
-                    <span class="status-badge ${getStatusClass(order.status)}">${getStatusLabel(order.status)}</span>
+                    <span class="status-badge ${statusClass(order.status)}">${statusLabel(order.status)}</span>
                 </div>
-                <div class="space-y-2 text-sm" style="color:var(--muted);">
-                    <p><i class="fas fa-user mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.name}</p>
-                    <p><i class="fas fa-phone mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.phone}</p>
-                    <p><i class="fas fa-location-dot mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.address}</p>
-                </div>
+                <div class="space-y-2 text-sm" style="color:var(--muted);"><p><i class="fas fa-user mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.name}</p><p><i class="fas fa-phone mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.phone}</p><p><i class="fas fa-location-dot mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.address}</p></div>
             </div>
             <div class="p-6 rounded-2xl mb-8" style="background:var(--card);border:1px solid var(--border);">
                 <p class="text-xs font-semibold uppercase tracking-wider mb-4" style="color:var(--muted);">Item Pesanan</p>
-                ${order.items.map(i => `
-                    <div class="flex items-center justify-between py-3" style="border-bottom:1px solid var(--border);">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:${i.color}10;border:1px solid ${i.color}15;">
-                                <div class="w-3 h-3 rounded-full" style="background:${i.color};"></div>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium">${i.drinkName}</p>
-                                <p class="text-[11px]" style="color:var(--muted);">${i.sizeLabel} (${i.sizeName}) x${i.quantity}</p>
-                            </div>
-                        </div>
-                        <span class="text-sm font-bold">${formatPriceFull(i.price * i.quantity)}</span>
-                    </div>
-                `).join('')}
-                <div class="flex items-center justify-between pt-5 mt-1">
-                    <span class="font-bold">Total Pembayaran</span>
-                    <span class="font-bold text-2xl" style="color:var(--accent);">${formatPriceFull(order.total)}</span>
-                </div>
+                ${order.items.map(i => `<div class="flex items-center justify-between py-3" style="border-bottom:1px solid var(--border);"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:${i.color}10;"><div class="w-3 h-3 rounded-full" style="background:${i.color};"></div></div><div><p class="text-sm font-medium">${i.drinkName}</p><p class="text-[11px]" style="color:var(--muted);">${i.sizeLabel} (${i.sizeName}) x${i.quantity}</p></div></div><span class="text-sm font-bold">${formatFull(i.price * i.quantity)}</span></div>`).join('')}
+                <div class="flex items-center justify-between pt-5 mt-1"><span class="font-bold">Total Pembayaran</span><span class="font-bold text-2xl" style="color:var(--accent);">${formatFull(order.total)}</span></div>
             </div>
-            <div class="text-center">
-                <button class="btn-primary inline-flex items-center gap-2.5" onclick="closeSharedOrder();sharePage();">
-                    <i class="fas fa-mug-hot text-sm"></i> Pesan Juga
-                </button>
-            </div>
-        `;
+            <div class="text-center"><button class="btn-primary inline-flex items-center gap-2.5" onclick="closeSharedOrder();sharePage();"><i class="fas fa-mug-hot text-sm"></i> Pesan Juga</button></div>`;
         document.getElementById('sharedOrderView').classList.add('active');
-        document.getElementById('mainPage').style.display = 'none';
-        document.getElementById('mainFooter').style.display = 'none';
-        document.getElementById('cartFab').style.display = 'none';
-    }
+        document.getElementById('mainPage').style.display = 'none'; document.getElementById('mainFooter').style.display = 'none'; document.getElementById('cartFab').style.display = 'none';
 
+        // Jika Firebase aktif, update status secara real-time
+        if (useFirebase) {
+            fbDb.ref('eska/orders/' + order.id + '/status').on('value', snap => {
+                const st = snap.val();
+                if (st && st !== order.status) {
+                    order.status = st;
+                    const badge = el.querySelector('.status-badge');
+                    if (badge) { badge.className = 'status-badge ' + statusClass(st); badge.textContent = statusLabel(st); }
+                    showToast(`Status pesanan diubah: ${statusLabel(st)}`, 'fa-circle-check');
+                }
+            });
+        }
+    }
     function closeSharedOrder() {
         document.getElementById('sharedOrderView').classList.remove('active');
-        document.getElementById('mainPage').style.display = '';
-        document.getElementById('mainFooter').style.display = '';
-        document.getElementById('cartFab').style.display = '';
+        document.getElementById('mainPage').style.display = ''; document.getElementById('mainFooter').style.display = ''; document.getElementById('cartFab').style.display = '';
         window.location.hash = '';
     }
 
-    /* ==========================================
-       DASHBOARD
-    ========================================== */
+    /* ===== DASHBOARD ===== */
     function openDashboard() {
         document.getElementById('pinInput').value = '';
         document.getElementById('pinDots').querySelectorAll('.pin-dot').forEach(d => d.classList.remove('filled'));
         document.getElementById('pinError').classList.add('hidden');
-        document.getElementById('pinModal').classList.add('active');
-        document.body.style.overflow = 'hidden';
+        document.getElementById('pinModal').classList.add('active'); document.body.style.overflow = 'hidden';
         setTimeout(() => document.getElementById('pinInput').focus(), 400);
     }
-
-    function closePinModal() {
-        document.getElementById('pinModal').classList.remove('active');
-        document.body.style.overflow = '';
-    }
+    function closePinModal() { document.getElementById('pinModal').classList.remove('active'); document.body.style.overflow = ''; }
 
     function handlePinInput(input) {
-        const val = input.value;
-        const dots = document.getElementById('pinDots').querySelectorAll('.pin-dot');
-        dots.forEach((d, i) => d.classList.toggle('filled', i < val.length));
+        const v = input.value;
+        document.getElementById('pinDots').querySelectorAll('.pin-dot').forEach((d, i) => d.classList.toggle('filled', i < v.length));
         document.getElementById('pinError').classList.add('hidden');
-        if (val.length === 4) {
-            if (val === PIN) {
+        if (v.length === 4) {
+            if (v === PIN) {
                 closePinModal();
-                renderDashboard();
-                document.getElementById('dashboardView').classList.add('active');
-                document.getElementById('mainPage').style.display = 'none';
-                document.getElementById('mainFooter').style.display = 'none';
-                document.getElementById('cartFab').style.display = 'none';
+                openDashboardView();
             } else {
                 document.getElementById('pinError').classList.remove('hidden');
-                input.value = '';
-                dots.forEach(d => d.classList.remove('filled'));
-                input.focus();
+                input.value = ''; document.getElementById('pinDots').querySelectorAll('.pin-dot').forEach(d => d.classList.remove('filled')); input.focus();
             }
+        }
+    }
+
+    function openDashboardView() {
+        document.getElementById('dashboardView').classList.add('active');
+        document.getElementById('mainPage').style.display = 'none'; document.getElementById('mainFooter').style.display = 'none'; document.getElementById('cartFab').style.display = 'none';
+        updateLiveUI();
+
+        // Muat data awal
+        DB.getOrders().then(orders => {
+            knownOrderIds = new Set(orders.map(o => o.id));
+            renderDashboard(orders);
+        });
+
+        // Pasang listener real-time jika Firebase aktif
+        if (ordersListener) ordersListener(); // bersihkan listener lama
+        if (useFirebase) {
+            // Minta izin notifikasi browser
+            if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+
+            ordersListener = DB.onOrdersChange(orders => {
+                // Deteksi pesanan baru
+                const newOrders = orders.filter(o => !knownOrderIds.has(o.id));
+                if (newOrders.length > 0) {
+                    newOrders.forEach(o => {
+                        playChime();
+                        sendBrowserNotification('Pesanan Baru!', `${o.id} dari ${o.customer.name} — ${formatFull(o.total)}`);
+                        showToast(`Pesanan baru: ${o.id}`, 'fa-bell');
+                    });
+                    knownOrderIds = new Set(orders.map(o => o.id));
+                }
+                renderDashboard(orders, newOrders.map(o => o.id));
+            });
         }
     }
 
     function closeDashboard() {
+        if (ordersListener) { ordersListener(); ordersListener = null; }
         document.getElementById('dashboardView').classList.remove('active');
-        document.getElementById('mainPage').style.display = '';
-        document.getElementById('mainFooter').style.display = '';
-        document.getElementById('cartFab').style.display = '';
+        document.getElementById('mainPage').style.display = ''; document.getElementById('mainFooter').style.display = ''; document.getElementById('cartFab').style.display = '';
     }
 
-    function renderDashboard() {
-        const orders = getOrders();
+    function renderDashboard(orders, newIds = []) {
         const el = document.getElementById('dashboardContent');
-        const totalOrders = orders.length;
-        const totalRevenue = orders.reduce((s, o) => s + o.total, 0);
-        const pendingCount = orders.filter(o => o.status === 'pending').length;
-        const doneCount = orders.filter(o => o.status === 'done').length;
+        const totalO = orders.length, totalR = orders.reduce((s, o) => s + o.total, 0);
+        const pendC = orders.filter(o => o.status === 'pending').length, doneC = orders.filter(o => o.status === 'done').length;
+
+        let setupBanner = '';
+        if (!useFirebase) {
+            setupBanner = `
+            <div class="setup-banner">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(200,155,30,0.15);"><i class="fas fa-cloud-arrow-up" style="color:var(--accent);"></i></div>
+                    <div><p class="font-semibold text-sm">Aktifkan Real-Time</p><p class="text-[11px]" style="color:var(--muted);">Pesananan saat ini tersimpan di perangkat ini saja</p></div>
+                </div>
+                <div id="setupSteps">
+                    <button onclick="toggleSetup()" class="text-xs font-semibold px-4 py-2 rounded-xl" style="background:var(--accent);color:white;border:none;cursor:pointer;font-family:'Poppins',sans-serif;"><i class="fas fa-wrench mr-1.5"></i>Lihat Panduan Setup</button>
+                </div>
+                <div id="setupDetail" class="hidden mt-4">
+                    <div class="setup-step"><div class="setup-step-num">1</div><div>Buka <strong>console.firebase.google.com</strong>, buat project baru</div></div>
+                    <div class="setup-step"><div class="setup-step-num">2</div><div>Buat <strong>Realtime Database</strong> → pilih "Start in test mode"</div></div>
+                    <div class="setup-step"><div class="setup-step-num">3</div><div>Tambah <strong>Web App</strong> di Project Settings → copy config</div></div>
+                    <div class="setup-step"><div class="setup-step-num">4</div><div>Set <strong>Rules</strong> database menjadi:</div></div>
+                    <div class="code-block">{ "rules": { ".read": true, ".write": true } }</div>
+                    <div class="setup-step"><div class="setup-step-num">5</div><div>Paste config ke bagian <strong>FIREBASE_CONFIG</strong> di kode HTML</div></div>
+                    <p class="text-[11px] mt-2" style="color:var(--muted);">Setelah setup, buka halaman ini di HP & PC — pesanan akan sync otomatis!</p>
+                </div>
+            </div>`;
+        }
 
         el.innerHTML = `
+            ${setupBanner}
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
-                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);">
-                    <p class="text-3xl font-bold" style="color:var(--accent);">${totalOrders}</p>
-                    <p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Pesanan</p>
-                </div>
-                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);">
-                    <p class="text-xl font-bold" style="color:var(--greentea);">${formatPriceFull(totalRevenue)}</p>
-                    <p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Pendapatan</p>
-                </div>
-                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);">
-                    <p class="text-3xl font-bold" style="color:var(--thaitea-dark);">${pendingCount}</p>
-                    <p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Menunggu</p>
-                </div>
-                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);">
-                    <p class="text-3xl font-bold" style="color:var(--greentea-dark);">${doneCount}</p>
-                    <p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Selesai</p>
-                </div>
+                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-3xl font-bold" style="color:var(--accent);">${totalO}</p><p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Pesanan</p></div>
+                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-lg font-bold" style="color:var(--greentea);">${formatFull(totalR)}</p><p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Pendapatan</p></div>
+                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-3xl font-bold" style="color:var(--thaitea-dark);">${pendC}</p><p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Menunggu</p></div>
+                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-3xl font-bold" style="color:var(--greentea-dark);">${doneC}</p><p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Selesai</p></div>
             </div>
-            <div class="elegant-divider mb-8">
-                <span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--muted);">Semua Pesanan</span>
-            </div>
-            ${orders.length === 0 ? `
-                <div class="text-center py-20" style="background:var(--card);border:1px solid var(--border);border-radius:24px;">
-                    <div class="w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);">
-                        <i class="fas fa-inbox text-2xl" style="color:var(--border);"></i>
-                    </div>
-                    <p class="font-semibold" style="color:var(--muted);">Belum ada pesanan</p>
-                    <p class="text-xs mt-1" style="color:var(--muted);opacity:0.6;">Pesanan baru akan muncul di sini</p>
-                </div>
-            ` : orders.map(order => `
-                <div class="p-6 rounded-2xl mb-4" style="background:var(--card);border:1px solid var(--border);">
+            <div class="elegant-divider mb-8"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--muted);">Semua Pesanan</span></div>
+            ${!orders.length ? `<div class="text-center py-20" style="background:var(--card);border:1px solid var(--border);border-radius:24px;"><div class="w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);"><i class="fas fa-inbox text-2xl" style="color:var(--border);"></i></div><p class="font-semibold" style="color:var(--muted);">Belum ada pesanan</p><p class="text-xs mt-1" style="color:var(--muted);opacity:0.6;">Pesanan baru akan muncul otomatis ${useFirebase ? 'secara real-time' : 'di sini'}</p></div>` :
+            orders.map(o => `
+                <div class="p-6 rounded-2xl mb-4 ${newIds.includes(o.id) ? 'order-new' : ''}" style="background:var(--card);border:1px solid var(--border);">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-3">
-                            <span class="font-bold" style="color:var(--accent);">${order.id}</span>
-                            <span class="status-badge ${getStatusClass(order.status)}">${getStatusLabel(order.status)}</span>
+                            <span class="font-bold" style="color:var(--accent);">${o.id}</span>
+                            <span class="status-badge ${statusClass(o.status)}">${statusLabel(o.status)}</span>
+                            ${newIds.includes(o.id) ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:#FFF3E0;color:#E65100;">Baru</span>' : ''}
                         </div>
-                        <span class="text-xs" style="color:var(--muted);">${formatDate(order.createdAt)}</span>
+                        <span class="text-xs" style="color:var(--muted);">${formatDate(o.createdAt)}</span>
                     </div>
-                    <div class="flex flex-wrap gap-4 mb-3 text-sm" style="color:var(--muted);">
-                        <span><i class="fas fa-user mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${order.customer.name}</span>
-                        <span><i class="fas fa-phone mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${order.customer.phone}</span>
-                    </div>
-                    <p class="text-sm mb-4" style="color:var(--muted);"><i class="fas fa-location-dot mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${order.customer.address}</p>
+                    <div class="flex flex-wrap gap-4 mb-3 text-sm" style="color:var(--muted);"><span><i class="fas fa-user mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${o.customer.name}</span><span><i class="fas fa-phone mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${o.customer.phone}</span></div>
+                    <p class="text-sm mb-4" style="color:var(--muted);"><i class="fas fa-location-dot mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${o.customer.address}</p>
                     <div style="border-top:1px solid var(--border);padding-top:14px;">
-                        ${order.items.map(i => `
-                            <div class="flex items-center justify-between py-1.5 text-sm">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-2.5 h-2.5 rounded-full" style="background:${i.color};"></div>
-                                    <span>${i.drinkName} ${i.sizeLabel} x${i.quantity}</span>
-                                </div>
-                                <span class="font-medium">${formatPriceFull(i.price * i.quantity)}</span>
-                            </div>
-                        `).join('')}
-                        <div class="flex items-center justify-between pt-3 mt-2 font-bold" style="border-top:1px dashed var(--border);">
-                            <span>Total</span>
-                            <span style="color:var(--accent);">${formatPriceFull(order.total)}</span>
-                        </div>
+                        ${o.items.map(i => `<div class="flex items-center justify-between py-1.5 text-sm"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full" style="background:${i.color};"></div><span>${i.drinkName} ${i.sizeLabel} x${i.quantity}</span></div><span class="font-medium">${formatFull(i.price * i.quantity)}</span></div>`).join('')}
+                        <div class="flex items-center justify-between pt-3 mt-2 font-bold" style="border-top:1px dashed var(--border);"><span>Total</span><span style="color:var(--accent);">${formatFull(o.total)}</span></div>
                     </div>
-                    ${getNextStatus(order.status) ? `
-                        <div class="flex flex-wrap gap-2 mt-5">
-                            <button onclick="updateOrderStatus('${order.id}')" class="text-xs font-semibold px-5 py-2.5 rounded-xl" style="background:${order.status==='pending'?'var(--gold-light)':'var(--greentea-light)'};border:1px solid ${order.status==='pending'?'rgba(200,155,30,0.2)':'rgba(46,125,50,0.15)'};cursor:pointer;color:${order.status==='pending'?'var(--thaitea-dark)':'var(--greenea-dark)'};font-family:'Poppins',sans-serif;transition:all 0.2s;">
-                                <i class="fas fa-arrow-right mr-1.5"></i> Ubah ke "${getNextStatusLabel(order.status)}"
-                            </button>
-                            <button onclick="deleteOrder('${order.id}')" class="text-xs font-medium px-4 py-2.5 rounded-xl" style="background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--muted);font-family:'Poppins',sans-serif;transition:all 0.2s;" onmouseover="this.style.borderColor='#C62828';this.style.color='#C62828'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
-                                <i class="fas fa-trash-can mr-1"></i> Hapus
-                            </button>
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('')}
-        `;
+                    ${nextStatus(o.status) ? `<div class="flex flex-wrap gap-2 mt-5">
+                        <button onclick="doUpdateStatus('${o.id}','${nextStatus(o.status)}')" class="text-xs font-semibold px-5 py-2.5 rounded-xl" style="background:${o.status==='pending'?'var(--gold-light)':'var(--greentea-light)'};border:1px solid ${o.status==='pending'?'rgba(200,155,30,0.2)':'rgba(46,125,50,0.15)'};cursor:pointer;color:${o.status==='pending'?'var(--thaitea-dark)':'var(--greentea-dark)'};font-family:'Poppins',sans-serif;"><i class="fas fa-arrow-right mr-1.5"></i> Ubah ke "${nextStatusLabel(o.status)}"</button>
+                        <button onclick="doDeleteOrder('${o.id}')" class="text-xs font-medium px-4 py-2.5 rounded-xl" style="background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--muted);font-family:'Poppins',sans-serif;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--danger)';this.style.color='var(--danger)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'"><i class="fas fa-trash-can mr-1"></i> Hapus</button>
+                    </div>` : ''}
+                </div>`).join('')}`;
     }
 
-    function updateOrderStatus(orderId) {
-        const orders = getOrders();
-        const order = orders.find(o => o.id === orderId);
-        if (!order) return;
-        const next = getNextStatus(order.status);
-        if (!next) return;
-        order.status = next;
-        saveOrders(orders);
-        renderDashboard();
-        showToast(`Pesanan ${orderId} → "${getStatusLabel(next)}"`, 'fa-circle-check');
+    function toggleSetup() {
+        const d = document.getElementById('setupDetail');
+        d.classList.toggle('hidden');
     }
 
-    function deleteOrder(orderId) {
-        let orders = getOrders();
-        orders = orders.filter(o => o.id !== orderId);
-        saveOrders(orders);
-        renderDashboard();
-        showToast(`Pesanan ${orderId} dihapus`, 'fa-trash-can');
+    async function doUpdateStatus(id, status) {
+        try {
+            await DB.updateStatus(id, status);
+            if (!useFirebase) { const orders = await DB.getOrders(); renderDashboard(orders); }
+            showToast(`Pesanan ${id} → "${statusLabel(status)}"`, 'fa-circle-check');
+        } catch (e) { showToast('Gagal mengubah status', 'fa-circle-exclamation'); }
     }
 
-    function clearAllOrders() {
-        if (getOrders().length === 0) { showToast('Tidak ada pesanan', 'fa-circle-info'); return; }
-        const overlay = document.createElement('div');
-        overlay.className = 'modal-overlay active'; overlay.style.zIndex = '600';
-        overlay.innerHTML = `
-            <div class="modal-content p-7 text-center" style="max-width:380px;">
-                <div class="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style="background:#FFEBEE;border:1px solid rgba(198,40,40,0.1);">
-                    <i class="fas fa-triangle-exclamation text-xl" style="color:#C62828;"></i>
-                </div>
-                <h3 class="font-display text-xl font-bold mb-2">Hapus Semua Pesanan?</h3>
-                <p class="text-sm mb-6" style="color:var(--muted);">Tindakan ini tidak dapat dibatalkan.</p>
-                <div class="flex gap-3">
-                    <button class="btn-outline flex-1" id="cancelDel">Batal</button>
-                    <button class="flex-1 font-semibold py-3 px-4 rounded-xl" style="background:#C62828;color:white;border:none;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.2s;" id="confirmDel">Hapus</button>
-                </div>
-            </div>
-        `;
-        document.body.appendChild(overlay);
-        overlay.querySelector('#cancelDel').onclick = () => overlay.remove();
-        overlay.querySelector('#confirmDel').onclick = () => {
-            saveOrders([]); localStorage.removeItem('eska_last_id'); renderDashboard(); overlay.remove();
-            showToast('Semua pesanan dihapus', 'fa-trash-can');
-        };
+    async function doDeleteOrder(id) {
+        try {
+            await DB.deleteOrder(id);
+            if (!useFirebase) { const orders = await DB.getOrders(); renderDashboard(orders); }
+            showToast(`Pesanan ${id} dihapus`, 'fa-trash-can');
+        } catch (e) { showToast('Gagal menghapus', 'fa-circle-exclamation'); }
     }
 
-    /* ==========================================
-       NAVIGASI
-    ========================================== */
+    async function clearAllOrders() {
+        const orders = await DB.getOrders();
+        if (!orders.length) { showToast('Tidak ada pesanan', 'fa-circle-info'); return; }
+        const ov = document.createElement('div'); ov.className = 'modal-overlay active'; ov.style.zIndex = '600';
+        ov.innerHTML = `<div class="modal-content p-7 text-center" style="max-width:380px;"><div class="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style="background:#FFEBEE;border:1px solid rgba(198,40,40,0.1);"><i class="fas fa-triangle-exclamation text-xl" style="color:var(--danger);"></i></div><h3 class="font-display text-xl font-bold mb-2">Hapus Semua Pesanan?</h3><p class="text-sm mb-6" style="color:var(--muted);">Tindakan ini tidak dapat dibatalkan.</p><div class="flex gap-3"><button class="btn-outline flex-1" id="cDel">Batal</button><button class="flex-1 font-semibold py-3 px-4 rounded-xl" style="background:var(--danger);color:white;border:none;cursor:pointer;font-family:'Poppins',sans-serif;" id="dDel">Hapus</button></div></div>`;
+        document.body.appendChild(ov);
+        ov.querySelector('#cDel').onclick = () => ov.remove();
+        ov.querySelector('#dDel').onclick = async () => { await DB.deleteAllOrders(); if (useFirebase) { try { await fbDb.ref('eska/meta').remove(); } catch(e){} } knownOrderIds.clear(); renderDashboard([]); ov.remove(); showToast('Semua pesanan dihapus', 'fa-trash-can'); };
+    }
+
+    /* ===== NAVIGASI ===== */
     function goHome() {
         document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
         closeCart(); closeDashboard(); closeSharedOrder();
         document.getElementById('confirmModal').classList.remove('active');
-        document.body.style.overflow = '';
-        window.location.hash = '';
+        document.body.style.overflow = ''; window.location.hash = '';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ==========================================
-       DAUN TEH MENGAMBANG
-    ========================================== */
+    /* ===== EFEK VISUAL ===== */
     function createLeaves() {
-        const container = document.getElementById('leafContainer');
-        const colors = [
-            'rgba(200,155,30,0.2)', 'rgba(46,125,50,0.15)',
-            'rgba(139,106,16,0.15)', 'rgba(122,139,111,0.12)'
-        ];
+        const c = document.getElementById('leafContainer');
+        const cols = ['rgba(200,155,30,0.18)', 'rgba(46,125,50,0.14)', 'rgba(139,106,16,0.12)', 'rgba(122,139,111,0.1)'];
         for (let i = 0; i < 10; i++) {
-            const leaf = document.createElement('div');
-            leaf.className = 'tea-leaf';
-            const size = 5 + Math.random() * 8;
-            leaf.style.cssText = `
-                width: ${size}px; height: ${size * 0.6}px;
-                background: ${colors[Math.floor(Math.random() * colors.length)]};
-                left: ${Math.random() * 100}%;
-                animation-duration: ${12 + Math.random() * 18}s;
-                animation-delay: ${Math.random() * 12}s;
-            `;
-            container.appendChild(leaf);
+            const l = document.createElement('div'); l.className = 'tea-leaf';
+            const s = 5 + Math.random() * 8;
+            l.style.cssText = `width:${s}px;height:${s*0.6}px;background:${cols[Math.floor(Math.random()*cols.length)]};left:${Math.random()*100}%;animation-duration:${12+Math.random()*18}s;animation-delay:${Math.random()*12}s;`;
+            c.appendChild(l);
         }
     }
-
-    /* ==========================================
-       SCROLL EFFECTS
-    ========================================== */
-    function initScrollEffects() {
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 10);
-        }, { passive: true });
-
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
-            });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    function initScroll() {
+        const nb = document.getElementById('navbar');
+        window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+        const obs = new IntersectionObserver(e => e.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } }), { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     }
-
     function initParallax() {
         const blobs = document.getElementById('hero').querySelectorAll('.hero-blob');
-        window.addEventListener('scroll', () => {
-            const y = window.scrollY;
-            if (y < window.innerHeight) {
-                blobs.forEach((b, i) => { b.style.transform = `translateY(${y * (0.15 + i * 0.1)}px)`; });
-            }
-        }, { passive: true });
+        window.addEventListener('scroll', () => { const y = window.scrollY; if (y < window.innerHeight) blobs.forEach((b, i) => { b.style.transform = `translateY(${y*(0.15+i*0.1)}px)`; }); }, { passive: true });
     }
-
-    /* ==========================================
-       CEK HASH
-    ========================================== */
     function checkHash() {
-        const hash = window.location.hash;
-        if (hash.startsWith('#order/')) {
-            try {
-                const data = decodeURIComponent(escape(atob(hash.replace('#order/', ''))));
-                showSharedOrder(JSON.parse(data));
-            } catch (e) {
-                showToast('Link pesanan tidak valid', 'fa-circle-exclamation');
-                window.location.hash = '';
-            }
+        const h = window.location.hash;
+        if (h.startsWith('#order/')) {
+            try { showSharedOrder(JSON.parse(decodeURIComponent(escape(atob(h.replace('#order/', '')))))); }
+            catch (e) { showToast('Link pesanan tidak valid', 'fa-circle-exclamation'); window.location.hash = ''; }
         }
     }
 
-    /* ==========================================
-       KEYBOARD ESC
-    ========================================== */
-    document.addEventListener('keydown', (e) => {
+    /* ===== KEYBOARD ===== */
+    document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
-        const ids = ['confirmModal','checkoutModal','sizeModal','pinModal'];
-        for (const id of ids) {
-            if (document.getElementById(id).classList.contains('active')) {
-                document.getElementById(id).classList.remove('active');
-                document.body.style.overflow = ''; return;
-            }
+        for (const id of ['confirmModal','checkoutModal','sizeModal','pinModal']) {
+            if (document.getElementById(id).classList.contains('active')) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; return; }
         }
         if (document.getElementById('cartPanel').classList.contains('open')) { closeCart(); return; }
         if (document.getElementById('dashboardView').classList.contains('active')) { closeDashboard(); return; }
         if (document.getElementById('sharedOrderView').classList.contains('active')) { closeSharedOrder(); return; }
     });
 
-    /* ==========================================
-       INIT
-    ========================================== */
+    /* ===== INIT ===== */
     document.addEventListener('DOMContentLoaded', () => {
+        initFirebase();
         renderMenu();
         createLeaves();
-        initScrollEffects();
+        initScroll();
         initParallax();
-        updateCartBadge();
+        updateBadge();
         checkHash();
     });
     </script>
