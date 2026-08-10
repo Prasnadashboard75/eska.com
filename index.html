@@ -2,16 +2,16 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#FDF6EC">
     <title>EsKa - Rasanya Creamy Kental Dan Authentic</title>
-    <meta name="description" content="EsKa - Thai Tea & Green Tea Original. Rasanya Creamy Kental Dan Authentic. Pesan sekarang!">
+    <meta name="description" content="EsKa - Thai Tea & Green Tea Original. Pesan sekarang!">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
     <style>
         :root {
             --bg: #FDF6EC;
@@ -33,254 +33,125 @@
             --greentea-dark: #1B5E20;
             --cream: #FFF8F0;
             --danger: #C62828;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg);
-            color: var(--fg);
-            overflow-x: hidden;
-            min-height: 100vh;
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+        html{scroll-behavior:smooth;overflow-x:hidden;}
+        body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;min-height:100vh;min-height:100dvh;}
+        .font-display{font-family:'Cormorant Garamond',serif;}
+        body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.02;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23000000'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,246,236,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:all 0.4s;padding-top:env(safe-area-inset-top,0px);}
+        .navbar.scrolled{border-bottom-color:var(--border);box-shadow:0 1px 30px rgba(26,46,26,0.04);}
+        .hero{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 20% 40%,rgba(200,155,30,0.08) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(46,125,50,0.06) 0%,transparent 45%),radial-gradient(ellipse at 50% 85%,rgba(200,155,30,0.05) 0%,transparent 40%),linear-gradient(175deg,var(--cream) 0%,var(--bg) 40%,var(--bg-deep) 100%);position:relative;overflow:hidden;}
+        .deco-line{position:absolute;width:1px;opacity:0.06;background:linear-gradient(to bottom,transparent,var(--accent),transparent);}
+        .hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18;animation:blobFloat 10s ease-in-out infinite alternate;}
+        @keyframes blobFloat{0%{transform:translate(0,0) scale(1);}100%{transform:translate(20px,-15px) scale(1.08);}}
+        .tea-leaf{position:absolute;border-radius:0 50% 50% 50%;opacity:0;animation:leafFloat linear infinite;}
+        @keyframes leafFloat{0%{transform:translateY(100vh) rotate(0deg) scale(0.8);opacity:0;}8%{opacity:0.3;}85%{opacity:0.1;}100%{transform:translateY(-10vh) rotate(400deg) scale(1);opacity:0;}}
+        .steam-line{animation:steamRise 3s ease-in-out infinite;transform-origin:bottom center;}
+        @keyframes steamRise{0%{transform:translateY(0) scaleX(1);opacity:0.35;}50%{transform:translateY(-20px) scaleX(1.4);opacity:0.12;}100%{transform:translateY(-40px) scaleX(0.6);opacity:0;}}
+        .menu-card{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:transform 0.5s cubic-bezier(0.23,1,0.32,1),box-shadow 0.5s;opacity:0;transform:translateY(50px);position:relative;}
+        .menu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0;transition:opacity 0.4s;}
+        .menu-card.thaitea-card::before{background:linear-gradient(90deg,var(--thaitea),var(--gold));}
+        .menu-card.greentea-card::before{background:linear-gradient(90deg,var(--greentea),#66BB6A);}
+        .menu-card.visible{opacity:1;transform:translateY(0);transition:opacity 0.7s,transform 0.7s cubic-bezier(0.23,1,0.32,1);}
+        .menu-card:active{transform:scale(0.97)!important;}
+        @media(hover:hover){.menu-card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(26,46,26,0.08),0 8px 20px rgba(200,155,30,0.06);}.menu-card:hover::before{opacity:1;}}
+        .menu-card-visual{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+        .menu-card-visual::after{content:'';position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(transparent,white);}
+        .cup-shadow{filter:drop-shadow(0 12px 28px rgba(0,0,0,0.12));}
+        .size-option{border:1.5px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all 0.3s;background:var(--card);position:relative;overflow:hidden;}
+        .size-option:active{transform:scale(0.98);}
+        .size-option.selected{border-color:var(--accent);box-shadow:0 4px 20px rgba(200,155,30,0.12);background:var(--accent-light);}
+        .size-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all 0.3s;font-size:11px;color:white;flex-shrink:0;}
+        .size-option.selected .size-check{border-color:var(--accent);background:var(--accent);}
+        .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(26,46,26,0.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.35s;padding:16px;}
+        .modal-overlay.active{opacity:1;pointer-events:auto;}
+        .modal-content{background:var(--card);border-radius:24px;max-width:460px;width:100%;max-height:88vh;max-height:88dvh;overflow-y:auto;transform:translateY(30px) scale(0.96);transition:transform 0.4s cubic-bezier(0.23,1,0.32,1);box-shadow:0 32px 100px rgba(26,46,26,0.15);}
+        .modal-overlay.active .modal-content{transform:translateY(0) scale(1);}
+        .cart-panel{position:fixed;top:0;right:0;bottom:0;z-index:150;width:420px;max-width:100vw;background:var(--card);box-shadow:-10px 0 50px rgba(26,46,26,0.08);transform:translateX(100%);transition:transform 0.45s cubic-bezier(0.23,1,0.32,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:var(--safe-bottom);}
+        .cart-panel.open{transform:translateX(0);}
+        .cart-backdrop{position:fixed;inset:0;z-index:140;background:rgba(26,46,26,0.25);opacity:0;pointer-events:none;transition:opacity 0.35s;}
+        .cart-backdrop.open{opacity:1;pointer-events:auto;}
+        .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:white;border:none;border-radius:14px;padding:16px 28px;font-weight:600;font-size:15px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;font-family:'Poppins',sans-serif;letter-spacing:0.3px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+        .btn-primary:active{transform:scale(0.97);}
+        @media(hover:hover){.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,155,30,0.3);}}
+        .btn-primary:disabled{opacity:0.6;cursor:not-allowed;transform:none!important;box-shadow:none!important;}
+        .btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:14px;padding:14px 24px;font-weight:600;font-size:15px;cursor:pointer;transition:all 0.3s;font-family:'Poppins',sans-serif;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+        .btn-outline:active{transform:scale(0.97);}
+        @media(hover:hover){.btn-outline:hover{background:var(--accent-light);}}
+        .btn-sm{padding:10px 18px;font-size:13px;min-height:42px;border-radius:12px;}
+        .btn-danger{background:transparent;color:var(--danger);border:1.5px solid var(--danger);border-radius:12px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;transition:all 0.3s;font-family:'Poppins',sans-serif;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+        .btn-danger:active{transform:scale(0.97);}
+        .cart-fab{position:fixed;bottom:calc(24px + var(--safe-bottom));right:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:white;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(200,155,30,0.35);display:none;align-items:center;justify-content:center;font-size:20px;transition:all 0.3s;}
+        .cart-fab:active{transform:scale(0.92);}
+        @media(hover:hover){.cart-fab:hover{transform:scale(1.08);box-shadow:0 10px 36px rgba(200,155,30,0.4);}}
+        @media(max-width:640px){.cart-fab{display:flex;}}
+        .cart-fab-badge{position:absolute;top:-4px;right:-4px;background:var(--greentea-dark);color:white;min-width:22px;height:22px;border-radius:11px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--card);transform:scale(0);transition:transform 0.35s cubic-bezier(0.68,-0.55,0.27,1.55);padding:0 5px;}
+        .cart-fab-badge.show{transform:scale(1);}
+        .toast-container{position:fixed;top:80px;left:16px;right:16px;z-index:300;display:flex;flex-direction:column;gap:10px;pointer-events:none;}
+        @media(min-width:641px){.toast-container{left:auto;right:20px;width:340px;}}
+        .toast{background:var(--fg);color:var(--cream);padding:14px 18px;border-radius:14px;font-size:13px;font-weight:500;box-shadow:0 10px 40px rgba(26,46,26,0.25);transform:translateY(-20px);opacity:0;transition:all 0.4s cubic-bezier(0.23,1,0.32,1);display:flex;align-items:center;gap:10px;border-left:3px solid var(--accent);pointer-events:auto;}
+        .toast.show{transform:translateY(0);opacity:1;}
+        .form-input{width:100%;padding:16px 18px;border:1.5px solid var(--border);border-radius:14px;font-family:'Poppins',sans-serif;font-size:16px;background:var(--bg);color:var(--fg);transition:all 0.3s;outline:none;-webkit-appearance:none;appearance:none;}
+        .form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,155,30,0.1);}
+        .form-input::placeholder{color:var(--muted);opacity:0.5;}
+        textarea.form-input{resize:vertical;min-height:80px;}
+        .qty-btn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:700;color:var(--fg);transition:all 0.25s;font-family:'Poppins',sans-serif;}
+        .qty-btn:active{transform:scale(0.92);background:var(--accent-light);border-color:var(--accent);}
+        .status-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;white-space:nowrap;}
+        .status-pending{background:var(--gold-light);color:var(--thaitea-dark);}
+        .status-preparing{background:var(--greentea-light);color:var(--greentea-dark);}
+        .status-done{background:#E8F5E9;color:#1B5E20;}
+        .full-view{position:fixed;inset:0;z-index:500;background:var(--bg);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch;}
+        .full-view.active{display:block;}
+        .success-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--greentea),#4CAF50);display:flex;align-items:center;justify-content:center;color:white;font-size:40px;animation:successPop 0.6s cubic-bezier(0.68,-0.55,0.27,1.55);box-shadow:0 12px 40px rgba(46,125,50,0.25);}
+        @keyframes successPop{0%{transform:scale(0);}100%{transform:scale(1);}}
+        .pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);transition:all 0.25s;}
+        .pin-dot.filled{background:var(--accent);transform:scale(1.15);}
+        .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s,transform 0.8s cubic-bezier(0.23,1,0.32,1);}
+        .reveal.visible{opacity:1;transform:translateY(0);}
+        .elegant-divider{display:flex;align-items:center;gap:16px;color:var(--border);}
+        .elegant-divider::before,.elegant-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+        .live-dot{width:8px;height:8px;border-radius:50%;display:inline-block;animation:livePulse 2s ease-in-out infinite;}
+        @keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.8);}}
+        .order-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:14px;transition:all 0.3s;}
+        .order-card:active{transform:scale(0.99);}
+        .spinner{width:20px;height:20px;border:2.5px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;}
+        @keyframes spin{to{transform:rotate(360deg);}}
+        @media(max-width:640px){
+            .cart-panel{width:100vw;}
+            .menu-card-visual{height:180px;}
+            .hero-title{font-size:3.8rem!important;}
+            .modal-overlay{padding:0;align-items:flex-end;}
+            .modal-content{border-radius:24px 24px 0 0;max-height:90vh;max-height:90dvh;}
+            .toast-container{top:72px;left:12px;right:12px;}
         }
-        .font-display { font-family: 'Cormorant Garamond', serif; }
-        body::before {
-            content: '';
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            opacity: 0.02;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23000000'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        @media(max-width:380px){
+            .hero-title{font-size:3rem!important;}
+            .menu-card-visual{height:160px;}
         }
-        .navbar {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            background: rgba(253,246,236,0.82);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid transparent; transition: all 0.4s;
-        }
-        .navbar.scrolled { border-bottom-color: var(--border); box-shadow: 0 1px 30px rgba(26,46,26,0.04); }
-        .hero {
-            min-height: 100vh;
-            background:
-                radial-gradient(ellipse at 20% 40%, rgba(200,155,30,0.08) 0%, transparent 55%),
-                radial-gradient(ellipse at 80% 30%, rgba(46,125,50,0.06) 0%, transparent 45%),
-                radial-gradient(ellipse at 50% 85%, rgba(200,155,30,0.05) 0%, transparent 40%),
-                linear-gradient(175deg, var(--cream) 0%, var(--bg) 40%, var(--bg-deep) 100%);
-            position: relative; overflow: hidden;
-        }
-        .deco-line { position: absolute; width: 1px; opacity: 0.06; background: linear-gradient(to bottom, transparent, var(--accent), transparent); }
-        .hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; animation: blobFloat 10s ease-in-out infinite alternate; }
-        @keyframes blobFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(20px,-15px) scale(1.08); } }
-        .tea-leaf { position: absolute; border-radius: 0 50% 50% 50%; opacity: 0; animation: leafFloat linear infinite; }
-        @keyframes leafFloat {
-            0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0; }
-            8% { opacity: 0.35; } 85% { opacity: 0.15; }
-            100% { transform: translateY(-10vh) rotate(400deg) scale(1); opacity: 0; }
-        }
-        .steam-line { animation: steamRise 3s ease-in-out infinite; transform-origin: bottom center; }
-        @keyframes steamRise {
-            0% { transform: translateY(0) scaleX(1); opacity: 0.35; }
-            50% { transform: translateY(-20px) scaleX(1.4); opacity: 0.12; }
-            100% { transform: translateY(-40px) scaleX(0.6); opacity: 0; }
-        }
-        .menu-card {
-            background: var(--card); border-radius: 28px; overflow: hidden;
-            border: 1px solid var(--border); cursor: pointer;
-            transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s;
-            opacity: 0; transform: translateY(50px); position: relative;
-        }
-        .menu-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: 0; transition: opacity 0.4s; }
-        .menu-card.thaitea-card::before { background: linear-gradient(90deg, var(--thaitea), var(--gold)); }
-        .menu-card.greentea-card::before { background: linear-gradient(90deg, var(--greentea), #66BB6A); }
-        .menu-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.23,1,0.32,1); }
-        .menu-card:hover { transform: translateY(-10px); box-shadow: 0 24px 60px rgba(26,46,26,0.08), 0 8px 20px rgba(200,155,30,0.06); }
-        .menu-card:hover::before { opacity: 1; }
-        .menu-card-visual { height: 240px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        .menu-card-visual::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(transparent, white); }
-        .cup-shadow { filter: drop-shadow(0 12px 28px rgba(0,0,0,0.12)); }
-        .size-option {
-            border: 1.5px solid var(--border); border-radius: 18px; padding: 18px 20px;
-            cursor: pointer; transition: all 0.35s; background: var(--card); position: relative; overflow: hidden;
-        }
-        .size-option::after {
-            content: ''; position: absolute; top: 0; right: 0; width: 40px; height: 40px;
-            border-radius: 0 18px 0 40px; opacity: 0; transition: opacity 0.3s;
-        }
-        .size-option.thaitea-opt::after { background: var(--thaitea-light); }
-        .size-option.greentea-opt::after { background: var(--greentea-light); }
-        .size-option:hover { border-color: var(--accent); }
-        .size-option.selected { border-color: var(--accent); box-shadow: 0 4px 20px rgba(200,155,30,0.12); }
-        .size-option.selected::after { opacity: 1; }
-        .size-check {
-            width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.3s; font-size: 11px; color: white;
-        }
-        .size-option.selected .size-check { border-color: var(--accent); background: var(--accent); }
-        .modal-overlay {
-            position: fixed; inset: 0; z-index: 200; background: rgba(26,46,26,0.4);
-            backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.35s;
-        }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
-        .modal-content {
-            background: var(--card); border-radius: 28px; max-width: 460px; width: 92%;
-            max-height: 90vh; overflow-y: auto;
-            transform: translateY(30px) scale(0.96);
-            transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
-            box-shadow: 0 32px 100px rgba(26,46,26,0.15);
-        }
-        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
-        .cart-panel {
-            position: fixed; top: 0; right: 0; bottom: 0; z-index: 150; width: 420px; max-width: 100vw;
-            background: var(--card); box-shadow: -10px 0 50px rgba(26,46,26,0.08);
-            transform: translateX(100%); transition: transform 0.45s cubic-bezier(0.23,1,0.32,1);
-            display: flex; flex-direction: column;
-        }
-        .cart-panel.open { transform: translateX(0); }
-        .cart-backdrop { position: fixed; inset: 0; z-index: 140; background: rgba(26,46,26,0.25); opacity: 0; pointer-events: none; transition: opacity 0.35s; }
-        .cart-backdrop.open { opacity: 1; pointer-events: auto; }
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-            color: white; border: none; border-radius: 16px; padding: 15px 30px;
-            font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.35s;
-            position: relative; overflow: hidden; font-family: 'Poppins', sans-serif; letter-spacing: 0.3px;
-        }
-        .btn-primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent); opacity: 0; transition: opacity 0.3s; }
-        .btn-primary:hover::before { opacity: 1; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,155,30,0.3); }
-        .btn-primary:active { transform: translateY(0); }
-        .btn-outline {
-            background: transparent; color: var(--accent); border: 1.5px solid var(--accent);
-            border-radius: 16px; padding: 13px 26px; font-weight: 600; font-size: 15px;
-            cursor: pointer; transition: all 0.3s; font-family: 'Poppins', sans-serif;
-        }
-        .btn-outline:hover { background: var(--accent-light); }
-        .cart-fab {
-            position: fixed; bottom: 28px; right: 28px; z-index: 90; width: 62px; height: 62px;
-            border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-            color: white; border: none; cursor: pointer;
-            box-shadow: 0 8px 30px rgba(200,155,30,0.3);
-            display: flex; align-items: center; justify-content: center; font-size: 22px; transition: all 0.3s;
-        }
-        .cart-fab:hover { transform: scale(1.08); box-shadow: 0 10px 36px rgba(200,155,30,0.4); }
-        .cart-fab-badge {
-            position: absolute; top: -3px; right: -3px; background: var(--greentea-dark); color: white;
-            min-width: 22px; height: 22px; border-radius: 11px; font-size: 11px; font-weight: 700;
-            display: flex; align-items: center; justify-content: center;
-            border: 2.5px solid var(--card); transform: scale(0);
-            transition: transform 0.35s cubic-bezier(0.68,-0.55,0.27,1.55); padding: 0 4px;
-        }
-        .cart-fab-badge.show { transform: scale(1); }
-        .toast-container { position: fixed; top: 84px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 10px; }
-        .toast {
-            background: var(--fg); color: var(--cream); padding: 16px 22px; border-radius: 16px;
-            font-size: 13px; font-weight: 500; box-shadow: 0 10px 40px rgba(26,46,26,0.2);
-            transform: translateX(130%); transition: transform 0.45s cubic-bezier(0.23,1,0.32,1);
-            display: flex; align-items: center; gap: 10px; max-width: 340px; border-left: 3px solid var(--accent);
-        }
-        .toast.show { transform: translateX(0); }
-        .qty-btn {
-            width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid var(--border);
-            background: var(--card); display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 16px; font-weight: 700; color: var(--fg);
-            transition: all 0.25s; font-family: 'Poppins', sans-serif;
-        }
-        .qty-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
-        .form-input {
-            width: 100%; padding: 15px 18px; border: 1.5px solid var(--border); border-radius: 16px;
-            font-family: 'Poppins', sans-serif; font-size: 14px; background: var(--bg);
-            color: var(--fg); transition: all 0.3s; outline: none;
-        }
-        .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,155,30,0.1); }
-        .form-input::placeholder { color: var(--muted); opacity: 0.5; }
-        .status-badge {
-            display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px;
-            border-radius: 24px; font-size: 11px; font-weight: 600;
-            text-transform: uppercase; letter-spacing: 0.8px;
-        }
-        .status-pending { background: var(--gold-light); color: var(--thaitea-dark); }
-        .status-preparing { background: var(--greentea-light); color: var(--greentea-dark); }
-        .status-done { background: #E8F5E9; color: #1B5E20; }
-        .full-view { position: fixed; inset: 0; z-index: 500; background: var(--bg); overflow-y: auto; display: none; }
-        .full-view.active { display: block; }
-        .success-circle {
-            width: 110px; height: 110px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--greentea), #4CAF50);
-            display: flex; align-items: center; justify-content: center;
-            color: white; font-size: 44px; animation: successPop 0.6s cubic-bezier(0.68,-0.55,0.27,1.55);
-            box-shadow: 0 12px 40px rgba(46,125,50,0.25);
-        }
-        @keyframes successPop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
-        .pin-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--accent); transition: all 0.25s; }
-        .pin-dot.filled { background: var(--accent); transform: scale(1.1); }
-        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.23,1,0.32,1); }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .elegant-divider { display: flex; align-items: center; gap: 16px; color: var(--border); }
-        .elegant-divider::before, .elegant-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
-        @keyframes newOrderPulse {
-            0% { box-shadow: 0 0 0 0 rgba(200,155,30,0.35); }
-            70% { box-shadow: 0 0 0 14px rgba(200,155,30,0); }
-            100% { box-shadow: 0 0 0 0 rgba(200,155,30,0); }
-        }
-        .order-new { animation: newOrderPulse 1.2s ease-out 2; }
-        .live-dot {
-            width: 8px; height: 8px; border-radius: 50%; display: inline-block;
-            animation: livePulse 2s ease-in-out infinite;
-        }
-        @keyframes livePulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.8); }
-        }
-        .setup-banner {
-            background: linear-gradient(135deg, var(--accent-light), var(--gold-light));
-            border: 1px solid rgba(200,155,30,0.15); border-radius: 20px;
-            padding: 24px; margin-bottom: 24px;
-        }
-        .setup-step {
-            display: flex; gap: 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.6;
-        }
-        .setup-step-num {
-            width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
-            background: var(--accent); color: white; font-size: 11px; font-weight: 700;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .code-block {
-            background: var(--fg); color: var(--cream); padding: 12px 16px;
-            border-radius: 12px; font-family: 'Courier New', monospace; font-size: 11px;
-            overflow-x: auto; white-space: pre; margin: 8px 0; line-height: 1.6;
-        }
-        @media (max-width: 640px) {
-            .cart-panel { width: 100vw; }
-            .menu-card-visual { height: 200px; }
-            .hero-title { font-size: 4rem !important; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-        }
-        @media print {
-            .navbar, .cart-fab, .cart-panel, .cart-backdrop, .modal-overlay, footer { display: none !important; }
-            .full-view { position: static; }
-        }
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}}
+        @media(print){.navbar,.cart-fab,.cart-panel,.cart-backdrop,.modal-overlay,footer{display:none!important;}.full-view{position:static;}}
+        ::-webkit-scrollbar{width:4px;}
+        ::-webkit-scrollbar-track{background:transparent;}
+        ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
     </style>
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar" id="navbar" role="navigation" aria-label="Navigasi utama">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 no-underline" onclick="goHome()">
-                <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-hover));display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:17px;box-shadow:0 3px 12px rgba(200,155,30,0.25);" class="font-display">E</div>
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 no-underline" onclick="goHome()">
+                <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-hover));display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:15px;box-shadow:0 3px 12px rgba(200,155,30,0.25);" class="font-display">E</div>
                 <div>
-                    <span class="font-display text-xl font-bold" style="color:var(--fg);line-height:1;">EsKa</span>
-                    <span class="block text-[10px] font-medium tracking-widest uppercase" style="color:var(--muted);">Premium Tea</span>
+                    <span class="font-display text-lg sm:text-xl font-bold" style="color:var(--fg);line-height:1;">EsKa</span>
+                    <span class="block text-[9px] font-medium tracking-widest uppercase" style="color:var(--muted);">Premium Tea</span>
                 </div>
             </a>
             <div class="flex items-center gap-2">
                 <a href="#menu" class="hidden sm:inline-flex items-center gap-2 text-sm font-medium no-underline px-4 py-2 rounded-xl" style="color:var(--muted);transition:all 0.25s;" onmouseover="this.style.color='var(--accent)';this.style.background='var(--accent-light)'" onmouseout="this.style.color='var(--muted)';this.style.background='transparent'"><i class="fas fa-mug-hot text-xs"></i> Menu</a>
-                <button onclick="openCart()" class="relative w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg-deep);border:1px solid var(--border);cursor:pointer;color:var(--fg);transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'" aria-label="Buka keranjang">
+                <button onclick="openCart()" class="relative w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg-deep);border:1px solid var(--border);cursor:pointer;color:var(--fg);transition:all 0.25s;" aria-label="Buka keranjang">
                     <i class="fas fa-shopping-bag text-sm"></i>
                     <span id="navCartBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 rounded-full text-white text-[10px] font-bold flex items-center justify-center px-1" style="background:var(--greentea-dark);display:none;border:2px solid var(--bg);">0</span>
                 </button>
@@ -288,76 +159,81 @@
         </div>
     </nav>
 
-    <!-- HALAMAN UTAMA -->
     <main id="mainPage">
-        <!-- HERO -->
-        <section class="hero flex items-center justify-center pt-16" id="hero" aria-label="Hero">
+        <section class="hero flex items-center justify-center pt-14 sm:pt-16" id="hero" aria-label="Hero">
             <div class="deco-line" style="height:30%;top:10%;left:15%;"></div>
             <div class="deco-line" style="height:25%;top:25%;right:20%;"></div>
-            <div class="deco-line" style="height:35%;bottom:10%;left:70%;"></div>
-            <div class="hero-blob" style="width:350px;height:350px;background:rgba(200,155,30,0.12);top:5%;left:-8%;"></div>
-            <div class="hero-blob" style="width:250px;height:250px;background:rgba(46,125,50,0.08);bottom:10%;right:-5%;animation-delay:4s;"></div>
-            <div class="hero-blob" style="width:180px;height:180px;background:rgba(200,155,30,0.07);top:55%;left:35%;animation-delay:7s;"></div>
+            <div class="hero-blob" style="width:300px;height:300px;background:rgba(200,155,30,0.12);top:5%;left:-8%;"></div>
+            <div class="hero-blob" style="width:220px;height:220px;background:rgba(46,125,50,0.08);bottom:10%;right:-5%;animation-delay:4s;"></div>
             <div id="leafContainer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
             <div class="relative z-10 text-center px-5 max-w-3xl mx-auto">
-                <div class="flex justify-center mb-10">
-                    <svg viewBox="0 0 220 200" width="200" height="180" class="cup-shadow" aria-hidden="true">
+                <div class="flex justify-center mb-8 sm:mb-10">
+                    <svg viewBox="0 0 220 200" width="160" height="145" class="cup-shadow sm:hidden" aria-hidden="true">
                         <ellipse cx="105" cy="180" rx="85" ry="16" fill="var(--bg-deep)" stroke="var(--border)" stroke-width="1"/>
                         <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="var(--cream)" stroke="var(--border)" stroke-width="1.5"/>
                         <path d="M148 96 Q185 96 185 130 Q185 162 148 162" fill="none" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M53 90 L61 158 Q78 176 125 176 L145 158 Q153 90 145 90 Z" fill="url(#teaGradHero)" opacity="0.82"/>
+                        <path d="M53 90 L61 158 Q78 176 125 176 L145 158 Q153 90 145 90 Z" fill="url(#tgm)" opacity="0.82"/>
+                        <ellipse cx="100" cy="93" rx="42" ry="7" fill="rgba(255,255,255,0.35)"/>
+                        <path class="steam-line" d="M82 64 Q76 42 82 20" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.25"/>
+                        <path class="steam-line" d="M105 58 Q99 36 105 14" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.2" style="animation-delay:0.5s"/>
+                        <path class="steam-line" d="M128 64 Q122 42 128 20" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.25" style="animation-delay:1s"/>
+                        <defs><linearGradient id="tgm" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--thaitea)"/><stop offset="100%" stop-color="var(--thaitea-dark)"/></linearGradient></defs>
+                    </svg>
+                    <svg viewBox="0 0 220 200" width="200" height="180" class="cup-shadow hidden sm:block" aria-hidden="true">
+                        <ellipse cx="105" cy="180" rx="85" ry="16" fill="var(--bg-deep)" stroke="var(--border)" stroke-width="1"/>
+                        <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="var(--cream)" stroke="var(--border)" stroke-width="1.5"/>
+                        <path d="M148 96 Q185 96 185 130 Q185 162 148 162" fill="none" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M53 90 L61 158 Q78 176 125 176 L145 158 Q153 90 145 90 Z" fill="url(#tgd)" opacity="0.82"/>
                         <ellipse cx="100" cy="93" rx="42" ry="7" fill="rgba(255,255,255,0.35)"/>
                         <path d="M65 130 Q100 125 140 132" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none" stroke-linecap="round"/>
                         <path class="steam-line" d="M82 64 Q76 42 82 20" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.25"/>
                         <path class="steam-line" d="M105 58 Q99 36 105 14" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.2" style="animation-delay:0.5s"/>
                         <path class="steam-line" d="M128 64 Q122 42 128 20" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.25" style="animation-delay:1s"/>
-                        <defs><linearGradient id="teaGradHero" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--thaitea)"/><stop offset="100%" stop-color="var(--thaitea-dark)"/></linearGradient></defs>
+                        <defs><linearGradient id="tgd" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--thaitea)"/><stop offset="100%" stop-color="var(--thaitea-dark)"/></linearGradient></defs>
                     </svg>
                 </div>
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-5" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);">
                     <div class="w-2 h-2 rounded-full" style="background:var(--accent);"></div>
-                    <span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--thaitea-dark);">Premium Tea Drink</span>
+                    <span class="text-[11px] sm:text-xs font-semibold tracking-widest uppercase" style="color:var(--thaitea-dark);">Premium Tea Drink</span>
                 </div>
                 <h1 class="font-display font-bold hero-title" style="font-size:5.5rem;line-height:0.95;color:var(--fg);letter-spacing:-1px;">EsKa</h1>
-                <p class="mt-5 text-lg sm:text-xl font-light tracking-wide" style="color:var(--muted);line-height:1.6;">Rasanya Creamy Kental<br class="sm:hidden"> Dan Authentic</p>
-                <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center items-center">
-                    <a href="#menu" class="btn-primary inline-flex items-center gap-2.5" style="text-decoration:none;"><i class="fas fa-mug-hot text-sm"></i> Lihat Menu</a>
-                    <button onclick="sharePage()" class="btn-outline inline-flex items-center gap-2.5"><i class="fas fa-share-nodes text-sm"></i> Share EsKa</button>
+                <p class="mt-4 text-base sm:text-lg font-light tracking-wide" style="color:var(--muted);line-height:1.6;">Rasanya Creamy Kental<br class="sm:hidden"> Dan Authentic</p>
+                <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 justify-center items-center">
+                    <a href="#menu" class="btn-primary w-full sm:w-auto" style="text-decoration:none;max-width:280px;"><i class="fas fa-mug-hot text-sm"></i> Lihat Menu</a>
+                    <button onclick="sharePage()" class="btn-outline w-full sm:w-auto" style="max-width:280px;"><i class="fas fa-share-nodes text-sm"></i> Share EsKa</button>
                 </div>
-                <div class="mt-20 animate-bounce" style="color:var(--border);"><i class="fas fa-chevron-down"></i></div>
+                <div class="mt-16 sm:mt-20 animate-bounce" style="color:var(--border);"><i class="fas fa-chevron-down"></i></div>
             </div>
         </section>
 
-        <!-- MENU -->
-        <section id="menu" class="py-24 sm:py-32 px-5 sm:px-8" aria-label="Daftar Menu">
+        <section id="menu" class="py-20 sm:py-28 px-5 sm:px-8" aria-label="Daftar Menu">
             <div class="max-w-4xl mx-auto">
-                <div class="text-center mb-16 reveal">
-                    <div class="elegant-divider mb-6"><i class="fas fa-diamond text-[8px]" style="color:var(--accent);"></i></div>
-                    <h2 class="font-display text-4xl sm:text-5xl font-bold" style="color:var(--fg);">Menu Kami</h2>
-                    <p class="mt-4 text-sm leading-relaxed" style="color:var(--muted);max-width:420px;margin-left:auto;margin-right:auto;">Dua varian rasa istimewa, disajikan dengan bahan pilihan untuk pengalaman minum teh terbaik.</p>
+                <div class="text-center mb-12 sm:mb-16 reveal">
+                    <div class="elegant-divider mb-5"><i class="fas fa-diamond text-[8px]" style="color:var(--accent);"></i></div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold" style="color:var(--fg);">Menu Kami</h2>
+                    <p class="mt-3 sm:mt-4 text-sm leading-relaxed" style="color:var(--muted);max-width:400px;margin-left:auto;margin-right:auto;">Dua varian rasa istimewa dengan bahan pilihan untuk pengalaman minum teh terbaik.</p>
                 </div>
-                <div class="grid sm:grid-cols-2 gap-7 sm:gap-9" id="menuGrid"></div>
+                <div class="grid sm:grid-cols-2 gap-5 sm:gap-8" id="menuGrid"></div>
             </div>
         </section>
 
-        <!-- INFO -->
-        <section class="py-20 px-5 sm:px-8 reveal" aria-label="Informasi">
+        <section class="py-16 sm:py-20 px-5 sm:px-8 reveal" aria-label="Informasi">
             <div class="max-w-4xl mx-auto">
-                <div class="elegant-divider mb-12"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--muted);">Kenapa EsKa</span></div>
-                <div class="grid sm:grid-cols-3 gap-5">
-                    <div class="text-center p-7 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--accent-light);"><i class="fas fa-leaf text-lg" style="color:var(--accent);"></i></div>
-                        <h3 class="font-semibold mb-2 text-sm">Bahan Premium</h3>
-                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Teh asli pilihan dari petani terbaik, tanpa bahan pengawet</p>
+                <div class="elegant-divider mb-10"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--muted);">Kenapa EsKa</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="text-center p-6 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                        <div class="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background:var(--accent-light);"><i class="fas fa-leaf text-base" style="color:var(--accent);"></i></div>
+                        <h3 class="font-semibold mb-1.5 text-sm">Bahan Premium</h3>
+                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Teh asli pilihan dari petani terbaik, tanpa pengawet</p>
                     </div>
-                    <div class="text-center p-7 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--greentea-light);"><i class="fas fa-droplet text-lg" style="color:var(--greentea);"></i></div>
-                        <h3 class="font-semibold mb-2 text-sm">Creamy Kental</h3>
-                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Susu kental berkualitas tinggi dengan tekstur yang sempurna</p>
+                    <div class="text-center p-6 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                        <div class="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background:var(--greentea-light);"><i class="fas fa-droplet text-base" style="color:var(--greentea);"></i></div>
+                        <h3 class="font-semibold mb-1.5 text-sm">Creamy Kental</h3>
+                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Susu kental berkualitas tinggi dengan tekstur sempurna</p>
                     </div>
-                    <div class="text-center p-7 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                        <div class="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--gold-light);"><i class="fas fa-certificate text-lg" style="color:var(--thaitea-dark);"></i></div>
-                        <h3 class="font-semibold mb-2 text-sm">Rasa Authentic</h3>
+                    <div class="text-center p-6 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                        <div class="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background:var(--gold-light);"><i class="fas fa-certificate text-base" style="color:var(--thaitea-dark);"></i></div>
+                        <h3 class="font-semibold mb-1.5 text-sm">Rasa Authentic</h3>
                         <p class="text-xs leading-relaxed" style="color:var(--muted);">Resep asli yang telah teruji dan dijamin keasliannya</p>
                     </div>
                 </div>
@@ -365,30 +241,28 @@
         </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer id="mainFooter" class="py-12 px-5 sm:px-8" style="background:var(--fg);color:rgba(253,246,236,0.5);">
+    <footer id="mainFooter" class="py-10 px-5 sm:px-8" style="background:var(--fg);color:rgba(253,246,236,0.5);">
         <div class="max-w-4xl mx-auto text-center">
-            <div class="elegant-divider mb-8" style="color:rgba(253,246,236,0.15);"><i class="fas fa-diamond text-[6px]" style="color:var(--accent);"></i></div>
-            <div class="font-display text-3xl font-bold mb-2" style="color:var(--cream);">EsKa</div>
-            <p class="text-sm mb-6" style="color:rgba(253,246,236,0.4);">Rasanya Creamy Kental Dan Authentic</p>
-            <div class="flex justify-center gap-3 mb-8">
-                <a href="#" onclick="sharePage();return false;" class="w-10 h-10 rounded-full flex items-center justify-center transition-all" style="background:rgba(253,246,236,0.06);color:rgba(253,246,236,0.5);" onmouseover="this.style.background='rgba(200,155,30,0.2)';this.style.color='var(--accent)'" onmouseout="this.style.background='rgba(253,246,236,0.06)';this.style.color='rgba(253,246,236,0.5)'" aria-label="Share"><i class="fas fa-share-nodes text-sm"></i></a>
-                <a href="#" onclick="openDashboard();return false;" class="w-10 h-10 rounded-full flex items-center justify-center transition-all" style="background:rgba(253,246,236,0.06);color:rgba(253,246,236,0.5);" onmouseover="this.style.background='rgba(200,155,30,0.2)';this.style.color='var(--accent)'" onmouseout="this.style.background='rgba(253,246,236,0.06)';this.style.color='rgba(253,246,236,0.5)'" aria-label="Dashboard"><i class="fas fa-lock text-sm"></i></a>
+            <div class="elegant-divider mb-6" style="color:rgba(253,246,236,0.15);"><i class="fas fa-diamond text-[6px]" style="color:var(--accent);"></i></div>
+            <div class="font-display text-2xl font-bold mb-1" style="color:var(--cream);">EsKa</div>
+            <p class="text-sm mb-5" style="color:rgba(253,246,236,0.4);">Rasanya Creamy Kental Dan Authentic</p>
+            <div class="flex justify-center gap-3 mb-6">
+                <button onclick="sharePage()" class="w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(253,246,236,0.06);color:rgba(253,246,236,0.5);border:none;cursor:pointer;" aria-label="Share"><i class="fas fa-share-nodes text-sm"></i></button>
+                <button onclick="openDashboard()" class="w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(253,246,236,0.06);color:rgba(253,246,236,0.5);border:none;cursor:pointer;" aria-label="Dashboard"><i class="fas fa-lock text-sm"></i></button>
             </div>
             <p class="text-xs" style="opacity:0.3;">&copy; 2025 EsKa. Semua hak dilindungi.</p>
         </div>
     </footer>
 
-    <!-- MODAL PILIH UKURAN -->
     <div class="modal-overlay" id="sizeModal" role="dialog" aria-modal="true">
-        <div class="modal-content p-7 sm:p-8">
-            <div class="flex items-center justify-between mb-6">
-                <h3 class="font-display text-2xl font-bold">Pilih Ukuran</h3>
-                <button onclick="closeSizeModal()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
+        <div class="modal-content p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display text-xl sm:text-2xl font-bold">Pilih Ukuran</h3>
+                <button onclick="closeSizeModal()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);flex-shrink:0;" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
             </div>
-            <div class="flex items-center gap-3 mb-7 p-4 rounded-2xl" id="sizeModalDrinkInfo" style="background:var(--bg);border:1px solid var(--border);"></div>
-            <div class="space-y-3 mb-6" id="sizeOptions"></div>
-            <div class="flex items-center justify-between mb-6 p-4 rounded-2xl" style="background:var(--bg);border:1px solid var(--border);">
+            <div class="flex items-center gap-3 mb-5 p-3 rounded-2xl" id="sizeModalDrinkInfo" style="background:var(--bg);border:1px solid var(--border);"></div>
+            <div class="space-y-3 mb-5" id="sizeOptions"></div>
+            <div class="flex items-center justify-between mb-5 p-3 rounded-2xl" style="background:var(--bg);border:1px solid var(--border);">
                 <span class="font-medium text-sm" style="color:var(--muted);">Jumlah</span>
                 <div class="flex items-center gap-4">
                     <button class="qty-btn" onclick="changeQty(-1)" aria-label="Kurangi">-</button>
@@ -396,150 +270,111 @@
                     <button class="qty-btn" onclick="changeQty(1)" aria-label="Tambah">+</button>
                 </div>
             </div>
-            <div class="flex items-center justify-between mb-7 p-4 rounded-2xl" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.12);">
+            <div class="flex items-center justify-between mb-6 p-4 rounded-2xl" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.12);">
                 <span class="font-medium text-sm" style="color:var(--thaitea-dark);">Subtotal</span>
                 <span class="font-bold text-xl" style="color:var(--accent);" id="sizeSubtotal">Rp 0</span>
             </div>
-            <button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="addToCart()"><i class="fas fa-cart-plus text-sm"></i> Tambah ke Keranjang</button>
+            <button class="btn-primary w-full" onclick="addToCart()"><i class="fas fa-cart-plus text-sm"></i> Tambah ke Keranjang</button>
         </div>
     </div>
 
-    <!-- CART BACKDROP -->
     <div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
 
-    <!-- CART PANEL -->
     <aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Keranjang">
-        <div class="p-6 flex items-center justify-between" style="border-bottom:1px solid var(--border);">
-            <div><h3 class="font-display text-xl font-bold">Keranjang</h3><p class="text-xs" style="color:var(--muted);" id="cartCount">0 item</p></div>
-            <button onclick="closeCart()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
+        <div class="p-5 flex items-center justify-between" style="border-bottom:1px solid var(--border);">
+            <div><h3 class="font-display text-lg font-bold">Keranjang</h3><p class="text-xs" style="color:var(--muted);" id="cartCount">0 item</p></div>
+            <button onclick="closeCart()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);flex-shrink:0;" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
         </div>
-        <div class="flex-1 overflow-y-auto p-6" id="cartItems"></div>
-        <div class="p-6" style="border-top:1px solid var(--border);" id="cartFooter"></div>
+        <div class="flex-1 overflow-y-auto p-5" id="cartItems"></div>
+        <div class="p-5" style="border-top:1px solid var(--border);" id="cartFooter"></div>
     </aside>
 
-    <!-- MODAL CHECKOUT -->
     <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true">
-        <div class="modal-content p-7 sm:p-8">
-            <div class="flex items-center justify-between mb-6">
-                <h3 class="font-display text-2xl font-bold">Checkout</h3>
-                <button onclick="closeCheckout()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
+        <div class="modal-content p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display text-xl sm:text-2xl font-bold">Checkout</h3>
+                <button onclick="closeCheckout()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);flex-shrink:0;" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
             </div>
             <form id="checkoutForm" onsubmit="submitOrder(event)" novalidate>
-                <div class="space-y-4 mb-6">
-                    <div><label class="block text-sm font-medium mb-2" for="custName">Nama Lengkap</label><input type="text" id="custName" class="form-input" placeholder="Masukkan nama Anda" required><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errName">Nama wajib diisi</p></div>
-                    <div><label class="block text-sm font-medium mb-2" for="custPhone">No. WhatsApp</label><input type="tel" id="custPhone" class="form-input" placeholder="08xxxxxxxxxx" required><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errPhone">Nomor HP wajib diisi</p></div>
-                    <div><label class="block text-sm font-medium mb-2" for="custAddress">Alamat Pengiriman</label><textarea id="custAddress" class="form-input" rows="3" placeholder="Tulis alamat lengkap Anda" required style="resize:vertical;"></textarea><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errAddress">Alamat wajib diisi</p></div>
+                <div class="space-y-4 mb-5">
+                    <div>
+                        <label class="block text-sm font-medium mb-2" for="custName">Nama Lengkap</label>
+                        <input type="text" id="custName" class="form-input" placeholder="Masukkan nama Anda" required autocomplete="name">
+                        <p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errName">Nama wajib diisi</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2" for="custPhone">No. WhatsApp</label>
+                        <input type="tel" id="custPhone" class="form-input" placeholder="08xxxxxxxxxx" required inputmode="tel" autocomplete="tel">
+                        <p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errPhone">Nomor HP wajib diisi</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2" for="custAddress">Alamat Pengiriman</label>
+                        <textarea id="custAddress" class="form-input" rows="3" placeholder="Tulis alamat lengkap Anda" required autocomplete="street-address"></textarea>
+                        <p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errAddress">Alamat wajib diisi</p>
+                    </div>
                 </div>
-                <div class="p-5 rounded-2xl mb-6" style="background:var(--bg);border:1px solid var(--border);">
+                <div class="p-4 rounded-2xl mb-5" style="background:var(--bg);border:1px solid var(--border);">
                     <p class="text-xs font-semibold uppercase tracking-wider mb-3" style="color:var(--muted);">Ringkasan Pesanan</p>
                     <div id="checkoutSummary"></div>
-                    <div class="flex items-center justify-between mt-4 pt-4" style="border-top:1px dashed var(--border);"><span class="font-bold text-sm">Total</span><span class="font-bold text-xl" style="color:var(--accent);" id="checkoutTotal">Rp 0</span></div>
+                    <div class="flex items-center justify-between mt-3 pt-3" style="border-top:1px dashed var(--border);"><span class="font-bold text-sm">Total</span><span class="font-bold text-xl" style="color:var(--accent);" id="checkoutTotal">Rp 0</span></div>
                 </div>
-                <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2.5"><i class="fas fa-check text-sm"></i> Konfirmasi Pesanan</button>
+                <button type="submit" class="btn-primary w-full" id="submitBtn"><i class="fas fa-check text-sm"></i> Konfirmasi Pesanan</button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI -->
     <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true">
-        <div class="modal-content p-8 text-center">
-            <div class="flex justify-center mb-6"><div class="success-circle"><i class="fas fa-check"></i></div></div>
+        <div class="modal-content p-7 sm:p-8 text-center">
+            <div class="flex justify-center mb-5"><div class="success-circle"><i class="fas fa-check"></i></div></div>
             <h3 class="font-display text-2xl font-bold mb-2">Pesanan Berhasil</h3>
             <p class="text-xs font-medium uppercase tracking-wider mb-1" style="color:var(--muted);">Nomor Pesanan</p>
-            <p class="text-2xl font-bold mb-6" style="color:var(--accent);" id="confirmOrderId">ESK-000001</p>
-            <div class="text-left p-5 rounded-2xl mb-6" style="background:var(--bg);border:1px solid var(--border);" id="confirmDetails"></div>
+            <p class="text-xl sm:text-2xl font-bold mb-5" style="color:var(--accent);" id="confirmOrderId">ESK-000001</p>
+            <div class="text-left p-4 rounded-2xl mb-5" style="background:var(--bg);border:1px solid var(--border);" id="confirmDetails"></div>
             <div class="flex flex-col gap-3">
-                <button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="shareOrder()"><i class="fas fa-share-nodes text-sm"></i> Share Pesanan</button>
+                <button class="btn-primary w-full" onclick="shareOrder()"><i class="fas fa-share-nodes text-sm"></i> Share Pesanan</button>
                 <button class="btn-outline w-full" onclick="goHome()">Kembali ke Menu</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL PIN -->
     <div class="modal-overlay" id="pinModal" role="dialog" aria-modal="true">
-        <div class="modal-content p-8 text-center">
-            <div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);"><i class="fas fa-lock text-xl" style="color:var(--accent);"></i></div>
-            <h3 class="font-display text-2xl font-bold mb-2">Dashboard Pemilik</h3>
-            <p class="text-sm mb-7" style="color:var(--muted);">Masukkan PIN untuk mengakses pesanan</p>
-            <div class="flex justify-center gap-4 mb-6" id="pinDots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
-            <input type="password" id="pinInput" class="form-input text-center text-2xl tracking-[1em] mb-2" maxlength="4" style="letter-spacing:1em;" oninput="handlePinInput(this)" aria-label="Masukkan 4 digit PIN">
-            <p class="text-xs mb-5" style="color:var(--muted);opacity:0.6;">PIN default: 1234</p>
+        <div class="modal-content p-7 sm:p-8 text-center">
+            <div class="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);"><i class="fas fa-lock text-lg" style="color:var(--accent);"></i></div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold mb-2">Dashboard Pemilik</h3>
+            <p class="text-sm mb-6" style="color:var(--muted);">Masukkan PIN untuk mengakses pesanan</p>
+            <div class="flex justify-center gap-4 mb-5" id="pinDots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
+            <input type="password" id="pinInput" class="form-input text-center text-2xl tracking-[1em] mb-2" maxlength="4" style="letter-spacing:1em;" oninput="handlePinInput(this)" aria-label="Masukkan 4 digit PIN" inputmode="numeric">
+            <p class="text-xs mb-4" style="color:var(--muted);opacity:0.6;">PIN default: 1234</p>
             <p class="text-xs hidden mb-3" style="color:var(--danger);" id="pinError">PIN salah, coba lagi</p>
-            <button class="btn-outline w-full" onclick="closePinModal()">Batal</button>
+            <button class="btn-outline w-full btn-sm" onclick="closePinModal()">Batal</button>
         </div>
     </div>
 
-    <!-- FULL VIEW: DASHBOARD -->
     <div class="full-view" id="dashboardView">
         <nav class="navbar scrolled" style="position:sticky;">
-            <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <button onclick="closeDashboard()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--fg);" aria-label="Kembali"><i class="fas fa-arrow-left text-sm"></i></button>
-                    <span class="font-display text-lg font-bold">Dashboard Pesanan</span>
-                    <span id="liveIndicator" class="hidden items-center gap-1.5 ml-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:var(--greentea-light);color:var(--greentea-dark);">
-                        <span class="live-dot" style="background:var(--greentea);"></span> Live
-                    </span>
-                    <span id="offlineIndicator" class="hidden items-center gap-1.5 ml-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:var(--bg-deep);color:var(--muted);">
+            <div class="max-w-5xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <button onclick="closeDashboard()" class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--fg);" aria-label="Kembali"><i class="fas fa-arrow-left text-sm"></i></button>
+                    <span class="font-display text-base sm:text-lg font-bold truncate">Dashboard Pesanan</span>
+                    <span class="inline-flex items-center gap-1.5 ml-1 px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider flex-shrink-0" style="background:var(--bg-deep);color:var(--muted);">
                         <i class="fas fa-database text-[8px]"></i> Lokal
                     </span>
                 </div>
-                <button onclick="clearAllOrders()" class="text-xs font-medium px-4 py-2.5 rounded-xl" style="background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--muted);font-family:'Poppins',sans-serif;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--danger)';this.style.color='var(--danger)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'"><i class="fas fa-trash-can mr-1"></i> Hapus Semua</button>
+                <button onclick="clearAllOrders()" class="text-xs font-medium px-3 py-2 rounded-xl flex-shrink-0" style="background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--muted);font-family:'Poppins',sans-serif;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--danger)';this.style.color='var(--danger)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'"><i class="fas fa-trash-can sm:mr-1"></i><span class="hidden sm:inline"> Hapus Semua</span></button>
             </div>
         </nav>
-        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8" id="dashboardContent"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8" id="dashboardContent"></div>
     </div>
 
-    <!-- FULL VIEW: SHARED ORDER -->
-    <div class="full-view" id="sharedOrderView">
-        <nav class="navbar scrolled" style="position:sticky;">
-            <div class="max-w-3xl mx-auto px-5 sm:px-8 h-16 flex items-center gap-3">
-                <button onclick="closeSharedOrder()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--fg);" aria-label="Kembali"><i class="fas fa-arrow-left text-sm"></i></button>
-                <span class="font-display text-lg font-bold">Detail Pesanan</span>
-            </div>
-        </nav>
-        <div class="max-w-3xl mx-auto px-5 sm:px-8 py-8" id="sharedOrderContent"></div>
-    </div>
-
-    <!-- FAB CART -->
-    <button class="cart-fab sm:hidden" id="cartFab" onclick="openCart()" aria-label="Buka keranjang">
+    <button class="cart-fab" id="cartFab" onclick="openCart()" aria-label="Buka keranjang">
         <i class="fas fa-shopping-bag"></i>
         <span class="cart-fab-badge" id="cartFabBadge">0</span>
     </button>
 
-    <!-- TOAST -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script>
-    /* =================================================================
-       KONFIGURASI FIREBASE — GANTI DENGAN DATA PROJECT FIREBASE ANDA
-       =================================================================
-       Panduan Setup:
-       1. Buka https://console.firebase.google.com
-       2. Buat project baru (misal: "eska-tea")
-       3. Di menu Realtime Database, klik "Create Database" → pilih region → pilih "Start in test mode"
-       4. Klik icon gear (Project Settings) → scroll ke "Your apps" → Add Web app
-       5. Copy config yang muncul, lalu paste di bawah ini
-       6. Di tab "Realtime Database" → Rules, ganti menjadi:
-
-       {
-         "rules": {
-           ".read": true,
-           ".write": true
-         }
-       }
-
-       7. Save & deploy — selesai!
-       ================================================================= */
-    const FIREBASE_CONFIG = {
-        apiKey: "",
-        authDomain: "",
-        databaseURL: "",
-        projectId: "",
-        storageBucket: "",
-        messagingSenderId: "",
-        appId: ""
-    };
-    /* ================================================================= */
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwUYhbPC97AWNI3wg8cIYXFOeO7ZrQIfYXgTxUJ1Rn8T30lTxt4YDGL0Tc4exbc5CN0/exec';
 
     const PIN = '1234';
 
@@ -548,7 +383,7 @@
             id: 'thaitea', name: 'Thai Tea', variant: 'Original',
             description: 'Teh Thailand asli dengan campuran susu kental creamy yang khas. Rasa manis gurih yang tak terlupakan.',
             color: '#C89B1E', colorLight: '#FFF8E1', colorDark: '#8B6A10',
-            optClass: 'thaitea-opt', cardClass: 'thaitea-card', icon: 'fa-mug-hot',
+            cardClass: 'thaitea-card', icon: 'fa-mug-hot',
             sizes: [
                 { name: '150ml', price: 10000, label: 'Regular', icon: 'fa-glass-water' },
                 { name: '250ml', price: 16000, label: 'Medium', icon: 'fa-glass-water' },
@@ -559,7 +394,7 @@
             id: 'greentea', name: 'Green Tea', variant: 'Original',
             description: 'Matcha green tea premium dengan susu creamy yang menyegarkan. Kaya antioksidan dan rasa alami teh hijau.',
             color: '#2E7D32', colorLight: '#EDF7ED', colorDark: '#1B5E20',
-            optClass: 'greentea-opt', cardClass: 'greentea-card', icon: 'fa-leaf',
+            cardClass: 'greentea-card', icon: 'fa-leaf',
             sizes: [
                 { name: '150ml', price: 10000, label: 'Regular', icon: 'fa-glass-water' },
                 { name: '250ml', price: 16000, label: 'Medium', icon: 'fa-glass-water' },
@@ -568,129 +403,13 @@
         }
     ];
 
-    /* ===== STATE ===== */
     let cart = [];
     let selectedDrink = null;
     let selectedSizeIdx = 0;
     let sizeQty = 1;
     let currentOrder = null;
 
-    /* ===== FIREBASE INIT ===== */
-    let fbDb = null;
-    let useFirebase = false;
-    let fbConnected = false;
-    let ordersListener = null;
-    let knownOrderIds = new Set(); // untuk deteksi pesanan baru
-
-    function initFirebase() {
-        try {
-            if (!FIREBASE_CONFIG.databaseURL) return false;
-            firebase.initializeApp(FIREBASE_CONFIG);
-            fbDb = firebase.database();
-            useFirebase = true;
-            // Monitor koneksi
-            fbDb.ref('.info/connected').on('value', snap => {
-                fbConnected = snap.val() === true;
-                updateLiveUI();
-            });
-            return true;
-        } catch (e) {
-            console.warn('Firebase gagal init:', e);
-            return false;
-        }
-    }
-
-    function updateLiveUI() {
-        const live = document.getElementById('liveIndicator');
-        const off = document.getElementById('offlineIndicator');
-        if (!live || !off) return;
-        if (useFirebase && fbConnected) {
-            live.classList.remove('hidden'); live.classList.add('inline-flex');
-            off.classList.add('hidden'); off.classList.remove('inline-flex');
-        } else {
-            off.classList.remove('hidden'); off.classList.add('inline-flex');
-            live.classList.add('hidden'); live.classList.remove('inline-flex');
-        }
-    }
-
-    /* ===== DATA LAYER (Abstraksi Firebase / LocalStorage) ===== */
-    const DB = {
-        async getOrders() {
-            if (useFirebase) {
-                const snap = await fbDb.ref('eska/orders').once('value');
-                const data = snap.val();
-                return data ? Object.values(data).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)) : [];
-            }
-            return JSON.parse(localStorage.getItem('eska_orders') || '[]');
-        },
-
-        async saveOrder(order) {
-            if (useFirebase) {
-                await fbDb.ref('eska/orders/' + order.id).set(order);
-            } else {
-                const orders = JSON.parse(localStorage.getItem('eska_orders') || '[]');
-                orders.unshift(order);
-                localStorage.setItem('eska_orders', JSON.stringify(orders));
-            }
-        },
-
-        async updateStatus(orderId, newStatus) {
-            if (useFirebase) {
-                await fbDb.ref('eska/orders/' + orderId + '/status').set(newStatus);
-            } else {
-                const orders = JSON.parse(localStorage.getItem('eska_orders') || '[]');
-                const o = orders.find(x => x.id === orderId);
-                if (o) { o.status = newStatus; localStorage.setItem('eska_orders', JSON.stringify(orders)); }
-            }
-        },
-
-        async deleteOrder(orderId) {
-            if (useFirebase) {
-                await fbDb.ref('eska/orders/' + orderId).remove();
-            } else {
-                let orders = JSON.parse(localStorage.getItem('eska_orders') || '[]');
-                orders = orders.filter(x => x.id !== orderId);
-                localStorage.setItem('eska_orders', JSON.stringify(orders));
-            }
-        },
-
-        async deleteAllOrders() {
-            if (useFirebase) {
-                await fbDb.ref('eska/orders').remove();
-            } else {
-                localStorage.removeItem('eska_orders');
-            }
-        },
-
-        async generateId() {
-            if (useFirebase) {
-                let newId;
-                await fbDb.ref('eska/meta/last_id').transaction(cur => {
-                    newId = (cur || 0) + 1;
-                    return newId;
-                });
-                return 'ESK-' + newId.toString().padStart(6, '0');
-            }
-            let last = parseInt(localStorage.getItem('eska_last_id') || '0');
-            last++;
-            localStorage.setItem('eska_last_id', last.toString());
-            return 'ESK-' + last.toString().padStart(6, '0');
-        },
-
-        onOrdersChange(callback) {
-            if (!useFirebase) return null;
-            fbDb.ref('eska/orders').on('value', snap => {
-                const data = snap.val();
-                const orders = data ? Object.values(data).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)) : [];
-                callback(orders);
-            });
-            // Return unsubscribe function
-            return () => fbDb.ref('eska/orders').off();
-        }
-    };
-
-    /* ===== UTILITAS ===== */
-    function formatPrice(p) { return (p >= 1000 ? Math.round(p / 1000) + 'K' : 'Rp ' + p.toLocaleString('id-ID')); }
+    function formatPrice(p) { return p >= 1000 ? Math.round(p / 1000) + 'K' : 'Rp ' + p.toLocaleString('id-ID'); }
     function formatFull(p) { return 'Rp ' + p.toLocaleString('id-ID'); }
     function formatDate(iso) {
         const d = new Date(iso);
@@ -701,7 +420,41 @@
     function nextStatus(s) { return { pending: 'preparing', preparing: 'done', done: null }[s]; }
     function nextStatusLabel(s) { return { pending: 'Disiapkan', preparing: 'Selesai', done: null }[s]; }
 
-    /* ===== NOTIFIKASI SUARA ===== */
+    const DB = {
+        getOrders() { return JSON.parse(localStorage.getItem('eska_orders') || '[]'); },
+        saveOrder(order) { const o = this.getOrders(); o.unshift(order); localStorage.setItem('eska_orders', JSON.stringify(o)); },
+        updateStatus(orderId, newStatus) { const o = this.getOrders(); const x = o.find(i => i.id === orderId); if (x) { x.status = newStatus; localStorage.setItem('eska_orders', JSON.stringify(o)); } },
+        deleteOrder(orderId) { localStorage.setItem('eska_orders', JSON.stringify(this.getOrders().filter(x => x.id !== orderId))); },
+        deleteAllOrders() { localStorage.removeItem('eska_orders'); },
+        generateId() { let l = parseInt(localStorage.getItem('eska_last_id') || '0'); l++; localStorage.setItem('eska_last_id', l.toString()); return 'ESK-' + l.toString().padStart(6, '0'); }
+    };
+
+    async function sendToSheet(order) {
+        try {
+            const itemsDetail = order.items.map(i => i.qty + 'x ' + i.name + ' (' + i.size + ')').join(', ');
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    source: 'eska',
+                    orderId: order.id,
+                    date: formatDate(order.createdAt),
+                    name: order.customer.name,
+                    phone: order.customer.phone,
+                    address: order.customer.address,
+                    itemsDetail: itemsDetail,
+                    total: order.total,
+                    status: order.status
+                })
+            });
+            return true;
+        } catch (err) {
+            console.error('Gagal kirim ke Google Sheets:', err);
+            return false;
+        }
+    }
+
     function playChime() {
         try {
             const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -710,7 +463,7 @@
                 const gain = ctx.createGain();
                 osc.connect(gain); gain.connect(ctx.destination);
                 osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
-                gain.gain.setValueAtTime(0.1, ctx.currentTime + i * 0.12);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.12);
                 gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.4);
                 osc.start(ctx.currentTime + i * 0.12);
                 osc.stop(ctx.currentTime + i * 0.12 + 0.4);
@@ -718,458 +471,390 @@
         } catch (e) {}
     }
 
-    /* ===== BROWSER NOTIFICATION ===== */
-    function sendBrowserNotification(title, body) {
-        if (!('Notification' in window)) return;
-        if (Notification.permission === 'granted') {
-            new Notification(title, { body, icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🍵</text></svg>' });
-        } else if (Notification.permission !== 'denied') {
-            Notification.requestPermission().then(p => { if (p === 'granted') new Notification(title, { body }); });
-        }
-    }
-
-    /* ===== TOAST ===== */
-    function showToast(msg, icon = 'fa-circle-check') {
+    function showToast(msg, icon) {
+        icon = icon || 'fa-circle-check';
         const c = document.getElementById('toastContainer');
-        const t = document.createElement('div'); t.className = 'toast';
-        t.innerHTML = `<i class="fas ${icon} text-sm"></i> ${msg}`;
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.innerHTML = '<i class="fas ' + icon + ' text-sm" style="flex-shrink:0;"></i> <span>' + msg + '</span>';
         c.appendChild(t);
-        requestAnimationFrame(() => t.classList.add('show'));
-        setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 450); }, 3000);
+        requestAnimationFrame(function() { t.classList.add('show'); });
+        setTimeout(function() { t.classList.remove('show'); setTimeout(function() { t.remove(); }, 450); }, 3000);
     }
 
-    /* ===== RENDER MENU ===== */
     function renderMenu() {
         const g = document.getElementById('menuGrid');
-        g.innerHTML = menuData.map((d, i) => `
-            <article class="menu-card ${d.cardClass}" onclick="openSizeModal('${d.id}')" tabindex="0" role="button" aria-label="Pesan ${d.name}" onkeydown="if(event.key==='Enter')openSizeModal('${d.id}')">
-                <div class="menu-card-visual" style="background:linear-gradient(160deg, ${d.colorLight} 0%, ${d.color}08 100%);">
-                    <svg viewBox="0 0 140 130" width="160" height="130" class="cup-shadow" aria-hidden="true">
-                        <ellipse cx="68" cy="118" rx="55" ry="10" fill="${d.color}15"/>
-                        <path d="M26 44 L34 105 Q48 122 86 122 L102 105 Q110 44 102 44 Z" fill="var(--cream)" stroke="${d.color}30" stroke-width="1"/>
-                        <path d="M102 56 Q125 56 125 80 Q125 100 102 100" fill="none" stroke="${d.color}40" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M30 54 L36 100 Q48 114 84 114 L100 100 Q106 54 100 54 Z" fill="${d.color}" opacity="0.7"/>
-                        <ellipse cx="66" cy="57" rx="32" ry="5" fill="rgba(255,255,255,0.3)"/>
-                        <path d="M45 82 Q66 78 88 83" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none" stroke-linecap="round"/>
-                        <path class="steam-line" d="M50 36 Q46 22 50 8" stroke="${d.color}44" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-                        <path class="steam-line" d="M66 32 Q62 18 66 4" stroke="${d.color}33" stroke-width="1.5" fill="none" stroke-linecap="round" style="animation-delay:0.4s"/>
-                        <path class="steam-line" d="M82 36 Q78 22 82 8" stroke="${d.color}44" stroke-width="1.5" fill="none" stroke-linecap="round" style="animation-delay:0.8s"/>
-                    </svg>
-                </div>
-                <div class="p-7">
-                    <div class="flex items-center gap-2 mb-2">
-                        <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background:${d.colorLight};"><i class="fas ${d.icon} text-[9px]" style="color:${d.color};"></i></div>
-                        <span class="text-[10px] font-semibold uppercase tracking-widest" style="color:${d.color};">${d.variant}</span>
-                    </div>
-                    <h3 class="font-display text-3xl font-bold mb-2">${d.name}</h3>
-                    <p class="text-xs leading-relaxed mb-5" style="color:var(--muted);line-height:1.7;">${d.description}</p>
-                    <div class="flex items-end justify-between">
-                        <div><p class="text-[10px] uppercase tracking-wider mb-1" style="color:var(--muted);">Mulai dari</p><p class="text-2xl font-bold" style="color:${d.color};">${formatPrice(d.sizes[0].price)}</p></div>
-                        <span class="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl" style="color:${d.color};background:${d.colorLight};"><span class="hidden sm:inline">Pesan</span><i class="fas fa-arrow-right text-[10px]"></i></span>
-                    </div>
-                </div>
-            </article>
-        `).join('');
-        const obs = new IntersectionObserver(entries => {
-            entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 200); obs.unobserve(e.target); } });
-        }, { threshold: 0.12 });
-        g.querySelectorAll('.menu-card').forEach(c => obs.observe(c));
+        g.innerHTML = menuData.map(function(d) {
+            return '<article class="menu-card ' + d.cardClass + '" onclick="openSizeModal(\'' + d.id + '\')" tabindex="0" role="button" aria-label="Pesan ' + d.name + '" onkeydown="if(event.key===\'Enter\')openSizeModal(\'' + d.id + '\')">' +
+                '<div class="menu-card-visual" style="background:linear-gradient(160deg,' + d.colorLight + ' 0%,' + d.color + '08 100%);">' +
+                '<svg viewBox="0 0 140 130" width="140" height="120" class="cup-shadow" aria-hidden="true">' +
+                '<ellipse cx="68" cy="118" rx="55" ry="10" fill="' + d.color + '15"/>' +
+                '<path d="M26 44 L34 105 Q48 122 86 122 L102 105 Q110 44 102 44 Z" fill="var(--cream)" stroke="' + d.color + '30" stroke-width="1"/>' +
+                '<path d="M102 56 Q130 56 130 82 Q130 105 102 105" fill="none" stroke="' + d.color + '40" stroke-width="2.5" stroke-linecap="round"/>' +
+                '<path d="M31 52 L37 100 Q48 114 83 114 L99 100 Q105 52 99 52 Z" fill="' + d.color + '" opacity="0.75"/>' +
+                '<ellipse cx="66" cy="55" rx="30" ry="5" fill="rgba(255,255,255,0.3)"/>' +
+                '<path d="M42 78 Q66 74 90 80" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+                '<path class="steam-line" d="M52 30 Q48 16 52 2" stroke="' + d.color + '60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/>' +
+                '<path class="steam-line" d="M68 26 Q64 12 68 -2" stroke="' + d.color + '60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.25" style="animation-delay:0.6s"/>' +
+                '<path class="steam-line" d="M84 30 Q80 16 84 2" stroke="' + d.color + '60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3" style="animation-delay:1.2s"/>' +
+                '</svg></div>' +
+                '<div class="p-5 sm:p-6">' +
+                '<div class="flex items-center gap-2 mb-2"><i class="fas ' + d.icon + ' text-xs" style="color:' + d.color + ';"></i><span class="text-[10px] font-bold uppercase tracking-widest" style="color:' + d.color + ';">' + d.variant + '</span></div>' +
+                '<h3 class="font-display text-xl sm:text-2xl font-bold mb-2">' + d.name + '</h3>' +
+                '<p class="text-xs leading-relaxed mb-4" style="color:var(--muted);">' + d.description + '</p>' +
+                '<div class="flex items-center justify-between"><span class="text-sm font-semibold" style="color:' + d.colorDark + ';">Mulai ' + formatPrice(d.sizes[0].price) + '</span><span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:' + d.colorLight + ';color:' + d.color + ';"><i class="fas fa-plus text-xs"></i></span></div>' +
+                '</div></article>';
+        }).join('');
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e, i) {
+                if (e.isIntersecting) { setTimeout(function() { e.target.classList.add('visible'); }, i * 150); observer.unobserve(e.target); }
+            });
+        }, { threshold: 0.15 });
+        g.querySelectorAll('.menu-card').forEach(function(c) { observer.observe(c); });
     }
 
-    /* ===== MODAL UKURAN ===== */
-    function openSizeModal(id) {
-        selectedDrink = menuData.find(d => d.id === id); if (!selectedDrink) return;
-        selectedSizeIdx = 0; sizeQty = 1;
-        document.getElementById('sizeModalDrinkInfo').innerHTML = `
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:${selectedDrink.colorLight};border:1px solid ${selectedDrink.color}20;"><i class="fas ${selectedDrink.icon}" style="color:${selectedDrink.color};"></i></div>
-            <div><p class="font-semibold">${selectedDrink.name}</p><p class="text-xs" style="color:var(--muted);">${selectedDrink.variant}</p></div>`;
-        renderSizeOpts(); updateSub();
-        document.getElementById('sizeModal').classList.add('active'); document.body.style.overflow = 'hidden';
+    function openSizeModal(drinkId) {
+        selectedDrink = menuData.find(function(d) { return d.id === drinkId; });
+        selectedSizeIdx = 0;
+        sizeQty = 1;
+        if (!selectedDrink) return;
+        renderSizeModal();
+        document.getElementById('sizeModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
     }
-    function renderSizeOpts() {
-        document.getElementById('sizeOptions').innerHTML = selectedDrink.sizes.map((s, i) => `
-            <div class="size-option ${selectedDrink.optClass} ${i === selectedSizeIdx ? 'selected' : ''}" onclick="selSize(${i})" role="radio" tabindex="0" onkeydown="if(event.key==='Enter')selSize(${i})">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="size-check"><i class="fas fa-check"></i></div>
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:${i === selectedSizeIdx ? selectedDrink.colorLight : 'var(--bg)'};transition:background 0.3s;"><i class="fas ${s.icon}" style="color:${selectedDrink.color};"></i></div>
-                        <div><p class="font-semibold text-sm">${s.label}</p><p class="text-xs" style="color:var(--muted);">${s.name}</p></div>
-                    </div>
-                    <p class="font-bold text-lg" style="color:${selectedDrink.color};">${formatPrice(s.price)}</p>
-                </div>
-            </div>`).join('');
-    }
-    function selSize(i) { selectedSizeIdx = i; renderSizeOpts(); updateSub(); }
-    function changeQty(d) { sizeQty = Math.max(1, Math.min(20, sizeQty + d)); document.getElementById('sizeQty').textContent = sizeQty; updateSub(); }
-    function updateSub() { document.getElementById('sizeSubtotal').textContent = formatFull(selectedDrink.sizes[selectedSizeIdx].price * sizeQty); }
-    function closeSizeModal() { document.getElementById('sizeModal').classList.remove('active'); document.body.style.overflow = ''; }
 
-    /* ===== KERANJANG ===== */
+    function closeSizeModal() {
+        document.getElementById('sizeModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function renderSizeModal() {
+        var d = selectedDrink;
+        document.getElementById('sizeModalDrinkInfo').innerHTML = '<div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:' + d.colorLight + ';"><i class="fas ' + d.icon + '" style="color:' + d.color + ';"></i></div><div><p class="font-semibold text-sm">' + d.name + '</p><p class="text-xs" style="color:var(--muted);">' + d.variant + '</p></div>';
+        document.getElementById('sizeOptions').innerHTML = d.sizes.map(function(s, i) {
+            return '<div class="size-option ' + (i === selectedSizeIdx ? 'selected' : '') + '" onclick="selectSize(' + i + ')"><div class="flex items-center justify-between"><div class="flex items-center gap-3"><div class="size-check">' + (i === selectedSizeIdx ? '<i class="fas fa-check"></i>' : '') + '</div><div><p class="font-semibold text-sm">' + s.label + '</p><p class="text-xs" style="color:var(--muted);">' + s.name + '</p></div></div><span class="font-bold text-sm" style="color:' + d.color + ';">' + formatFull(s.price) + '</span></div></div>';
+        }).join('');
+        document.getElementById('sizeQty').textContent = sizeQty;
+        updateSizeSubtotal();
+    }
+
+    function selectSize(i) { selectedSizeIdx = i; renderSizeModal(); }
+    function changeQty(delta) { sizeQty = Math.max(1, Math.min(20, sizeQty + delta)); document.getElementById('sizeQty').textContent = sizeQty; updateSizeSubtotal(); }
+    function updateSizeSubtotal() { document.getElementById('sizeSubtotal').textContent = formatFull(selectedDrink.sizes[selectedSizeIdx].price * sizeQty); }
+
     function addToCart() {
-        const s = selectedDrink.sizes[selectedSizeIdx];
-        const idx = cart.findIndex(x => x.drinkId === selectedDrink.id && x.sizeName === s.name);
-        if (idx >= 0) cart[idx].quantity += sizeQty;
-        else cart.push({ drinkId: selectedDrink.id, drinkName: selectedDrink.name + ' ' + selectedDrink.variant, sizeName: s.name, sizeLabel: s.label, price: s.price, quantity: sizeQty, color: selectedDrink.color });
-        updateBadge(); closeSizeModal();
-        showToast(`${selectedDrink.name} ${s.label} ditambahkan`, 'fa-cart-plus');
+        var s = selectedDrink.sizes[selectedSizeIdx];
+        var existing = cart.find(function(c) { return c.drinkId === selectedDrink.id && c.sizeIdx === selectedSizeIdx; });
+        if (existing) { existing.qty += sizeQty; }
+        else { cart.push({ drinkId: selectedDrink.id, name: selectedDrink.name, variant: selectedDrink.variant, size: s.name, sizeLabel: s.label, sizeIdx: selectedSizeIdx, price: s.price, qty: sizeQty, color: selectedDrink.color, colorLight: selectedDrink.colorLight }); }
+        updateCartUI();
+        closeSizeModal();
+        showToast(sizeQty + 'x ' + selectedDrink.name + ' (' + s.label + ') ditambahkan');
+        playChime();
     }
-    function updateBadge() {
-        const t = cart.reduce((s, i) => s + i.quantity, 0);
-        const nb = document.getElementById('navCartBadge'), fb = document.getElementById('cartFabBadge');
-        if (t > 0) { nb.style.display = 'flex'; nb.textContent = t; fb.textContent = t; fb.classList.add('show'); }
-        else { nb.style.display = 'none'; fb.classList.remove('show'); }
-    }
-    function openCart() { renderCart(); document.getElementById('cartPanel').classList.add('open'); document.getElementById('cartBackdrop').classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function closeCart() { document.getElementById('cartPanel').classList.remove('open'); document.getElementById('cartBackdrop').classList.remove('open'); document.body.style.overflow = ''; }
-    function renderCart() {
-        const el = document.getElementById('cartItems'), ft = document.getElementById('cartFooter');
-        const tc = cart.reduce((s, i) => s + i.quantity, 0);
-        document.getElementById('cartCount').textContent = tc + ' item';
-        if (!cart.length) { el.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-center" style="min-height:220px;"><div class="w-20 h-20 rounded-full flex items-center justify-center mb-5" style="background:var(--bg);border:1px solid var(--border);"><i class="fas fa-bag-shopping text-2xl" style="color:var(--border);"></i></div><p class="font-semibold mb-1" style="color:var(--muted);">Keranjang Kosong</p><p class="text-xs" style="color:var(--muted);opacity:0.6;">Pilih menu untuk mulai memesan</p></div>`; ft.innerHTML = ''; return; }
-        el.innerHTML = cart.map((item, idx) => `
-            <div class="flex items-center gap-3 p-4 rounded-2xl mb-3" style="background:var(--bg);border:1px solid var(--border);">
-                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:${item.color}12;border:1px solid ${item.color}18;"><div class="w-3.5 h-3.5 rounded-full" style="background:${item.color};"></div></div>
-                <div class="flex-1 min-w-0">
-                    <p class="font-semibold text-sm truncate">${item.drinkName}</p>
-                    <p class="text-[11px] mt-0.5" style="color:var(--muted);">${item.sizeLabel} (${item.sizeName})</p>
-                    <p class="text-sm font-bold mt-1" style="color:${item.color};">${formatPrice(item.price)} <span class="text-xs font-normal" style="color:var(--muted);">x${item.quantity}</span></p>
-                </div>
-                <div class="flex flex-col items-end gap-1.5">
-                    <button onclick="removeCart(${idx})" class="text-[11px] w-6 h-6 rounded-md flex items-center justify-center" style="color:var(--muted);background:none;border:none;cursor:pointer;" onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='var(--muted)'" aria-label="Hapus"><i class="fas fa-xmark"></i></button>
-                    <div class="flex items-center gap-2">
-                        <button class="qty-btn" style="width:28px;height:28px;font-size:11px;border-radius:8px;" onclick="cartQty(${idx},-1)">-</button>
-                        <span class="text-sm font-bold w-5 text-center">${item.quantity}</span>
-                        <button class="qty-btn" style="width:28px;height:28px;font-size:11px;border-radius:8px;" onclick="cartQty(${idx},1)">+</button>
-                    </div>
-                </div>
-            </div>`).join('');
-        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
-        ft.innerHTML = `<div class="flex items-center justify-between mb-5"><span class="font-medium text-sm" style="color:var(--muted);">Total Pembayaran</span><span class="font-bold text-xl" style="color:var(--accent);">${formatFull(total)}</span></div><button class="btn-primary w-full flex items-center justify-center gap-2.5" onclick="openCheckout()"><i class="fas fa-credit-card text-sm"></i> Checkout (${tc} item)</button>`;
-    }
-    function cartQty(i, d) { cart[i].quantity = Math.max(1, Math.min(20, cart[i].quantity + d)); updateBadge(); renderCart(); }
-    function removeCart(i) { cart.splice(i, 1); updateBadge(); renderCart(); showToast('Item dihapus', 'fa-trash-can'); }
 
-    /* ===== CHECKOUT ===== */
-    function openCheckout() {
-        if (!cart.length) return; closeCart();
-        document.getElementById('checkoutSummary').innerHTML = cart.map(i => `<div class="flex items-center justify-between py-2"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full" style="background:${i.color};"></div><span class="text-sm">${i.drinkName} ${i.sizeLabel}</span><span class="text-xs" style="color:var(--muted);">x${i.quantity}</span></div><span class="text-sm font-medium">${formatFull(i.price * i.quantity)}</span></div>`).join('');
-        document.getElementById('checkoutTotal').textContent = formatFull(cart.reduce((s, i) => s + i.price * i.quantity, 0));
-        document.getElementById('checkoutForm').reset();
-        ['errName','errPhone','errAddress'].forEach(id => document.getElementById(id).classList.add('hidden'));
-        document.getElementById('checkoutModal').classList.add('active'); document.body.style.overflow = 'hidden';
-        setTimeout(() => document.getElementById('custName').focus(), 400);
+    function getCartTotal() { return cart.reduce(function(s, c) { return s + c.price * c.qty; }, 0); }
+    function getCartCount() { return cart.reduce(function(s, c) { return s + c.qty; }, 0); }
+
+    function updateCartUI() {
+        var count = getCartCount();
+        var nb = document.getElementById('navCartBadge');
+        if (count > 0) { nb.style.display = 'flex'; nb.textContent = count; } else { nb.style.display = 'none'; }
+        var fb = document.getElementById('cartFabBadge');
+        if (count > 0) { fb.classList.add('show'); fb.textContent = count; } else { fb.classList.remove('show'); }
+        var fab = document.getElementById('cartFab');
+        fab.style.display = count > 0 ? 'flex' : '';
+        document.getElementById('cartCount').textContent = count + ' item';
+        renderCartItems();
     }
-    function closeCheckout() { document.getElementById('checkoutModal').classList.remove('active'); document.body.style.overflow = ''; }
+
+    function renderCartItems() {
+        var el = document.getElementById('cartItems');
+        var footer = document.getElementById('cartFooter');
+        if (cart.length === 0) {
+            el.innerHTML = '<div class="text-center py-12"><div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:var(--bg-deep);"><i class="fas fa-bag-shopping text-xl" style="color:var(--border);"></i></div><p class="text-sm font-medium" style="color:var(--muted);">Keranjang masih kosong</p><p class="text-xs mt-1" style="color:var(--border);">Pilih menu untuk mulai pesan</p></div>';
+            footer.innerHTML = '';
+            return;
+        }
+        el.innerHTML = cart.map(function(c, i) {
+            return '<div class="flex items-center gap-3 p-3 rounded-2xl mb-3" style="background:var(--bg);border:1px solid var(--border);">' +
+                '<div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:' + c.colorLight + ';"><i class="fas fa-mug-hot text-sm" style="color:' + c.color + ';"></i></div>' +
+                '<div class="flex-1 min-w-0"><p class="font-semibold text-sm truncate">' + c.name + ' <span class="font-normal" style="color:var(--muted);">(' + c.sizeLabel + ')</span></p><p class="text-xs" style="color:var(--muted);">' + formatFull(c.price) + ' x ' + c.qty + '</p></div>' +
+                '<div class="flex items-center gap-2 flex-shrink-0">' +
+                '<button class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" style="border:1px solid var(--border);background:var(--card);cursor:pointer;color:var(--fg);" onclick="cartChangeQty(' + i + ',-1)">-</button>' +
+                '<span class="text-sm font-bold w-5 text-center">' + c.qty + '</span>' +
+                '<button class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" style="border:1px solid var(--border);background:var(--card);cursor:pointer;color:var(--fg);" onclick="cartChangeQty(' + i + ',1)">+</button></div>' +
+                '<button class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:transparent;border:none;cursor:pointer;color:var(--danger);opacity:0.5;" onclick="removeCartItem(' + i + ')" aria-label="Hapus item"><i class="fas fa-xmark text-xs"></i></button></div>';
+        }).join('');
+        footer.innerHTML = '<div class="flex items-center justify-between mb-4"><span class="text-sm" style="color:var(--muted);">Total Pembayaran</span><span class="font-bold text-xl" style="color:var(--accent);">' + formatFull(getCartTotal()) + '</span></div>' +
+            '<button class="btn-primary w-full" onclick="openCheckout()"><i class="fas fa-credit-card text-sm"></i> Checkout</button>';
+    }
+
+    function cartChangeQty(i, delta) { cart[i].qty = Math.max(1, Math.min(20, cart[i].qty + delta)); updateCartUI(); }
+    function removeCartItem(i) { cart.splice(i, 1); updateCartUI(); }
+
+    function openCart() {
+        document.getElementById('cartPanel').classList.add('open');
+        document.getElementById('cartBackdrop').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+        document.getElementById('cartPanel').classList.remove('open');
+        document.getElementById('cartBackdrop').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function openCheckout() {
+        closeCart();
+        var summary = document.getElementById('checkoutSummary');
+        summary.innerHTML = cart.map(function(c) {
+            return '<div class="flex items-center justify-between py-1.5"><span class="text-sm" style="color:var(--muted);">' + c.qty + 'x ' + c.name + ' (' + c.sizeLabel + ')</span><span class="text-sm font-medium">' + formatFull(c.price * c.qty) + '</span></div>';
+        }).join('');
+        document.getElementById('checkoutTotal').textContent = formatFull(getCartTotal());
+        document.getElementById('checkoutModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function() { document.getElementById('custName').focus(); }, 400);
+    }
+    function closeCheckout() {
+        document.getElementById('checkoutModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
 
     async function submitOrder(e) {
         e.preventDefault();
-        const name = document.getElementById('custName').value.trim();
-        const phone = document.getElementById('custPhone').value.trim();
-        const address = document.getElementById('custAddress').value.trim();
-        let ok = true;
-        if (!name) { document.getElementById('errName').classList.remove('hidden'); ok = false; } else document.getElementById('errName').classList.add('hidden');
-        if (!phone) { document.getElementById('errPhone').classList.remove('hidden'); ok = false; } else document.getElementById('errPhone').classList.add('hidden');
-        if (!address) { document.getElementById('errAddress').classList.remove('hidden'); ok = false; } else document.getElementById('errAddress').classList.add('hidden');
-        if (!ok) return;
+        var name = document.getElementById('custName').value.trim();
+        var phone = document.getElementById('custPhone').value.trim();
+        var address = document.getElementById('custAddress').value.trim();
+        var valid = true;
+        ['errName', 'errPhone', 'errAddress'].forEach(function(id) { document.getElementById(id).classList.add('hidden'); });
+        if (!name) { document.getElementById('errName').classList.remove('hidden'); valid = false; }
+        if (!phone) { document.getElementById('errPhone').classList.remove('hidden'); valid = false; }
+        if (!address) { document.getElementById('errAddress').classList.remove('hidden'); valid = false; }
+        if (!valid) return;
 
-        const orderId = await DB.generateId();
-        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
-        currentOrder = { id: orderId, customer: { name, phone, address }, items: cart.map(i => ({...i})), total, status: 'pending', createdAt: new Date().toISOString() };
+        var btn = document.getElementById('submitBtn');
+        var originalHTML = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Memproses...';
 
-        try {
-            await DB.saveOrder(currentOrder);
-        } catch (err) {
-            showToast('Gagal menyimpan pesanan, coba lagi', 'fa-circle-exclamation');
-            return;
-        }
+        var orderId = DB.generateId();
+        var order = {
+            id: orderId,
+            items: cart.map(function(c) { return { name: c.name, variant: c.variant, size: c.size, sizeLabel: c.sizeLabel, price: c.price, qty: c.qty }; }),
+            total: getCartTotal(),
+            customer: { name: name, phone: phone, address: address },
+            status: 'pending',
+            createdAt: new Date().toISOString()
+        };
+
+        var sheetOk = await sendToSheet(order);
+        DB.saveOrder(order);
+        currentOrder = order;
+
+        document.getElementById('checkoutForm').reset();
+        cart = [];
+        updateCartUI();
 
         closeCheckout();
-        document.getElementById('confirmOrderId').textContent = orderId;
-        document.getElementById('confirmDetails').innerHTML = `
-            <p class="text-sm mb-2"><strong>Nama:</strong> ${name}</p><p class="text-sm mb-2"><strong>HP:</strong> ${phone}</p><p class="text-sm mb-3"><strong>Alamat:</strong> ${address}</p>
-            <div style="border-top:1px dashed var(--border);margin:10px 0;"></div>
-            ${currentOrder.items.map(i => `<div class="flex justify-between text-sm py-1.5"><span>${i.drinkName} ${i.sizeLabel} x${i.quantity}</span><span class="font-medium">${formatFull(i.price * i.quantity)}</span></div>`).join('')}
-            <div class="flex justify-between font-bold text-sm pt-3" style="border-top:1px dashed var(--border);margin-top:6px;"><span>Total</span><span style="color:var(--accent);">${formatFull(total)}</span></div>`;
-        document.getElementById('confirmModal').classList.add('active'); document.body.style.overflow = 'hidden';
-        cart = []; updateBadge();
-    }
-
-    /* ===== SHARE ===== */
-    function sharePage() {
-        const url = window.location.origin + window.location.pathname;
-        if (navigator.share) navigator.share({ title: 'EsKa - Thai Tea & Green Tea', text: 'Rasanya Creamy Kental Dan Authentic. Pesan sekarang!', url }).catch(() => {});
-        else { copyClip(url); showToast('Link menu berhasil disalin!', 'fa-link'); }
-    }
-    function shareOrder() {
-        if (!currentOrder) return;
-        try {
-            const data = btoa(unescape(encodeURIComponent(JSON.stringify(currentOrder))));
-            const url = window.location.origin + window.location.pathname + '#order/' + data;
-            if (navigator.share) navigator.share({ title: 'Pesanan ' + currentOrder.id + ' - EsKa', text: `Pesanan ${currentOrder.id} dari ${currentOrder.customer.name}. Total: ${formatFull(currentOrder.total)}`, url }).catch(() => {});
-            else { copyClip(url); showToast('Link pesanan berhasil disalin!', 'fa-link'); }
-        } catch (e) { showToast('Gagal membuat link', 'fa-circle-exclamation'); }
-    }
-    function copyClip(t) { if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); document.body.removeChild(a); }); else { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); document.body.removeChild(a); } }
-
-    /* ===== SHARED ORDER VIEW ===== */
-    function showSharedOrder(order) {
-        const el = document.getElementById('sharedOrderContent');
-        el.innerHTML = `
-            <div class="text-center mb-10">
-                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full mb-5" style="background:var(--accent-light);border:1px solid rgba(200,155,30,0.15);"><i class="fas fa-receipt text-2xl" style="color:var(--accent);"></i></div>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-2">Detail Pesanan</h2>
-                <p class="text-sm" style="color:var(--muted);">${formatDate(order.createdAt)}</p>
-            </div>
-            <div class="p-6 rounded-2xl mb-5" style="background:var(--card);border:1px solid var(--border);">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-                    <span class="font-bold text-lg" style="color:var(--accent);">${order.id}</span>
-                    <span class="status-badge ${statusClass(order.status)}">${statusLabel(order.status)}</span>
-                </div>
-                <div class="space-y-2 text-sm" style="color:var(--muted);"><p><i class="fas fa-user mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.name}</p><p><i class="fas fa-phone mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.phone}</p><p><i class="fas fa-location-dot mr-2 w-4 text-center" style="color:var(--accent);opacity:0.6;"></i>${order.customer.address}</p></div>
-            </div>
-            <div class="p-6 rounded-2xl mb-8" style="background:var(--card);border:1px solid var(--border);">
-                <p class="text-xs font-semibold uppercase tracking-wider mb-4" style="color:var(--muted);">Item Pesanan</p>
-                ${order.items.map(i => `<div class="flex items-center justify-between py-3" style="border-bottom:1px solid var(--border);"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:${i.color}10;"><div class="w-3 h-3 rounded-full" style="background:${i.color};"></div></div><div><p class="text-sm font-medium">${i.drinkName}</p><p class="text-[11px]" style="color:var(--muted);">${i.sizeLabel} (${i.sizeName}) x${i.quantity}</p></div></div><span class="text-sm font-bold">${formatFull(i.price * i.quantity)}</span></div>`).join('')}
-                <div class="flex items-center justify-between pt-5 mt-1"><span class="font-bold">Total Pembayaran</span><span class="font-bold text-2xl" style="color:var(--accent);">${formatFull(order.total)}</span></div>
-            </div>
-            <div class="text-center"><button class="btn-primary inline-flex items-center gap-2.5" onclick="closeSharedOrder();sharePage();"><i class="fas fa-mug-hot text-sm"></i> Pesan Juga</button></div>`;
-        document.getElementById('sharedOrderView').classList.add('active');
-        document.getElementById('mainPage').style.display = 'none'; document.getElementById('mainFooter').style.display = 'none'; document.getElementById('cartFab').style.display = 'none';
-
-        // Jika Firebase aktif, update status secara real-time
-        if (useFirebase) {
-            fbDb.ref('eska/orders/' + order.id + '/status').on('value', snap => {
-                const st = snap.val();
-                if (st && st !== order.status) {
-                    order.status = st;
-                    const badge = el.querySelector('.status-badge');
-                    if (badge) { badge.className = 'status-badge ' + statusClass(st); badge.textContent = statusLabel(st); }
-                    showToast(`Status pesanan diubah: ${statusLabel(st)}`, 'fa-circle-check');
-                }
+        setTimeout(function() {
+            document.getElementById('confirmOrderId').textContent = orderId;
+            var detailHTML = '<div class="space-y-2 text-sm">' +
+                '<div class="flex justify-between"><span style="color:var(--muted);">Nama</span><span class="font-medium">' + name + '</span></div>' +
+                '<div class="flex justify-between"><span style="color:var(--muted);">WhatsApp</span><span class="font-medium">' + phone + '</span></div>' +
+                '<div class="flex justify-between"><span style="color:var(--muted);">Alamat</span><span class="font-medium text-right max-w-[60%]">' + address + '</span></div>' +
+                '<div style="border-top:1px dashed var(--border);margin:8px 0;"></div>';
+            order.items.forEach(function(i) {
+                detailHTML += '<div class="flex justify-between"><span style="color:var(--muted);">' + i.qty + 'x ' + i.name + ' (' + i.sizeLabel + ')</span><span class="font-medium">' + formatFull(i.price * i.qty) + '</span></div>';
             });
+            detailHTML += '<div class="flex justify-between pt-2" style="border-top:1px dashed var(--border);"><span class="font-bold">Total</span><span class="font-bold" style="color:var(--accent);">' + formatFull(order.total) + '</span></div>' +
+                '<div class="flex justify-between items-center pt-1"><span style="color:var(--muted);">Status</span><span class="status-badge status-pending"><i class="fas fa-clock text-[9px]"></i> Menunggu</span></div>';
+            if (sheetOk) {
+                detailHTML += '<p class="text-xs pt-2 text-center" style="color:var(--greentea);"><i class="fas fa-check-circle mr-1"></i>Tersimpan di Google Sheets</p>';
+            } else {
+                detailHTML += '<p class="text-xs pt-2 text-center" style="color:var(--muted);"><i class="fas fa-database mr-1"></i>Disimpan lokal</p>';
+            }
+            detailHTML += '</div>';
+            document.getElementById('confirmDetails').innerHTML = detailHTML;
+            document.getElementById('confirmModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            playChime();
+        }, 300);
+
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+    }
+
+    function sharePage() {
+        if (navigator.share) {
+            navigator.share({ title: 'EsKa - Premium Tea', text: 'Rasanya Creamy Kental Dan Authentic. Pesan sekarang!', url: window.location.href });
+        } else {
+            navigator.clipboard.writeText(window.location.href).then(function() { showToast('Link berhasil disalin'); });
         }
     }
-    function closeSharedOrder() {
-        document.getElementById('sharedOrderView').classList.remove('active');
-        document.getElementById('mainPage').style.display = ''; document.getElementById('mainFooter').style.display = ''; document.getElementById('cartFab').style.display = '';
-        window.location.hash = '';
+
+    function shareOrder() {
+        if (!currentOrder) return;
+        var o = currentOrder;
+        var items = o.items.map(function(i) { return i.qty + 'x ' + i.name + ' (' + i.sizeLabel + ') = ' + formatFull(i.price * i.qty); }).join('\n');
+        var text = '*Pesanan EsKa*\nNo: ' + o.id + '\n\n' + items + '\n\n*Total: ' + formatFull(o.total) + '*\nNama: ' + o.customer.name + '\nHP: ' + o.customer.phone + '\nAlamat: ' + o.customer.address;
+        if (navigator.share) {
+            navigator.share({ title: 'Pesanan ' + o.id, text: text });
+        } else {
+            navigator.clipboard.writeText(text).then(function() { showToast('Detail pesanan disalin'); });
+        }
     }
 
-    /* ===== DASHBOARD ===== */
-    function openDashboard() {
-        document.getElementById('pinInput').value = '';
-        document.getElementById('pinDots').querySelectorAll('.pin-dot').forEach(d => d.classList.remove('filled'));
-        document.getElementById('pinError').classList.add('hidden');
-        document.getElementById('pinModal').classList.add('active'); document.body.style.overflow = 'hidden';
-        setTimeout(() => document.getElementById('pinInput').focus(), 400);
+    function goHome() {
+        closeDashboard();
+        document.getElementById('confirmModal').classList.remove('active');
+        document.getElementById('pinModal').classList.remove('active');
+        document.body.style.overflow = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function closePinModal() { document.getElementById('pinModal').classList.remove('active'); document.body.style.overflow = ''; }
+
+    function openDashboard() {
+        document.getElementById('pinModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function() { document.getElementById('pinInput').focus(); }, 400);
+    }
+
+    function closePinModal() {
+        document.getElementById('pinModal').classList.remove('active');
+        document.body.style.overflow = '';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinError').classList.add('hidden');
+        document.querySelectorAll('.pin-dot').forEach(function(d) { d.classList.remove('filled'); });
+    }
 
     function handlePinInput(input) {
-        const v = input.value;
-        document.getElementById('pinDots').querySelectorAll('.pin-dot').forEach((d, i) => d.classList.toggle('filled', i < v.length));
+        var val = input.value;
+        var dots = document.querySelectorAll('.pin-dot');
+        dots.forEach(function(d, i) { d.classList.toggle('filled', i < val.length); });
         document.getElementById('pinError').classList.add('hidden');
-        if (v.length === 4) {
-            if (v === PIN) {
+        if (val.length === 4) {
+            if (val === PIN) {
                 closePinModal();
-                openDashboardView();
+                showDashboard();
             } else {
                 document.getElementById('pinError').classList.remove('hidden');
-                input.value = ''; document.getElementById('pinDots').querySelectorAll('.pin-dot').forEach(d => d.classList.remove('filled')); input.focus();
+                input.value = '';
+                dots.forEach(function(d) { d.classList.remove('filled'); });
+                input.focus();
             }
         }
     }
 
-    function openDashboardView() {
+    function showDashboard() {
         document.getElementById('dashboardView').classList.add('active');
-        document.getElementById('mainPage').style.display = 'none'; document.getElementById('mainFooter').style.display = 'none'; document.getElementById('cartFab').style.display = 'none';
-        updateLiveUI();
-
-        // Muat data awal
-        DB.getOrders().then(orders => {
-            knownOrderIds = new Set(orders.map(o => o.id));
-            renderDashboard(orders);
-        });
-
-        // Pasang listener real-time jika Firebase aktif
-        if (ordersListener) ordersListener(); // bersihkan listener lama
-        if (useFirebase) {
-            // Minta izin notifikasi browser
-            if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
-
-            ordersListener = DB.onOrdersChange(orders => {
-                // Deteksi pesanan baru
-                const newOrders = orders.filter(o => !knownOrderIds.has(o.id));
-                if (newOrders.length > 0) {
-                    newOrders.forEach(o => {
-                        playChime();
-                        sendBrowserNotification('Pesanan Baru!', `${o.id} dari ${o.customer.name} — ${formatFull(o.total)}`);
-                        showToast(`Pesanan baru: ${o.id}`, 'fa-bell');
-                    });
-                    knownOrderIds = new Set(orders.map(o => o.id));
-                }
-                renderDashboard(orders, newOrders.map(o => o.id));
-            });
-        }
+        document.body.style.overflow = 'hidden';
+        renderDashboard();
     }
 
     function closeDashboard() {
-        if (ordersListener) { ordersListener(); ordersListener = null; }
         document.getElementById('dashboardView').classList.remove('active');
-        document.getElementById('mainPage').style.display = ''; document.getElementById('mainFooter').style.display = ''; document.getElementById('cartFab').style.display = '';
+        document.body.style.overflow = '';
     }
 
-    function renderDashboard(orders, newIds = []) {
-        const el = document.getElementById('dashboardContent');
-        const totalO = orders.length, totalR = orders.reduce((s, o) => s + o.total, 0);
-        const pendC = orders.filter(o => o.status === 'pending').length, doneC = orders.filter(o => o.status === 'done').length;
+    function renderDashboard() {
+        var orders = DB.getOrders();
+        var el = document.getElementById('dashboardContent');
+        var totalRevenue = orders.reduce(function(s, o) { return s + o.total; }, 0);
+        var pending = orders.filter(function(o) { return o.status === 'pending'; }).length;
+        var preparing = orders.filter(function(o) { return o.status === 'preparing'; }).length;
+        var done = orders.filter(function(o) { return o.status === 'done'; }).length;
 
-        let setupBanner = '';
-        if (!useFirebase) {
-            setupBanner = `
-            <div class="setup-banner">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(200,155,30,0.15);"><i class="fas fa-cloud-arrow-up" style="color:var(--accent);"></i></div>
-                    <div><p class="font-semibold text-sm">Aktifkan Real-Time</p><p class="text-[11px]" style="color:var(--muted);">Pesananan saat ini tersimpan di perangkat ini saja</p></div>
-                </div>
-                <div id="setupSteps">
-                    <button onclick="toggleSetup()" class="text-xs font-semibold px-4 py-2 rounded-xl" style="background:var(--accent);color:white;border:none;cursor:pointer;font-family:'Poppins',sans-serif;"><i class="fas fa-wrench mr-1.5"></i>Lihat Panduan Setup</button>
-                </div>
-                <div id="setupDetail" class="hidden mt-4">
-                    <div class="setup-step"><div class="setup-step-num">1</div><div>Buka <strong>console.firebase.google.com</strong>, buat project baru</div></div>
-                    <div class="setup-step"><div class="setup-step-num">2</div><div>Buat <strong>Realtime Database</strong> → pilih "Start in test mode"</div></div>
-                    <div class="setup-step"><div class="setup-step-num">3</div><div>Tambah <strong>Web App</strong> di Project Settings → copy config</div></div>
-                    <div class="setup-step"><div class="setup-step-num">4</div><div>Set <strong>Rules</strong> database menjadi:</div></div>
-                    <div class="code-block">{ "rules": { ".read": true, ".write": true } }</div>
-                    <div class="setup-step"><div class="setup-step-num">5</div><div>Paste config ke bagian <strong>FIREBASE_CONFIG</strong> di kode HTML</div></div>
-                    <p class="text-[11px] mt-2" style="color:var(--muted);">Setelah setup, buka halaman ini di HP & PC — pesanan akan sync otomatis!</p>
-                </div>
-            </div>`;
+        if (orders.length === 0) {
+            el.innerHTML = '<div class="text-center py-20"><div class="w-20 h-20 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--bg-deep);"><i class="fas fa-inbox text-2xl" style="color:var(--border);"></i></div><p class="font-semibold text-lg mb-1" style="color:var(--muted);">Belum Ada Pesanan</p><p class="text-sm" style="color:var(--border);">Pesanan akan muncul di sini</p></div>';
+            return;
         }
 
-        el.innerHTML = `
-            ${setupBanner}
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
-                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-3xl font-bold" style="color:var(--accent);">${totalO}</p><p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Pesanan</p></div>
-                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-lg font-bold" style="color:var(--greentea);">${formatFull(totalR)}</p><p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Pendapatan</p></div>
-                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-3xl font-bold" style="color:var(--thaitea-dark);">${pendC}</p><p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Menunggu</p></div>
-                <div class="p-5 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-3xl font-bold" style="color:var(--greentea-dark);">${doneC}</p><p class="text-[11px] mt-1 uppercase tracking-wider font-medium" style="color:var(--muted);">Selesai</p></div>
-            </div>
-            <div class="elegant-divider mb-8"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--muted);">Semua Pesanan</span></div>
-            ${!orders.length ? `<div class="text-center py-20" style="background:var(--card);border:1px solid var(--border);border-radius:24px;"><div class="w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);"><i class="fas fa-inbox text-2xl" style="color:var(--border);"></i></div><p class="font-semibold" style="color:var(--muted);">Belum ada pesanan</p><p class="text-xs mt-1" style="color:var(--muted);opacity:0.6;">Pesanan baru akan muncul otomatis ${useFirebase ? 'secara real-time' : 'di sini'}</p></div>` :
-            orders.map(o => `
-                <div class="p-6 rounded-2xl mb-4 ${newIds.includes(o.id) ? 'order-new' : ''}" style="background:var(--card);border:1px solid var(--border);">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div class="flex items-center gap-3">
-                            <span class="font-bold" style="color:var(--accent);">${o.id}</span>
-                            <span class="status-badge ${statusClass(o.status)}">${statusLabel(o.status)}</span>
-                            ${newIds.includes(o.id) ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:#FFF3E0;color:#E65100;">Baru</span>' : ''}
-                        </div>
-                        <span class="text-xs" style="color:var(--muted);">${formatDate(o.createdAt)}</span>
-                    </div>
-                    <div class="flex flex-wrap gap-4 mb-3 text-sm" style="color:var(--muted);"><span><i class="fas fa-user mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${o.customer.name}</span><span><i class="fas fa-phone mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${o.customer.phone}</span></div>
-                    <p class="text-sm mb-4" style="color:var(--muted);"><i class="fas fa-location-dot mr-1.5 text-xs" style="color:var(--accent);opacity:0.5;"></i>${o.customer.address}</p>
-                    <div style="border-top:1px solid var(--border);padding-top:14px;">
-                        ${o.items.map(i => `<div class="flex items-center justify-between py-1.5 text-sm"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full" style="background:${i.color};"></div><span>${i.drinkName} ${i.sizeLabel} x${i.quantity}</span></div><span class="font-medium">${formatFull(i.price * i.quantity)}</span></div>`).join('')}
-                        <div class="flex items-center justify-between pt-3 mt-2 font-bold" style="border-top:1px dashed var(--border);"><span>Total</span><span style="color:var(--accent);">${formatFull(o.total)}</span></div>
-                    </div>
-                    ${nextStatus(o.status) ? `<div class="flex flex-wrap gap-2 mt-5">
-                        <button onclick="doUpdateStatus('${o.id}','${nextStatus(o.status)}')" class="text-xs font-semibold px-5 py-2.5 rounded-xl" style="background:${o.status==='pending'?'var(--gold-light)':'var(--greentea-light)'};border:1px solid ${o.status==='pending'?'rgba(200,155,30,0.2)':'rgba(46,125,50,0.15)'};cursor:pointer;color:${o.status==='pending'?'var(--thaitea-dark)':'var(--greentea-dark)'};font-family:'Poppins',sans-serif;"><i class="fas fa-arrow-right mr-1.5"></i> Ubah ke "${nextStatusLabel(o.status)}"</button>
-                        <button onclick="doDeleteOrder('${o.id}')" class="text-xs font-medium px-4 py-2.5 rounded-xl" style="background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--muted);font-family:'Poppins',sans-serif;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--danger)';this.style.color='var(--danger)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'"><i class="fas fa-trash-can mr-1"></i> Hapus</button>
-                    </div>` : ''}
-                </div>`).join('')}`;
+        var html = '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">' +
+            '<div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold">' + orders.length + '</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Total Pesanan</p></div>' +
+            '<div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold" style="color:var(--thaitea-dark);">' + pending + '</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Menunggu</p></div>' +
+            '<div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold" style="color:var(--greentea);">' + preparing + '</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Disiapkan</p></div>' +
+            '<div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-lg sm:text-xl font-bold" style="color:var(--accent);">' + formatFull(totalRevenue) + '</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Pendapatan</p></div></div>' +
+            '<div class="flex items-center justify-between mb-4"><p class="text-sm font-semibold">Daftar Pesanan</p><p class="text-xs" style="color:var(--muted);">' + done + ' selesai dari ' + orders.length + '</p></div>';
+
+        orders.forEach(function(o) {
+            var ns = nextStatus(o.status);
+            var nsl = nextStatusLabel(o.status);
+            html += '<div class="order-card"><div class="flex items-center justify-between mb-3"><div><p class="font-bold text-sm">' + o.id + '</p><p class="text-[11px]" style="color:var(--muted);">' + formatDate(o.createdAt) + '</p></div><span class="status-badge ' + statusClass(o.status) + '">' + statusLabel(o.status) + '</span></div>' +
+                '<div class="flex items-center gap-2 mb-2"><i class="fas fa-user text-[10px]" style="color:var(--border);"></i><span class="text-sm font-medium">' + o.customer.name + '</span><span class="text-xs" style="color:var(--muted);">| ' + o.customer.phone + '</span></div>' +
+                '<div class="text-xs mb-3" style="color:var(--muted);">' + o.items.map(function(i) { return i.qty + 'x ' + i.name + ' (' + i.sizeLabel + ')'; }).join(', ') + '</div>' +
+                '<div class="flex items-center justify-between pt-3" style="border-top:1px dashed var(--border);"><span class="font-bold text-sm" style="color:var(--accent);">' + formatFull(o.total) + '</span><div class="flex items-center gap-2">' +
+                (ns ? '<button class="btn-primary btn-sm" onclick="changeOrderStatus(\'' + o.id + '\',\'' + ns + '\')"><i class="fas fa-arrow-right text-[10px]"></i> ' + nsl + '</button>' : '<span class="text-xs font-medium" style="color:var(--greentea);"><i class="fas fa-check-circle mr-1"></i>Selesai</span>') +
+                '<button class="btn-danger" onclick="deleteOrder(\'' + o.id + '\')"><i class="fas fa-trash-can text-[10px]"></i></button></div></div></div>';
+        });
+
+        el.innerHTML = html;
     }
 
-    function toggleSetup() {
-        const d = document.getElementById('setupDetail');
-        d.classList.toggle('hidden');
+    function changeOrderStatus(orderId, newStatus) {
+        DB.updateStatus(orderId, newStatus);
+        renderDashboard();
+        showToast('Status diubah ke "' + statusLabel(newStatus) + '"', 'fa-arrow-right');
+        playChime();
     }
 
-    async function doUpdateStatus(id, status) {
-        try {
-            await DB.updateStatus(id, status);
-            if (!useFirebase) { const orders = await DB.getOrders(); renderDashboard(orders); }
-            showToast(`Pesanan ${id} → "${statusLabel(status)}"`, 'fa-circle-check');
-        } catch (e) { showToast('Gagal mengubah status', 'fa-circle-exclamation'); }
+    function deleteOrder(orderId) {
+        if (!confirm('Hapus pesanan ini?')) return;
+        DB.deleteOrder(orderId);
+        renderDashboard();
+        showToast('Pesanan dihapus', 'fa-trash-can');
     }
 
-    async function doDeleteOrder(id) {
-        try {
-            await DB.deleteOrder(id);
-            if (!useFirebase) { const orders = await DB.getOrders(); renderDashboard(orders); }
-            showToast(`Pesanan ${id} dihapus`, 'fa-trash-can');
-        } catch (e) { showToast('Gagal menghapus', 'fa-circle-exclamation'); }
+    function clearAllOrders() {
+        if (!confirm('Hapus SEMUA pesanan?')) return;
+        DB.deleteAllOrders();
+        renderDashboard();
+        showToast('Semua pesanan dihapus', 'fa-trash-can');
     }
 
-    async function clearAllOrders() {
-        const orders = await DB.getOrders();
-        if (!orders.length) { showToast('Tidak ada pesanan', 'fa-circle-info'); return; }
-        const ov = document.createElement('div'); ov.className = 'modal-overlay active'; ov.style.zIndex = '600';
-        ov.innerHTML = `<div class="modal-content p-7 text-center" style="max-width:380px;"><div class="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style="background:#FFEBEE;border:1px solid rgba(198,40,40,0.1);"><i class="fas fa-triangle-exclamation text-xl" style="color:var(--danger);"></i></div><h3 class="font-display text-xl font-bold mb-2">Hapus Semua Pesanan?</h3><p class="text-sm mb-6" style="color:var(--muted);">Tindakan ini tidak dapat dibatalkan.</p><div class="flex gap-3"><button class="btn-outline flex-1" id="cDel">Batal</button><button class="flex-1 font-semibold py-3 px-4 rounded-xl" style="background:var(--danger);color:white;border:none;cursor:pointer;font-family:'Poppins',sans-serif;" id="dDel">Hapus</button></div></div>`;
-        document.body.appendChild(ov);
-        ov.querySelector('#cDel').onclick = () => ov.remove();
-        ov.querySelector('#dDel').onclick = async () => { await DB.deleteAllOrders(); if (useFirebase) { try { await fbDb.ref('eska/meta').remove(); } catch(e){} } knownOrderIds.clear(); renderDashboard([]); ov.remove(); showToast('Semua pesanan dihapus', 'fa-trash-can'); };
-    }
-
-    /* ===== NAVIGASI ===== */
-    function goHome() {
-        document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
-        closeCart(); closeDashboard(); closeSharedOrder();
-        document.getElementById('confirmModal').classList.remove('active');
-        document.body.style.overflow = ''; window.location.hash = '';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* ===== EFEK VISUAL ===== */
     function createLeaves() {
-        const c = document.getElementById('leafContainer');
-        const cols = ['rgba(200,155,30,0.18)', 'rgba(46,125,50,0.14)', 'rgba(139,106,16,0.12)', 'rgba(122,139,111,0.1)'];
-        for (let i = 0; i < 10; i++) {
-            const l = document.createElement('div'); l.className = 'tea-leaf';
-            const s = 5 + Math.random() * 8;
-            l.style.cssText = `width:${s}px;height:${s*0.6}px;background:${cols[Math.floor(Math.random()*cols.length)]};left:${Math.random()*100}%;animation-duration:${12+Math.random()*18}s;animation-delay:${Math.random()*12}s;`;
-            c.appendChild(l);
-        }
-    }
-    function initScroll() {
-        const nb = document.getElementById('navbar');
-        window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
-        const obs = new IntersectionObserver(e => e.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } }), { threshold: 0.08 });
-        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-    }
-    function initParallax() {
-        const blobs = document.getElementById('hero').querySelectorAll('.hero-blob');
-        window.addEventListener('scroll', () => { const y = window.scrollY; if (y < window.innerHeight) blobs.forEach((b, i) => { b.style.transform = `translateY(${y*(0.15+i*0.1)}px)`; }); }, { passive: true });
-    }
-    function checkHash() {
-        const h = window.location.hash;
-        if (h.startsWith('#order/')) {
-            try { showSharedOrder(JSON.parse(decodeURIComponent(escape(atob(h.replace('#order/', '')))))); }
-            catch (e) { showToast('Link pesanan tidak valid', 'fa-circle-exclamation'); window.location.hash = ''; }
+        var container = document.getElementById('leafContainer');
+        if (!container) return;
+        var colors = ['var(--thaitea)', 'var(--greentea)', 'var(--accent)'];
+        for (var i = 0; i < 8; i++) {
+            var leaf = document.createElement('div');
+            leaf.className = 'tea-leaf';
+            var size = 6 + Math.random() * 8;
+            leaf.style.cssText = 'width:' + size + 'px;height:' + (size * 1.4) + 'px;left:' + (Math.random() * 100) + '%;background:' + colors[i % 3] + ';animation-duration:' + (12 + Math.random() * 18) + 's;animation-delay:' + (Math.random() * 15) + 's;';
+            container.appendChild(leaf);
         }
     }
 
-    /* ===== KEYBOARD ===== */
-    document.addEventListener('keydown', e => {
-        if (e.key !== 'Escape') return;
-        for (const id of ['confirmModal','checkoutModal','sizeModal','pinModal']) {
-            if (document.getElementById(id).classList.contains('active')) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; return; }
-        }
-        if (document.getElementById('cartPanel').classList.contains('open')) { closeCart(); return; }
-        if (document.getElementById('dashboardView').classList.contains('active')) { closeDashboard(); return; }
-        if (document.getElementById('sharedOrderView').classList.contains('active')) { closeSharedOrder(); return; }
+    function setupScrollEffects() {
+        var navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() { navbar.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+        var revealObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) { overlay.classList.remove('active'); document.body.style.overflow = ''; }
+        });
     });
 
-    /* ===== INIT ===== */
-    document.addEventListener('DOMContentLoaded', () => {
-        initFirebase();
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach(function(m) { m.classList.remove('active'); });
+            document.body.style.overflow = '';
+            closeCart();
+        }
+    });
+
+    function init() {
         renderMenu();
+        updateCartUI();
         createLeaves();
-        initScroll();
-        initParallax();
-        updateBadge();
-        checkHash();
-    });
+        setupScrollEffects();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 </html>
