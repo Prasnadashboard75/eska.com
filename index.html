@@ -37,30 +37,35 @@
         }
         *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
         html{scroll-behavior:smooth;overflow-x:hidden;}
-        body{font-family:'Poppins',sans-serif;background-color:#FDF6EC;background-image:url("data:image/svg+xml,%3Csvg width='220' height='260' viewBox='0 0 220 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 230 Q65 80 110 140 Q155 80 190 230' fill='none' stroke='%23C89B1E' stroke-width='1.5' opacity='0.07'/%3E%3Cpath d='M50 210 Q75 100 110 150 Q145 100 170 210' fill='none' stroke='%232E7D32' stroke-width='1.2' opacity='0.05'/%3E%3Cpath d='M10 80 Q30 15 50 65 Q70 15 90 80' fill='none' stroke='%23C89B1E' stroke-width='1.2' opacity='0.055'/%3E%3Cpath d='M140 70 Q160 8 180 55 Q200 8 215 70' fill='none' stroke='%232E7D32' stroke-width='1' opacity='0.04'/%3E%3Cpath d='M90 250 Q110 190 130 230 Q150 190 165 250' fill='none' stroke='%23C89B1E' stroke-width='1' opacity='0.04'/%3E%3C/svg%3E");background-size:220px 260px;color:var(--fg);overflow-x:hidden;min-height:100vh;min-height:100dvh;}
+        body{font-family:'Poppins',sans-serif;background-color:#FDF6EC;color:var(--fg);overflow-x:hidden;min-height:100vh;min-height:100dvh;}
         .font-display{font-family:'Cormorant Garamond',serif;}
 
         /* ===== NAVBAR ===== */
         .navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,246,236,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:all 0.4s;padding-top:env(safe-area-inset-top,0px);}
         .navbar.scrolled{border-bottom-color:var(--border);box-shadow:0 1px 30px rgba(26,46,26,0.04);}
 
-        /* ===== HERO DENGAN GAMBAR BACKGROUND ===== */
+        /* ===== HERO ===== */
         .hero{
             min-height:100vh;min-height:100dvh;position:relative;overflow:hidden;
-            background:
-                linear-gradient(175deg, rgba(255,248,240,0.88) 0%, rgba(253,246,236,0.82) 30%, rgba(245,235,216,0.85) 60%, rgba(240,222,192,0.90) 100%),
-                url('https://drive.google.com/uc?export=view&id=1WEIdIDtKq59I43IemDh2wr5PzCLr-yqP') center center / cover no-repeat;
+            background-color:#F5E6C8;
+            background-image:
+                /* GANTI URL DI BAWAH INI DENGAN URL GAMBAR DARI GITHUB */
+                url('https://lh3.googleusercontent.com/d/1XLaEqSjXoke96Er9g'),
+                /* Pola daun teh besar sebagai fallback kalau gambar gagal */
+                url("data:image/svg+xml,%3Csvg width='240' height='280' viewBox='0 0 240 280' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 250 Q70 80 120 150 Q170 80 210 250' fill='none' stroke='%23C89B1E' stroke-width='1.8' opacity='0.08'/%3E%3Cpath d='M55 225 Q85 100 120 165 Q155 100 185 225' fill='none' stroke='%232E7D32' stroke-width='1.4' opacity='0.06'/%3E%3Cpath d='M10 90 Q35 15 55 70 Q75 15 95 90' fill='none' stroke='%23C89B1E' stroke-width='1.4' opacity='0.06'/%3E%3Cpath d='M150 80 Q175 8 195 60 Q215 8 235 80' fill='none' stroke='%232E7D32' stroke-width='1.2' opacity='0.05'/%3E%3Cpath d='M95 270 Q120 200 145 245 Q170 200 190 270' fill='none' stroke='%23C89B1E' stroke-width='1' opacity='0.04'/%3E%3C/svg%3E");
+            background-size:cover, 240px 280px;
+            background-position:center center, 0 0;
+            background-repeat:no-repeat, repeat;
         }
-        /* Overlay gradien tambahan agar teks tetap terbaca di semua kondisi */
+        /* Overlay agar teks terbaca di atas gambar manapun */
         .hero::before{
             content:'';position:absolute;inset:0;z-index:1;
             background:
-                radial-gradient(ellipse at 30% 50%, rgba(253,246,236,0.5) 0%, transparent 60%),
-                radial-gradient(ellipse at 70% 40%, rgba(253,246,236,0.4) 0%, transparent 50%),
-                linear-gradient(to bottom, rgba(255,248,240,0.3) 0%, rgba(245,235,216,0.6) 100%);
+                radial-gradient(ellipse at 30% 50%, rgba(253,246,236,0.6) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 40%, rgba(253,246,236,0.5) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(255,248,240,0.4) 0%, rgba(245,235,216,0.7) 100%);
             pointer-events:none;
         }
-        /* Blob dekoratif di atas gambar */
         .hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:blobFloat 10s ease-in-out infinite alternate;z-index:2;}
         @keyframes blobFloat{0%{transform:translate(0,0) scale(1);}100%{transform:translate(20px,-15px) scale(1.08);}}
         .deco-line{position:absolute;width:1px;opacity:0.05;background:linear-gradient(to bottom,transparent,var(--accent),transparent);z-index:2;}
@@ -94,7 +99,7 @@
         .modal-content{background:var(--card);border-radius:24px;max-width:460px;width:100%;max-height:88vh;max-height:88dvh;overflow-y:auto;transform:translateY(30px) scale(0.96);transition:transform 0.4s cubic-bezier(0.23,1,0.32,1);box-shadow:0 32px 100px rgba(26,46,26,0.15);}
         .modal-overlay.active .modal-content{transform:translateY(0) scale(1);}
 
-        /* ===== CART PANEL ===== */
+        /* ===== CART ===== */
         .cart-panel{position:fixed;top:0;right:0;bottom:0;z-index:150;width:420px;max-width:100vw;background:var(--card);box-shadow:-10px 0 50px rgba(26,46,26,0.08);transform:translateX(100%);transition:transform 0.45s cubic-bezier(0.23,1,0.32,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:var(--safe-bottom);}
         .cart-panel.open{transform:translateX(0);}
         .cart-backdrop{position:fixed;inset:0;z-index:140;background:rgba(26,46,26,0.25);opacity:0;pointer-events:none;transition:opacity 0.35s;}
@@ -112,7 +117,7 @@
         .btn-danger{background:transparent;color:var(--danger);border:1.5px solid var(--danger);border-radius:12px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;transition:all 0.3s;font-family:'Poppins',sans-serif;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
         .btn-danger:active{transform:scale(0.97);}
 
-        /* ===== CART FAB ===== */
+        /* ===== FAB ===== */
         .cart-fab{position:fixed;bottom:calc(24px + var(--safe-bottom));right:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:white;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(200,155,30,0.35);display:none;align-items:center;justify-content:center;font-size:20px;transition:all 0.3s;}
         .cart-fab:active{transform:scale(0.92);}
         @media(hover:hover){.cart-fab:hover{transform:scale(1.08);box-shadow:0 10px 36px rgba(200,155,30,0.4);}}
@@ -131,12 +136,10 @@
         .form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,155,30,0.1);}
         .form-input::placeholder{color:var(--muted);opacity:0.5;}
         textarea.form-input{resize:vertical;min-height:80px;}
-
-        /* ===== QTY BTN ===== */
         .qty-btn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:700;color:var(--fg);transition:all 0.25s;font-family:'Poppins',sans-serif;}
         .qty-btn:active{transform:scale(0.92);background:var(--accent-light);border-color:var(--accent);}
 
-        /* ===== STATUS BADGE ===== */
+        /* ===== STATUS ===== */
         .status-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;white-space:nowrap;}
         .status-pending{background:var(--gold-light);color:var(--thaitea-dark);}
         .status-preparing{background:var(--greentea-light);color:var(--greentea-dark);}
@@ -145,28 +148,16 @@
         /* ===== FULL VIEW ===== */
         .full-view{position:fixed;inset:0;z-index:500;background:var(--bg);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch;}
         .full-view.active{display:block;}
-
-        /* ===== SUCCESS ANIMATION ===== */
         .success-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--greentea),#4CAF50);display:flex;align-items:center;justify-content:center;color:white;font-size:40px;animation:successPop 0.6s cubic-bezier(0.68,-0.55,0.27,1.55);box-shadow:0 12px 40px rgba(46,125,50,0.25);}
         @keyframes successPop{0%{transform:scale(0);}100%{transform:scale(1);}}
-
-        /* ===== PIN DOT ===== */
         .pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);transition:all 0.25s;}
         .pin-dot.filled{background:var(--accent);transform:scale(1.15);}
-
-        /* ===== REVEAL ===== */
         .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s,transform 0.8s cubic-bezier(0.23,1,0.32,1);}
         .reveal.visible{opacity:1;transform:translateY(0);}
-
-        /* ===== DIVIDER ===== */
         .elegant-divider{display:flex;align-items:center;gap:16px;color:var(--border);}
         .elegant-divider::before,.elegant-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
-
-        /* ===== ORDER CARD ===== */
         .order-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:14px;transition:all 0.3s;}
         .order-card:active{transform:scale(0.99);}
-
-        /* ===== SPINNER ===== */
         .spinner{width:20px;height:20px;border:2.5px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;}
         @keyframes spin{to{transform:rotate(360deg);}}
 
@@ -198,7 +189,6 @@
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar" id="navbar" role="navigation" aria-label="Navigasi utama">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2.5 no-underline" onclick="goHome()">
@@ -218,21 +208,18 @@
         </div>
     </nav>
 
-    <!-- HALAMAN UTAMA -->
     <main id="mainPage">
-        <!-- HERO DENGAN BACKGROUND GAMBAR -->
         <section class="hero flex items-center justify-center pt-14 sm:pt-16" id="hero" aria-label="Hero">
             <div class="deco-line" style="height:30%;top:10%;left:12%;"></div>
             <div class="deco-line" style="height:20%;top:30%;right:15%;"></div>
             <div class="hero-blob" style="width:280px;height:280px;background:rgba(200,155,30,0.15);top:8%;left:-5%;"></div>
             <div class="hero-blob" style="width:200px;height:200px;background:rgba(46,125,50,0.08);bottom:12%;right:-3%;animation-delay:4s;"></div>
             <div id="leafContainer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
-
             <div class="relative z-10 text-center px-5 max-w-3xl mx-auto">
                 <div class="flex justify-center mb-6 sm:mb-8">
                     <svg viewBox="0 0 220 200" width="150" height="135" class="hero-cup cup-shadow sm:hidden" aria-hidden="true" style="width:150px;height:135px;">
                         <ellipse cx="105" cy="180" rx="85" ry="16" fill="rgba(26,46,26,0.08)" stroke="rgba(26,46,26,0.1)" stroke-width="1"/>
-                        <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="rgba(255,255,255,0.85)" stroke="rgba(200,155,30,0.3)" stroke-width="1.5"/>
+                        <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="rgba(255,255,255,0.88)" stroke="rgba(200,155,30,0.3)" stroke-width="1.5"/>
                         <path d="M148 96 Q185 96 185 130 Q185 162 148 162" fill="none" stroke="rgba(200,155,30,0.3)" stroke-width="3" stroke-linecap="round"/>
                         <path d="M53 90 L61 158 Q78 176 125 176 L145 158 Q153 90 145 90 Z" fill="var(--thaitea)" opacity="0.78"/>
                         <ellipse cx="100" cy="93" rx="42" ry="7" fill="rgba(255,255,255,0.4)"/>
@@ -242,7 +229,7 @@
                     </svg>
                     <svg viewBox="0 0 220 200" width="190" height="170" class="hero-cup cup-shadow hidden sm:block" aria-hidden="true" style="width:190px;height:170px;">
                         <ellipse cx="105" cy="180" rx="85" ry="16" fill="rgba(26,46,26,0.08)" stroke="rgba(26,46,26,0.1)" stroke-width="1"/>
-                        <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="rgba(255,255,255,0.85)" stroke="rgba(200,155,30,0.3)" stroke-width="1.5"/>
+                        <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="rgba(255,255,255,0.88)" stroke="rgba(200,155,30,0.3)" stroke-width="1.5"/>
                         <path d="M148 96 Q185 96 185 130 Q185 162 148 162" fill="none" stroke="rgba(200,155,30,0.3)" stroke-width="3" stroke-linecap="round"/>
                         <path d="M53 90 L61 158 Q78 176 125 176 L145 158 Q153 90 145 90 Z" fill="var(--thaitea)" opacity="0.78"/>
                         <ellipse cx="100" cy="93" rx="42" ry="7" fill="rgba(255,255,255,0.4)"/>
@@ -266,19 +253,17 @@
             </div>
         </section>
 
-        <!-- MENU -->
         <section id="menu" class="py-20 sm:py-28 px-5 sm:px-8" aria-label="Daftar Menu">
             <div class="max-w-4xl mx-auto">
                 <div class="text-center mb-12 sm:mb-16 reveal">
                     <div class="elegant-divider mb-5"><i class="fas fa-diamond text-[8px]" style="color:var(--accent);"></i></div>
                     <h2 class="font-display text-3xl sm:text-5xl font-bold" style="color:var(--fg);">Menu Kami</h2>
-                    <p class="mt-3 sm:mt-4 text-sm leading-relaxed" style="color:var(--muted);max-width:400px;margin-left:auto;margin-right:auto;">Dua varian rasa istimewa dengan bahan pilihan untuk pengalaman minum teh terbaik.</p>
+                    <p class="mt-3 sm:mt-4 text-sm leading-relaxed" style="color:var(--muted);max-width:400px;margin-left:auto;margin-right:auto;">Dua varian rasa istimewa dengan bahan pilihan.</p>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-5 sm:gap-8" id="menuGrid"></div>
             </div>
         </section>
 
-        <!-- INFO -->
         <section class="py-16 sm:py-20 px-5 sm:px-8 reveal" aria-label="Informasi">
             <div class="max-w-4xl mx-auto">
                 <div class="elegant-divider mb-10"><span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--muted);">Kenapa EsKa</span></div>
@@ -286,24 +271,23 @@
                     <div class="text-center p-6 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
                         <div class="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background:var(--accent-light);"><i class="fas fa-leaf text-base" style="color:var(--accent);"></i></div>
                         <h3 class="font-semibold mb-1.5 text-sm">Bahan Premium</h3>
-                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Teh asli pilihan dari petani terbaik, tanpa pengawet</p>
+                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Teh asli pilihan dari petani terbaik</p>
                     </div>
                     <div class="text-center p-6 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
                         <div class="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background:var(--greentea-light);"><i class="fas fa-droplet text-base" style="color:var(--greentea);"></i></div>
                         <h3 class="font-semibold mb-1.5 text-sm">Creamy Kental</h3>
-                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Susu kental berkualitas tinggi dengan tekstur sempurna</p>
+                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Susu kental berkualitas tinggi</p>
                     </div>
                     <div class="text-center p-6 rounded-2xl" style="background:var(--card);border:1px solid var(--border);transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(26,46,26,0.06)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
                         <div class="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center" style="background:var(--gold-light);"><i class="fas fa-certificate text-base" style="color:var(--thaitea-dark);"></i></div>
                         <h3 class="font-semibold mb-1.5 text-sm">Rasa Authentic</h3>
-                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Resep asli yang telah teruji dan dijamin keasliannya</p>
+                        <p class="text-xs leading-relaxed" style="color:var(--muted);">Resep asli yang telah teruji</p>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER -->
     <footer id="mainFooter" class="py-10 px-5 sm:px-8" style="background:var(--fg);color:rgba(253,246,236,0.5);">
         <div class="max-w-4xl mx-auto text-center">
             <div class="elegant-divider mb-6" style="color:rgba(253,246,236,0.15);"><i class="fas fa-diamond text-[6px]" style="color:var(--accent);"></i></div>
@@ -343,33 +327,22 @@
     </div>
 
     <div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
-
     <aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Keranjang">
-        <div class="p-5 flex items-center justify-between" style="border-bottom:1px solid var(--border);">
-            <div><h3 class="font-display text-lg font-bold">Keranjang</h3><p class="text-xs" style="color:var(--muted);" id="cartCount">0 item</p></div>
-            <button onclick="closeCart()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);flex-shrink:0;" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
-        </div>
+        <div class="p-5 flex items-center justify-between" style="border-bottom:1px solid var(--border);"><div><h3 class="font-display text-lg font-bold">Keranjang</h3><p class="text-xs" style="color:var(--muted);" id="cartCount">0 item</p></div><button onclick="closeCart()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);flex-shrink:0;" aria-label="Tutup"><i class="fas fa-xmark"></i></button></div>
         <div class="flex-1 overflow-y-auto p-5" id="cartItems"></div>
         <div class="p-5" style="border-top:1px solid var(--border);" id="cartFooter"></div>
     </aside>
 
     <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true">
         <div class="modal-content p-6 sm:p-8">
-            <div class="flex items-center justify-between mb-5">
-                <h3 class="font-display text-xl sm:text-2xl font-bold">Checkout</h3>
-                <button onclick="closeCheckout()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);flex-shrink:0;" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
-            </div>
+            <div class="flex items-center justify-between mb-5"><h3 class="font-display text-xl sm:text-2xl font-bold">Checkout</h3><button onclick="closeCheckout()" class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--bg);border:1px solid var(--border);cursor:pointer;color:var(--muted);flex-shrink:0;" aria-label="Tutup"><i class="fas fa-xmark"></i></button></div>
             <form id="checkoutForm" onsubmit="submitOrder(event)" novalidate>
                 <div class="space-y-4 mb-5">
                     <div><label class="block text-sm font-medium mb-2" for="custName">Nama Lengkap</label><input type="text" id="custName" class="form-input" placeholder="Masukkan nama Anda" required autocomplete="name"><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errName">Nama wajib diisi</p></div>
                     <div><label class="block text-sm font-medium mb-2" for="custPhone">No. WhatsApp</label><input type="tel" id="custPhone" class="form-input" placeholder="08xxxxxxxxxx" required inputmode="tel" autocomplete="tel"><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errPhone">Nomor HP wajib diisi</p></div>
                     <div><label class="block text-sm font-medium mb-2" for="custAddress">Alamat Pengiriman</label><textarea id="custAddress" class="form-input" rows="3" placeholder="Tulis alamat lengkap Anda" required autocomplete="street-address"></textarea><p class="text-xs mt-1.5 hidden" style="color:var(--danger);" id="errAddress">Alamat wajib diisi</p></div>
                 </div>
-                <div class="p-4 rounded-2xl mb-5" style="background:var(--bg);border:1px solid var(--border);">
-                    <p class="text-xs font-semibold uppercase tracking-wider mb-3" style="color:var(--muted);">Ringkasan Pesanan</p>
-                    <div id="checkoutSummary"></div>
-                    <div class="flex items-center justify-between mt-3 pt-3" style="border-top:1px dashed var(--border);"><span class="font-bold text-sm">Total</span><span class="font-bold text-xl" style="color:var(--accent);" id="checkoutTotal">Rp 0</span></div>
-                </div>
+                <div class="p-4 rounded-2xl mb-5" style="background:var(--bg);border:1px solid var(--border);"><p class="text-xs font-semibold uppercase tracking-wider mb-3" style="color:var(--muted);">Ringkasan Pesanan</p><div id="checkoutSummary"></div><div class="flex items-center justify-between mt-3 pt-3" style="border-top:1px dashed var(--border);"><span class="font-bold text-sm">Total</span><span class="font-bold text-xl" style="color:var(--accent);" id="checkoutTotal">Rp 0</span></div></div>
                 <button type="submit" class="btn-primary w-full" id="submitBtn"><i class="fas fa-check text-sm"></i> Konfirmasi Pesanan</button>
             </form>
         </div>
@@ -416,149 +389,64 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8" id="dashboardContent"></div>
     </div>
 
-    <button class="cart-fab" id="cartFab" onclick="openCart()" aria-label="Buka keranjang">
-        <i class="fas fa-shopping-bag"></i>
-        <span class="cart-fab-badge" id="cartFabBadge">0</span>
-    </button>
-
+    <button class="cart-fab" id="cartFab" onclick="openCart()" aria-label="Buka keranjang"><i class="fas fa-shopping-bag"></i><span class="cart-fab-badge" id="cartFabBadge">0</span></button>
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwUYhbPC97AWNI3wg8cIYXFOeO7ZrQIfYXgTxUJ1Rn8T30lTxt4YDGL0Tc4exbc5CN0/exec';
     const PIN = '1234';
-
     const menuData = [
-        { id:'thaitea', name:'Thai Tea', variant:'Original', description:'Teh Thailand asli dengan campuran susu kental creamy yang khas. Rasa manis gurih yang tak terlupakan.', color:'#C89B1E', colorLight:'#FFF8E1', colorDark:'#8B6A10', cardClass:'thaitea-card', icon:'fa-mug-hot', sizes:[{name:'150ml',price:10000,label:'Regular',icon:'fa-glass-water'},{name:'250ml',price:16000,label:'Medium',icon:'fa-glass-water'},{name:'1 Liter',price:70000,label:'Jumbo',icon:'fa-bottle-water'}] },
-        { id:'greentea', name:'Green Tea', variant:'Original', description:'Matcha green tea premium dengan susu creamy yang menyegarkan. Kaya antioksidan dan rasa alami teh hijau.', color:'#2E7D32', colorLight:'#EDF7ED', colorDark:'#1B5E20', cardClass:'greentea-card', icon:'fa-leaf', sizes:[{name:'150ml',price:10000,label:'Regular',icon:'fa-glass-water'},{name:'250ml',price:16000,label:'Medium',icon:'fa-glass-water'},{name:'1 Liter',price:70000,label:'Jumbo',icon:'fa-bottle-water'}] }
+        { id:'thaitea', name:'Thai Tea', variant:'Original', description:'Teh Thailand asli dengan campuran susu kental creamy yang khas. Rasa manis gurih yang tak terlupakan.', color:'#C89B1E', colorLight:'#FFF8E1', colorDark:'#8B6A10', cardClass:'thaitea-card', icon:'fa-mug-hot', sizes:[{name:'150ml',price:10000,label:'Regular'},{name:'250ml',price:16000,label:'Medium'},{name:'1 Liter',price:70000,label:'Jumbo'}] },
+        { id:'greentea', name:'Green Tea', variant:'Original', description:'Matcha green tea premium dengan susu creamy yang menyegarkan. Kaya antioksidan dan rasa alami teh hijau.', color:'#2E7D32', colorLight:'#EDF7ED', colorDark:'#1B5E20', cardClass:'greentea-card', icon:'fa-leaf', sizes:[{name:'150ml',price:10000,label:'Regular'},{name:'250ml',price:16000,label:'Medium'},{name:'1 Liter',price:70000,label:'Jumbo'}] }
     ];
-
-    let cart = [];
-    let selectedDrink = null;
-    let selectedSizeIdx = 0;
-    let sizeQty = 1;
-    let currentOrder = null;
-
-    function formatPrice(p) { return p >= 1000 ? Math.round(p / 1000) + 'K' : 'Rp ' + p.toLocaleString('id-ID'); }
-    function formatFull(p) { return 'Rp ' + p.toLocaleString('id-ID'); }
-    function formatDate(iso) { var d = new Date(iso); return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) + ' ' + d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}); }
-    function statusLabel(s) { return {pending:'Menunggu',preparing:'Disiapkan',done:'Selesai'}[s]||s; }
-    function statusClass(s) { return {pending:'status-pending',preparing:'status-preparing',done:'status-done'}[s]||''; }
-    function nextStatus(s) { return {pending:'preparing',preparing:'done',done:null}[s]; }
-    function nextStatusLabel(s) { return {pending:'Disiapkan',preparing:'Selesai',done:null}[s]; }
-
-    const DB = {
-        getOrders() { return JSON.parse(localStorage.getItem('eska_orders')||'[]'); },
-        saveOrder(order) { var o=this.getOrders(); o.unshift(order); localStorage.setItem('eska_orders',JSON.stringify(o)); },
-        updateStatus(id,s) { var o=this.getOrders(); var x=o.find(function(i){return i.id===id;}); if(x){x.status=s; localStorage.setItem('eska_orders',JSON.stringify(o));} },
-        deleteOrder(id) { localStorage.setItem('eska_orders',JSON.stringify(this.getOrders().filter(function(x){return x.id!==id;}))); },
-        deleteAllOrders() { localStorage.removeItem('eska_orders'); },
-        generateId() { var l=parseInt(localStorage.getItem('eska_last_id')||'0'); l++; localStorage.setItem('eska_last_id',l.toString()); return 'ESK-'+l.toString().padStart(6,'0'); }
-    };
-
-    async function sendToSheet(order) {
-        try {
-            var itemsDetail = order.items.map(function(i){return i.qty+'x '+i.name+' ('+i.size+')';}).join(', ');
-            await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ source:'eska', orderId:order.id, date:formatDate(order.createdAt), name:order.customer.name, phone:order.customer.phone, address:order.customer.address, itemsDetail:itemsDetail, total:order.total, status:order.status }) });
-            return true;
-        } catch(err) { console.error('Gagal kirim ke Google Sheets:',err); return false; }
-    }
-
-    function playChime() { try { var ctx=new(window.AudioContext||window.webkitAudioContext)(); [880,1100].forEach(function(freq,i){var o=ctx.createOscillator();var g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.setValueAtTime(freq,ctx.currentTime+i*0.12);g.gain.setValueAtTime(0.08,ctx.currentTime+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.12+0.4);o.start(ctx.currentTime+i*0.12);o.stop(ctx.currentTime+i*0.12+0.4);}); } catch(e){} }
-
-    function showToast(msg,icon) { icon=icon||'fa-circle-check'; var c=document.getElementById('toastContainer'); var t=document.createElement('div'); t.className='toast'; t.innerHTML='<i class="fas '+icon+' text-sm" style="flex-shrink:0;"></i> <span>'+msg+'</span>'; c.appendChild(t); requestAnimationFrame(function(){t.classList.add('show');}); setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove();},450);},3000); }
-
-    function renderMenu() {
-        var g=document.getElementById('menuGrid');
-        g.innerHTML=menuData.map(function(d){ return '<article class="menu-card '+d.cardClass+'" onclick="openSizeModal(\''+d.id+'\')" tabindex="0" role="button" aria-label="Pesan '+d.name+'" onkeydown="if(event.key===\'Enter\')openSizeModal(\''+d.id+'\')"><div class="menu-card-visual" style="background:linear-gradient(160deg,'+d.colorLight+' 0%,'+d.color+'08 100%);"><svg viewBox="0 0 140 130" width="140" height="120" class="cup-shadow" aria-hidden="true"><ellipse cx="68" cy="118" rx="55" ry="10" fill="'+d.color+'15"/><path d="M26 44 L34 105 Q48 122 86 122 L102 105 Q110 44 102 44 Z" fill="var(--cream)" stroke="'+d.color+'30" stroke-width="1"/><path d="M102 56 Q130 56 130 82 Q130 105 102 105" fill="none" stroke="'+d.color+'40" stroke-width="2.5" stroke-linecap="round"/><path d="M31 52 L37 100 Q48 114 83 114 L99 100 Q105 52 99 52 Z" fill="'+d.color+'" opacity="0.75"/><ellipse cx="66" cy="55" rx="30" ry="5" fill="rgba(255,255,255,0.3)"/><path d="M42 78 Q66 74 90 80" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none" stroke-linecap="round"/><path class="steam-line" d="M52 30 Q48 16 52 2" stroke="'+d.color+'60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/><path class="steam-line" d="M68 26 Q64 12 68 -2" stroke="'+d.color+'60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.25" style="animation-delay:0.6s"/><path class="steam-line" d="M84 30 Q80 16 84 2" stroke="'+d.color+'60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3" style="animation-delay:1.2s"/></svg></div><div class="p-5 sm:p-6"><div class="flex items-center gap-2 mb-2"><i class="fas '+d.icon+' text-xs" style="color:'+d.color+';"></i><span class="text-[10px] font-bold uppercase tracking-widest" style="color:'+d.color+';">'+d.variant+'</span></div><h3 class="font-display text-xl sm:text-2xl font-bold mb-2">'+d.name+'</h3><p class="text-xs leading-relaxed mb-4" style="color:var(--muted);">'+d.description+'</p><div class="flex items-center justify-between"><span class="text-sm font-semibold" style="color:'+d.colorDark+';">Mulai '+formatPrice(d.sizes[0].price)+'</span><span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:'+d.colorLight+';color:'+d.color+';"><i class="fas fa-plus text-xs"></i></span></div></div></article>'; }).join('');
-        var obs=new IntersectionObserver(function(entries){entries.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('visible');},i*150);obs.unobserve(e.target);}});},{threshold:0.15});
-        g.querySelectorAll('.menu-card').forEach(function(c){obs.observe(c);});
-    }
-
-    function openSizeModal(drinkId) { selectedDrink=menuData.find(function(d){return d.id===drinkId;}); selectedSizeIdx=0; sizeQty=1; if(!selectedDrink)return; renderSizeModal(); document.getElementById('sizeModal').classList.add('active'); document.body.style.overflow='hidden'; }
-    function closeSizeModal() { document.getElementById('sizeModal').classList.remove('active'); document.body.style.overflow=''; }
-    function renderSizeModal() { var d=selectedDrink; document.getElementById('sizeModalDrinkInfo').innerHTML='<div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:'+d.colorLight+';"><i class="fas '+d.icon+'" style="color:'+d.color+';"></i></div><div><p class="font-semibold text-sm">'+d.name+'</p><p class="text-xs" style="color:var(--muted);">'+d.variant+'</p></div>'; document.getElementById('sizeOptions').innerHTML=d.sizes.map(function(s,i){return '<div class="size-option '+(i===selectedSizeIdx?'selected':'')+'" onclick="selectSize('+i+')"><div class="flex items-center justify-between"><div class="flex items-center gap-3"><div class="size-check">'+(i===selectedSizeIdx?'<i class="fas fa-check"></i>':'')+'</div><div><p class="font-semibold text-sm">'+s.label+'</p><p class="text-xs" style="color:var(--muted);">'+s.name+'</p></div></div><span class="font-bold text-sm" style="color:'+d.color+';">'+formatFull(s.price)+'</span></div></div>';}).join(''); document.getElementById('sizeQty').textContent=sizeQty; updateSizeSubtotal(); }
-    function selectSize(i) { selectedSizeIdx=i; renderSizeModal(); }
-    function changeQty(delta) { sizeQty=Math.max(1,Math.min(20,sizeQty+delta)); document.getElementById('sizeQty').textContent=sizeQty; updateSizeSubtotal(); }
-    function updateSizeSubtotal() { document.getElementById('sizeSubtotal').textContent=formatFull(selectedDrink.sizes[selectedSizeIdx].price*sizeQty); }
-
-    function addToCart() { var s=selectedDrink.sizes[selectedSizeIdx]; var ex=cart.find(function(c){return c.drinkId===selectedDrink.id&&c.sizeIdx===selectedSizeIdx;}); if(ex){ex.qty+=sizeQty;}else{cart.push({drinkId:selectedDrink.id,name:selectedDrink.name,variant:selectedDrink.variant,size:s.name,sizeLabel:s.label,sizeIdx:selectedSizeIdx,price:s.price,qty:sizeQty,color:selectedDrink.color,colorLight:selectedDrink.colorLight});} updateCartUI(); closeSizeModal(); showToast(sizeQty+'x '+selectedDrink.name+' ('+s.label+') ditambahkan'); playChime(); }
-    function getCartTotal() { return cart.reduce(function(s,c){return s+c.price*c.qty;},0); }
-    function getCartCount() { return cart.reduce(function(s,c){return s+c.qty;},0); }
-
-    function updateCartUI() {
-        var count=getCartCount();
-        var nb=document.getElementById('navCartBadge'); if(count>0){nb.style.display='flex';nb.textContent=count;}else{nb.style.display='none';}
-        var fb=document.getElementById('cartFabBadge'); if(count>0){fb.classList.add('show');fb.textContent=count;}else{fb.classList.remove('show');}
-        document.getElementById('cartFab').style.display=count>0?'flex':'';
-        document.getElementById('cartCount').textContent=count+' item';
-        renderCartItems();
-    }
-
-    function renderCartItems() {
-        var el=document.getElementById('cartItems'); var ft=document.getElementById('cartFooter');
-        if(cart.length===0){el.innerHTML='<div class="text-center py-12"><div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:var(--bg-deep);"><i class="fas fa-bag-shopping text-xl" style="color:var(--border);"></i></div><p class="text-sm font-medium" style="color:var(--muted);">Keranjang masih kosong</p><p class="text-xs mt-1" style="color:var(--border);">Pilih menu untuk mulai pesan</p></div>';ft.innerHTML='';return;}
-        el.innerHTML=cart.map(function(c,i){return '<div class="flex items-center gap-3 p-3 rounded-2xl mb-3" style="background:var(--bg);border:1px solid var(--border);"><div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:'+c.colorLight+';"><i class="fas fa-mug-hot text-sm" style="color:'+c.color+';"></i></div><div class="flex-1 min-w-0"><p class="font-semibold text-sm truncate">'+c.name+' <span class="font-normal" style="color:var(--muted);">('+c.sizeLabel+')</span></p><p class="text-xs" style="color:var(--muted);">'+formatFull(c.price)+' x '+c.qty+'</p></div><div class="flex items-center gap-2 flex-shrink-0"><button class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" style="border:1px solid var(--border);background:var(--card);cursor:pointer;color:var(--fg);" onclick="cartChangeQty('+i+',-1)">-</button><span class="text-sm font-bold w-5 text-center">'+c.qty+'</span><button class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" style="border:1px solid var(--border);background:var(--card);cursor:pointer;color:var(--fg);" onclick="cartChangeQty('+i+',1)">+</button></div><button class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:transparent;border:none;cursor:pointer;color:var(--danger);opacity:0.5;" onclick="removeCartItem('+i+')" aria-label="Hapus item"><i class="fas fa-xmark text-xs"></i></button></div>';}).join('');
-        ft.innerHTML='<div class="flex items-center justify-between mb-4"><span class="text-sm" style="color:var(--muted);">Total Pembayaran</span><span class="font-bold text-xl" style="color:var(--accent);">'+formatFull(getCartTotal())+'</span></div><button class="btn-primary w-full" onclick="openCheckout()"><i class="fas fa-credit-card text-sm"></i> Checkout</button>';
-    }
-
-    function cartChangeQty(i,d) { cart[i].qty=Math.max(1,Math.min(20,cart[i].qty+d)); updateCartUI(); }
-    function removeCartItem(i) { cart.splice(i,1); updateCartUI(); }
-    function openCart() { document.getElementById('cartPanel').classList.add('open'); document.getElementById('cartBackdrop').classList.add('open'); document.body.style.overflow='hidden'; }
-    function closeCart() { document.getElementById('cartPanel').classList.remove('open'); document.getElementById('cartBackdrop').classList.remove('open'); document.body.style.overflow=''; }
-
-    function openCheckout() { closeCart(); var s=document.getElementById('checkoutSummary'); s.innerHTML=cart.map(function(c){return '<div class="flex items-center justify-between py-1.5"><span class="text-sm" style="color:var(--muted);">'+c.qty+'x '+c.name+' ('+c.sizeLabel+')</span><span class="text-sm font-medium">'+formatFull(c.price*c.qty)+'</span></div>';}).join(''); document.getElementById('checkoutTotal').textContent=formatFull(getCartTotal()); document.getElementById('checkoutModal').classList.add('active'); document.body.style.overflow='hidden'; setTimeout(function(){document.getElementById('custName').focus();},400); }
-    function closeCheckout() { document.getElementById('checkoutModal').classList.remove('active'); document.body.style.overflow=''; }
-
-    async function submitOrder(e) {
-        e.preventDefault(); var name=document.getElementById('custName').value.trim(); var phone=document.getElementById('custPhone').value.trim(); var address=document.getElementById('custAddress').value.trim(); var valid=true;
-        ['errName','errPhone','errAddress'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
-        if(!name){document.getElementById('errName').classList.remove('hidden');valid=false;} if(!phone){document.getElementById('errPhone').classList.remove('hidden');valid=false;} if(!address){document.getElementById('errAddress').classList.remove('hidden');valid=false;} if(!valid)return;
-        var btn=document.getElementById('submitBtn'); var oh=btn.innerHTML; btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Memproses...';
-        var orderId=DB.generateId(); var order={id:orderId,items:cart.map(function(c){return{name:c.name,variant:c.variant,size:c.size,sizeLabel:c.sizeLabel,price:c.price,qty:c.qty};}),total:getCartTotal(),customer:{name:name,phone:phone,address:address},status:'pending',createdAt:new Date().toISOString()};
-        var sheetOk=await sendToSheet(order); DB.saveOrder(order); currentOrder=order;
-        document.getElementById('checkoutForm').reset(); cart=[]; updateCartUI(); closeCheckout();
-        setTimeout(function(){
-            document.getElementById('confirmOrderId').textContent=orderId;
-            var h='<div class="space-y-2 text-sm"><div class="flex justify-between"><span style="color:var(--muted);">Nama</span><span class="font-medium">'+name+'</span></div><div class="flex justify-between"><span style="color:var(--muted);">WhatsApp</span><span class="font-medium">'+phone+'</span></div><div class="flex justify-between"><span style="color:var(--muted);">Alamat</span><span class="font-medium text-right max-w-[60%]">'+address+'</span></div><div style="border-top:1px dashed var(--border);margin:8px 0;"></div>';
-            order.items.forEach(function(i){h+='<div class="flex justify-between"><span style="color:var(--muted);">'+i.qty+'x '+i.name+' ('+i.sizeLabel+')</span><span class="font-medium">'+formatFull(i.price*i.qty)+'</span></div>';});
-            h+='<div class="flex justify-between pt-2" style="border-top:1px dashed var(--border);"><span class="font-bold">Total</span><span class="font-bold" style="color:var(--accent);">'+formatFull(order.total)+'</span></div><div class="flex justify-between items-center pt-1"><span style="color:var(--muted);">Status</span><span class="status-badge status-pending"><i class="fas fa-clock text-[9px]"></i> Menunggu</span></div>';
-            h+=sheetOk?'<p class="text-xs pt-2 text-center" style="color:var(--greentea);"><i class="fas fa-check-circle mr-1"></i>Tersimpan di Google Sheets</p>':'<p class="text-xs pt-2 text-center" style="color:var(--muted);"><i class="fas fa-database mr-1"></i>Disimpan lokal</p>';
-            h+='</div>'; document.getElementById('confirmDetails').innerHTML=h;
-            document.getElementById('confirmModal').classList.add('active'); document.body.style.overflow='hidden'; playChime();
-        },300);
-        btn.disabled=false; btn.innerHTML=oh;
-    }
-
-    function sharePage() { if(navigator.share){navigator.share({title:'EsKa - Premium Tea',text:'Rasanya Creamy Kental Dan Authentic. Pesan sekarang!',url:window.location.href});}else{navigator.clipboard.writeText(window.location.href).then(function(){showToast('Link berhasil disalin');});} }
-    function shareOrder() { if(!currentOrder)return; var o=currentOrder; var items=o.items.map(function(i){return i.qty+'x '+i.name+' ('+i.sizeLabel+') = '+formatFull(i.price*i.qty);}).join('\n'); var text='*Pesanan EsKa*\nNo: '+o.id+'\n\n'+items+'\n\n*Total: '+formatFull(o.total)+'*\nNama: '+o.customer.name+'\nHP: '+o.customer.phone+'\nAlamat: '+o.customer.address; if(navigator.share){navigator.share({title:'Pesanan '+o.id,text:text});}else{navigator.clipboard.writeText(text).then(function(){showToast('Detail pesanan disalin');});} }
-
-    function goHome() { closeDashboard(); document.getElementById('confirmModal').classList.remove('active'); document.getElementById('pinModal').classList.remove('active'); document.body.style.overflow=''; window.scrollTo({top:0,behavior:'smooth'}); }
-    function openDashboard() { document.getElementById('pinModal').classList.add('active'); document.body.style.overflow='hidden'; setTimeout(function(){document.getElementById('pinInput').focus();},400); }
-    function closePinModal() { document.getElementById('pinModal').classList.remove('active'); document.body.style.overflow=''; document.getElementById('pinInput').value=''; document.getElementById('pinError').classList.add('hidden'); document.querySelectorAll('.pin-dot').forEach(function(d){d.classList.remove('filled');}); }
-    function handlePinInput(input) { var val=input.value; var dots=document.querySelectorAll('.pin-dot'); dots.forEach(function(d,i){d.classList.toggle('filled',i<val.length);}); document.getElementById('pinError').classList.add('hidden'); if(val.length===4){if(val===PIN){closePinModal();showDashboard();}else{document.getElementById('pinError').classList.remove('hidden');input.value='';dots.forEach(function(d){d.classList.remove('filled');});input.focus();}} }
-    function showDashboard() { document.getElementById('dashboardView').classList.add('active'); document.body.style.overflow='hidden'; renderDashboard(); }
-    function closeDashboard() { document.getElementById('dashboardView').classList.remove('active'); document.body.style.overflow=''; }
-
-    function renderDashboard() {
-        var orders=DB.getOrders(); var el=document.getElementById('dashboardContent'); var tr=orders.reduce(function(s,o){return s+o.total;},0); var pn=orders.filter(function(o){return o.status==='pending';}).length; var pr=orders.filter(function(o){return o.status==='preparing';}).length; var dn=orders.filter(function(o){return o.status==='done';}).length;
-        if(orders.length===0){el.innerHTML='<div class="text-center py-20"><div class="w-20 h-20 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--bg-deep);"><i class="fas fa-inbox text-2xl" style="color:var(--border);"></i></div><p class="font-semibold text-lg mb-1" style="color:var(--muted);">Belum Ada Pesanan</p><p class="text-sm" style="color:var(--border);">Pesanan akan muncul di sini</p></div>';return;}
-        var h='<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"><div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold">'+orders.length+'</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Total Pesanan</p></div><div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold" style="color:var(--thaitea-dark);">'+pn+'</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Menunggu</p></div><div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold" style="color:var(--greentea);">'+pr+'</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Disiapkan</p></div><div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-lg sm:text-xl font-bold" style="color:var(--accent);">'+formatFull(tr)+'</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Pendapatan</p></div></div><div class="flex items-center justify-between mb-4"><p class="text-sm font-semibold">Daftar Pesanan</p><p class="text-xs" style="color:var(--muted);">'+dn+' selesai dari '+orders.length+'</p></div>';
-        orders.forEach(function(o){var ns=nextStatus(o.status);var nsl=nextStatusLabel(o.status);h+='<div class="order-card"><div class="flex items-center justify-between mb-3"><div><p class="font-bold text-sm">'+o.id+'</p><p class="text-[11px]" style="color:var(--muted);">'+formatDate(o.createdAt)+'</p></div><span class="status-badge '+statusClass(o.status)+'">'+statusLabel(o.status)+'</span></div><div class="flex items-center gap-2 mb-2"><i class="fas fa-user text-[10px]" style="color:var(--border);"></i><span class="text-sm font-medium">'+o.customer.name+'</span><span class="text-xs" style="color:var(--muted);">| '+o.customer.phone+'</span></div><div class="text-xs mb-3" style="color:var(--muted);">'+o.items.map(function(i){return i.qty+'x '+i.name+' ('+i.sizeLabel+')';}).join(', ')+'</div><div class="flex items-center justify-between pt-3" style="border-top:1px dashed var(--border);"><span class="font-bold text-sm" style="color:var(--accent);">'+formatFull(o.total)+'</span><div class="flex items-center gap-2">'+(ns?'<button class="btn-primary btn-sm" onclick="changeOrderStatus(\''+o.id+'\',\''+ns+'\')"><i class="fas fa-arrow-right text-[10px]"></i> '+nsl+'</button>':'<span class="text-xs font-medium" style="color:var(--greentea);"><i class="fas fa-check-circle mr-1"></i>Selesai</span>')+'<button class="btn-danger" onclick="deleteOrder(\''+o.id+'\')"><i class="fas fa-trash-can text-[10px]"></i></button></div></div></div>';});
-        el.innerHTML=h;
-    }
-
-    function changeOrderStatus(id,s) { DB.updateStatus(id,s); renderDashboard(); showToast('Status diubah ke "'+statusLabel(s)+'"','fa-arrow-right'); playChime(); }
-    function deleteOrder(id) { if(!confirm('Hapus pesanan ini?'))return; DB.deleteOrder(id); renderDashboard(); showToast('Pesanan dihapus','fa-trash-can'); }
-    function clearAllOrders() { if(!confirm('Hapus SEMUA pesanan?'))return; DB.deleteAllOrders(); renderDashboard(); showToast('Semua pesanan dihapus','fa-trash-can'); }
-
-    function createLeaves() { var c=document.getElementById('leafContainer'); if(!c)return; var colors=['var(--thaitea)','var(--greentea)','var(--accent)']; for(var i=0;i<8;i++){var l=document.createElement('div');l.className='tea-leaf';var sz=6+Math.random()*8;l.style.cssText='width:'+sz+'px;height:'+(sz*1.4)+'px;left:'+(Math.random()*100)+'%;background:'+colors[i%3]+';animation-duration:'+(12+Math.random()*18)+'s;animation-delay:'+(Math.random()*15)+'s;';c.appendChild(l);} }
-
-    function setupScrollEffects() { var nb=document.getElementById('navbar'); window.addEventListener('scroll',function(){nb.classList.toggle('scrolled',window.scrollY>20);},{passive:true}); var ro=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.15}); document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);}); }
-
+    let cart=[];let selectedDrink=null;let selectedSizeIdx=0;let sizeQty=1;let currentOrder=null;
+    function formatPrice(p){return p>=1000?Math.round(p/1000)+'K':'Rp '+p.toLocaleString('id-ID');}
+    function formatFull(p){return 'Rp '+p.toLocaleString('id-ID');}
+    function formatDate(iso){var d=new Date(iso);return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});}
+    function statusLabel(s){return{pending:'Menunggu',preparing:'Disiapkan',done:'Selesai'}[s]||s;}
+    function statusClass(s){return{pending:'status-pending',preparing:'status-preparing',done:'status-done'}[s]||'';}
+    function nextStatus(s){return{pending:'preparing',preparing:'done',done:null}[s];}
+    function nextStatusLabel(s){return{pending:'Disiapkan',preparing:'Selesai',done:null}[s];}
+    const DB={getOrders(){return JSON.parse(localStorage.getItem('eska_orders')||'[]');},saveOrder(o){var a=this.getOrders();a.unshift(o);localStorage.setItem('eska_orders',JSON.stringify(a));},updateStatus(id,s){var a=this.getOrders();var x=a.find(function(i){return i.id===id;});if(x){x.status=s;localStorage.setItem('eska_orders',JSON.stringify(a));}},deleteOrder(id){localStorage.setItem('eska_orders',JSON.stringify(this.getOrders().filter(function(x){return x.id!==id;})));},deleteAllOrders(){localStorage.removeItem('eska_orders');},generateId(){var l=parseInt(localStorage.getItem('eska_last_id')||'0');l++;localStorage.setItem('eska_last_id',l.toString());return'ESK-'+l.toString().padStart(6,'0');}};
+    async function sendToSheet(order){try{var d=order.items.map(function(i){return i.qty+'x '+i.name+' ('+i.size+')';}).join(', ');await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'eska',orderId:order.id,date:formatDate(order.createdAt),name:order.customer.name,phone:order.customer.phone,address:order.customer.address,itemsDetail:d,total:order.total,status:order.status})});return true;}catch(e){return false;}}
+    function playChime(){try{var c=new(window.AudioContext||window.webkitAudioContext)();[880,1100].forEach(function(f,i){var o=c.createOscillator();var g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.setValueAtTime(f,c.currentTime+i*0.12);g.gain.setValueAtTime(0.08,c.currentTime+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.12+0.4);o.start(c.currentTime+i*0.12);o.stop(c.currentTime+i*0.12+0.4);});}catch(e){}}
+    function showToast(m,ic){ic=ic||'fa-circle-check';var c=document.getElementById('toastContainer');var t=document.createElement('div');t.className='toast';t.innerHTML='<i class="fas '+ic+' text-sm" style="flex-shrink:0;"></i> <span>'+m+'</span>';c.appendChild(t);requestAnimationFrame(function(){t.classList.add('show');});setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove();},450);},3000);}
+    function renderMenu(){var g=document.getElementById('menuGrid');g.innerHTML=menuData.map(function(d){return'<article class="menu-card '+d.cardClass+'" onclick="openSizeModal(\''+d.id+'\')" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\')openSizeModal(\''+d.id+'\')"><div class="menu-card-visual" style="background:linear-gradient(160deg,'+d.colorLight+' 0%,'+d.color+'08 100%);"><svg viewBox="0 0 140 130" width="140" height="120" class="cup-shadow"><ellipse cx="68" cy="118" rx="55" ry="10" fill="'+d.color+'15"/><path d="M26 44 L34 105 Q48 122 86 122 L102 105 Q110 44 102 44 Z" fill="var(--cream)" stroke="'+d.color+'30" stroke-width="1"/><path d="M102 56 Q130 56 130 82 Q130 105 102 105" fill="none" stroke="'+d.color+'40" stroke-width="2.5" stroke-linecap="round"/><path d="M31 52 L37 100 Q48 114 83 114 L99 100 Q105 52 99 52 Z" fill="'+d.color+'" opacity="0.75"/><ellipse cx="66" cy="55" rx="30" ry="5" fill="rgba(255,255,255,0.3)"/><path d="M42 78 Q66 74 90 80" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none" stroke-linecap="round"/><path class="steam-line" d="M52 30 Q48 16 52 2" stroke="'+d.color+'60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/><path class="steam-line" d="M68 26 Q64 12 68 -2" stroke="'+d.color+'60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.25" style="animation-delay:0.6s"/><path class="steam-line" d="M84 30 Q80 16 84 2" stroke="'+d.color+'60" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3" style="animation-delay:1.2s"/></svg></div><div class="p-5 sm:p-6"><div class="flex items-center gap-2 mb-2"><i class="fas '+d.icon+' text-xs" style="color:'+d.color+';"></i><span class="text-[10px] font-bold uppercase tracking-widest" style="color:'+d.color+';">'+d.variant+'</span></div><h3 class="font-display text-xl sm:text-2xl font-bold mb-2">'+d.name+'</h3><p class="text-xs leading-relaxed mb-4" style="color:var(--muted);">'+d.description+'</p><div class="flex items-center justify-between"><span class="text-sm font-semibold" style="color:'+d.colorDark+';">Mulai '+formatPrice(d.sizes[0].price)+'</span><span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:'+d.colorLight+';color:'+d.color+';"><i class="fas fa-plus text-xs"></i></span></div></div></article>';}).join('');var obs=new IntersectionObserver(function(e){e.forEach(function(x,i){if(x.isIntersecting){setTimeout(function(){x.target.classList.add('visible');},i*150);obs.unobserve(x.target);}});},{threshold:0.15});g.querySelectorAll('.menu-card').forEach(function(c){obs.observe(c);});}
+    function openSizeModal(id){selectedDrink=menuData.find(function(d){return d.id===id;});selectedSizeIdx=0;sizeQty=1;if(!selectedDrink)return;renderSizeModal();document.getElementById('sizeModal').classList.add('active');document.body.style.overflow='hidden';}
+    function closeSizeModal(){document.getElementById('sizeModal').classList.remove('active');document.body.style.overflow='';}
+    function renderSizeModal(){var d=selectedDrink;document.getElementById('sizeModalDrinkInfo').innerHTML='<div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:'+d.colorLight+';"><i class="fas '+d.icon+'" style="color:'+d.color+';"></i></div><div><p class="font-semibold text-sm">'+d.name+'</p><p class="text-xs" style="color:var(--muted);">'+d.variant+'</p></div>';document.getElementById('sizeOptions').innerHTML=d.sizes.map(function(s,i){return'<div class="size-option '+(i===selectedSizeIdx?'selected':'')+'" onclick="selectSize('+i+')"><div class="flex items-center justify-between"><div class="flex items-center gap-3"><div class="size-check">'+(i===selectedSizeIdx?'<i class="fas fa-check"></i>':'')+'</div><div><p class="font-semibold text-sm">'+s.label+'</p><p class="text-xs" style="color:var(--muted);">'+s.name+'</p></div></div><span class="font-bold text-sm" style="color:'+d.color+';">'+formatFull(s.price)+'</span></div></div>';}).join('');document.getElementById('sizeQty').textContent=sizeQty;updateSizeSubtotal();}
+    function selectSize(i){selectedSizeIdx=i;renderSizeModal();}
+    function changeQty(d){sizeQty=Math.max(1,Math.min(20,sizeQty+d));document.getElementById('sizeQty').textContent=sizeQty;updateSizeSubtotal();}
+    function updateSizeSubtotal(){document.getElementById('sizeSubtotal').textContent=formatFull(selectedDrink.sizes[selectedSizeIdx].price*sizeQty);}
+    function addToCart(){var s=selectedDrink.sizes[selectedSizeIdx];var ex=cart.find(function(c){return c.drinkId===selectedDrink.id&&c.sizeIdx===selectedSizeIdx;});if(ex){ex.qty+=sizeQty;}else{cart.push({drinkId:selectedDrink.id,name:selectedDrink.name,variant:selectedDrink.variant,size:s.name,sizeLabel:s.label,sizeIdx:selectedSizeIdx,price:s.price,qty:sizeQty,color:selectedDrink.color,colorLight:selectedDrink.colorLight});}updateCartUI();closeSizeModal();showToast(sizeQty+'x '+selectedDrink.name+' ('+s.label+') ditambahkan');playChime();}
+    function getCartTotal(){return cart.reduce(function(s,c){return s+c.price*c.qty;},0);}
+    function getCartCount(){return cart.reduce(function(s,c){return s+c.qty;},0);}
+    function updateCartUI(){var n=getCartCount();var nb=document.getElementById('navCartBadge');if(n>0){nb.style.display='flex';nb.textContent=n;}else{nb.style.display='none';}var fb=document.getElementById('cartFabBadge');if(n>0){fb.classList.add('show');fb.textContent=n;}else{fb.classList.remove('show');}document.getElementById('cartFab').style.display=n>0?'flex':'';document.getElementById('cartCount').textContent=n+' item';renderCartItems();}
+    function renderCartItems(){var el=document.getElementById('cartItems');var ft=document.getElementById('cartFooter');if(cart.length===0){el.innerHTML='<div class="text-center py-12"><div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:var(--bg-deep);"><i class="fas fa-bag-shopping text-xl" style="color:var(--border);"></i></div><p class="text-sm font-medium" style="color:var(--muted);">Keranjang masih kosong</p></div>';ft.innerHTML='';return;}el.innerHTML=cart.map(function(c,i){return'<div class="flex items-center gap-3 p-3 rounded-2xl mb-3" style="background:var(--bg);border:1px solid var(--border);"><div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:'+c.colorLight+';"><i class="fas fa-mug-hot text-sm" style="color:'+c.color+';"></i></div><div class="flex-1 min-w-0"><p class="font-semibold text-sm truncate">'+c.name+' <span class="font-normal" style="color:var(--muted);">('+c.sizeLabel+')</span></p><p class="text-xs" style="color:var(--muted);">'+formatFull(c.price)+' x '+c.qty+'</p></div><div class="flex items-center gap-2 flex-shrink-0"><button class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" style="border:1px solid var(--border);background:var(--card);cursor:pointer;color:var(--fg);" onclick="cartChangeQty('+i+',-1)">-</button><span class="text-sm font-bold w-5 text-center">'+c.qty+'</span><button class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" style="border:1px solid var(--border);background:var(--card);cursor:pointer;color:var(--fg);" onclick="cartChangeQty('+i+',1)">+</button></div><button class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:transparent;border:none;cursor:pointer;color:var(--danger);opacity:0.5;" onclick="removeCartItem('+i+')" aria-label="Hapus"><i class="fas fa-xmark text-xs"></i></button></div>';}).join('');ft.innerHTML='<div class="flex items-center justify-between mb-4"><span class="text-sm" style="color:var(--muted);">Total</span><span class="font-bold text-xl" style="color:var(--accent);">'+formatFull(getCartTotal())+'</span></div><button class="btn-primary w-full" onclick="openCheckout()"><i class="fas fa-credit-card text-sm"></i> Checkout</button>';}
+    function cartChangeQty(i,d){cart[i].qty=Math.max(1,Math.min(20,cart[i].qty+d));updateCartUI();}
+    function removeCartItem(i){cart.splice(i,1);updateCartUI();}
+    function openCart(){document.getElementById('cartPanel').classList.add('open');document.getElementById('cartBackdrop').classList.add('open');document.body.style.overflow='hidden';}
+    function closeCart(){document.getElementById('cartPanel').classList.remove('open');document.getElementById('cartBackdrop').classList.remove('open');document.body.style.overflow='';}
+    function openCheckout(){closeCart();var s=document.getElementById('checkoutSummary');s.innerHTML=cart.map(function(c){return'<div class="flex items-center justify-between py-1.5"><span class="text-sm" style="color:var(--muted);">'+c.qty+'x '+c.name+' ('+c.sizeLabel+')</span><span class="text-sm font-medium">'+formatFull(c.price*c.qty)+'</span></div>';}).join('');document.getElementById('checkoutTotal').textContent=formatFull(getCartTotal());document.getElementById('checkoutModal').classList.add('active');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('custName').focus();},400);}
+    function closeCheckout(){document.getElementById('checkoutModal').classList.remove('active');document.body.style.overflow='';}
+    async function submitOrder(e){e.preventDefault();var name=document.getElementById('custName').value.trim();var phone=document.getElementById('custPhone').value.trim();var address=document.getElementById('custAddress').value.trim();var valid=true;['errName','errPhone','errAddress'].forEach(function(id){document.getElementById(id).classList.add('hidden');});if(!name){document.getElementById('errName').classList.remove('hidden');valid=false;}if(!phone){document.getElementById('errPhone').classList.remove('hidden');valid=false;}if(!address){document.getElementById('errAddress').classList.remove('hidden');valid=false;}if(!valid)return;var btn=document.getElementById('submitBtn');var oh=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Memproses...';var orderId=DB.generateId();var order={id:orderId,items:cart.map(function(c){return{name:c.name,variant:c.variant,size:c.size,sizeLabel:c.sizeLabel,price:c.price,qty:c.qty};}),total:getCartTotal(),customer:{name:name,phone:phone,address:address},status:'pending',createdAt:new Date().toISOString()};var ok=await sendToSheet(order);DB.saveOrder(order);currentOrder=order;document.getElementById('checkoutForm').reset();cart=[];updateCartUI();closeCheckout();setTimeout(function(){document.getElementById('confirmOrderId').textContent=orderId;var h='<div class="space-y-2 text-sm"><div class="flex justify-between"><span style="color:var(--muted);">Nama</span><span class="font-medium">'+name+'</span></div><div class="flex justify-between"><span style="color:var(--muted);">WhatsApp</span><span class="font-medium">'+phone+'</span></div><div class="flex justify-between"><span style="color:var(--muted);">Alamat</span><span class="font-medium text-right max-w-[60%]">'+address+'</span></div><div style="border-top:1px dashed var(--border);margin:8px 0;"></div>';order.items.forEach(function(i){h+='<div class="flex justify-between"><span style="color:var(--muted);">'+i.qty+'x '+i.name+' ('+i.sizeLabel+')</span><span class="font-medium">'+formatFull(i.price*i.qty)+'</span></div>';});h+='<div class="flex justify-between pt-2" style="border-top:1px dashed var(--border);"><span class="font-bold">Total</span><span class="font-bold" style="color:var(--accent);">'+formatFull(order.total)+'</span></div><div class="flex justify-between items-center pt-1"><span style="color:var(--muted);">Status</span><span class="status-badge status-pending"><i class="fas fa-clock text-[9px]"></i> Menunggu</span></div>';h+=ok?'<p class="text-xs pt-2 text-center" style="color:var(--greentea);"><i class="fas fa-check-circle mr-1"></i>Tersimpan di Google Sheets</p>':'<p class="text-xs pt-2 text-center" style="color:var(--muted);"><i class="fas fa-database mr-1"></i>Disimpan lokal</p>';h+='</div>';document.getElementById('confirmDetails').innerHTML=h;document.getElementById('confirmModal').classList.add('active');document.body.style.overflow='hidden';playChime();},300);btn.disabled=false;btn.innerHTML=oh;}
+    function sharePage(){if(navigator.share){navigator.share({title:'EsKa - Premium Tea',text:'Rasanya Creamy Kental Dan Authentic. Pesan sekarang!',url:window.location.href});}else{navigator.clipboard.writeText(window.location.href).then(function(){showToast('Link berhasil disalin');});}}
+    function shareOrder(){if(!currentOrder)return;var o=currentOrder;var items=o.items.map(function(i){return i.qty+'x '+i.name+' ('+i.sizeLabel+') = '+formatFull(i.price*i.qty);}).join('\n');var text='*Pesanan EsKa*\nNo: '+o.id+'\n\n'+items+'\n\n*Total: '+formatFull(o.total)+'*\nNama: '+o.customer.name+'\nHP: '+o.customer.phone+'\nAlamat: '+o.customer.address;if(navigator.share){navigator.share({title:'Pesanan '+o.id,text:text});}else{navigator.clipboard.writeText(text).then(function(){showToast('Detail pesanan disalin');});}}
+    function goHome(){closeDashboard();document.getElementById('confirmModal').classList.remove('active');document.getElementById('pinModal').classList.remove('active');document.body.style.overflow='';window.scrollTo({top:0,behavior:'smooth'});}
+    function openDashboard(){document.getElementById('pinModal').classList.add('active');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('pinInput').focus();},400);}
+    function closePinModal(){document.getElementById('pinModal').classList.remove('active');document.body.style.overflow='';document.getElementById('pinInput').value='';document.getElementById('pinError').classList.add('hidden');document.querySelectorAll('.pin-dot').forEach(function(d){d.classList.remove('filled');});}
+    function handlePinInput(input){var v=input.value;var dots=document.querySelectorAll('.pin-dot');dots.forEach(function(d,i){d.classList.toggle('filled',i<v.length);});document.getElementById('pinError').classList.add('hidden');if(v.length===4){if(v===PIN){closePinModal();showDashboard();}else{document.getElementById('pinError').classList.remove('hidden');input.value='';dots.forEach(function(d){d.classList.remove('filled');});input.focus();}}}
+    function showDashboard(){document.getElementById('dashboardView').classList.add('active');document.body.style.overflow='hidden';renderDashboard();}
+    function closeDashboard(){document.getElementById('dashboardView').classList.remove('active');document.body.style.overflow='';}
+    function renderDashboard(){var orders=DB.getOrders();var el=document.getElementById('dashboardContent');var tr=orders.reduce(function(s,o){return s+o.total;},0);var pn=orders.filter(function(o){return o.status==='pending';}).length;var pr=orders.filter(function(o){return o.status==='preparing';}).length;var dn=orders.filter(function(o){return o.status==='done';}).length;if(orders.length===0){el.innerHTML='<div class="text-center py-20"><div class="w-20 h-20 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:var(--bg-deep);"><i class="fas fa-inbox text-2xl" style="color:var(--border);"></i></div><p class="font-semibold text-lg mb-1" style="color:var(--muted);">Belum Ada Pesanan</p></div>';return;}var h='<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"><div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold">'+orders.length+'</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Total</p></div><div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold" style="color:var(--thaitea-dark);">'+pn+'</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Menunggu</p></div><div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-2xl font-bold" style="color:var(--greentea);">'+pr+'</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Disiapkan</p></div><div class="p-4 rounded-2xl text-center" style="background:var(--card);border:1px solid var(--border);"><p class="text-lg sm:text-xl font-bold" style="color:var(--accent);">'+formatFull(tr)+'</p><p class="text-[11px] font-medium mt-1" style="color:var(--muted);">Pendapatan</p></div></div>';orders.forEach(function(o){var ns=nextStatus(o.status);var nsl=nextStatusLabel(o.status);h+='<div class="order-card"><div class="flex items-center justify-between mb-3"><div><p class="font-bold text-sm">'+o.id+'</p><p class="text-[11px]" style="color:var(--muted);">'+formatDate(o.createdAt)+'</p></div><span class="status-badge '+statusClass(o.status)+'">'+statusLabel(o.status)+'</span></div><div class="flex items-center gap-2 mb-2"><i class="fas fa-user text-[10px]" style="color:var(--border);"></i><span class="text-sm font-medium">'+o.customer.name+'</span><span class="text-xs" style="color:var(--muted);">| '+o.customer.phone+'</span></div><div class="text-xs mb-3" style="color:var(--muted);">'+o.items.map(function(i){return i.qty+'x '+i.name+' ('+i.sizeLabel+')';}).join(', ')+'</div><div class="flex items-center justify-between pt-3" style="border-top:1px dashed var(--border);"><span class="font-bold text-sm" style="color:var(--accent);">'+formatFull(o.total)+'</span><div class="flex items-center gap-2">'+(ns?'<button class="btn-primary btn-sm" onclick="changeOrderStatus(\''+o.id+'\',\''+ns+'\')"><i class="fas fa-arrow-right text-[10px]"></i> '+nsl+'</button>':'<span class="text-xs font-medium" style="color:var(--greentea);"><i class="fas fa-check-circle mr-1"></i>Selesai</span>')+'<button class="btn-danger" onclick="deleteOrder(\''+o.id+'\')"><i class="fas fa-trash-can text-[10px]"></i></button></div></div></div>';});el.innerHTML=h;}
+    function changeOrderStatus(id,s){DB.updateStatus(id,s);renderDashboard();showToast('Status diubah ke "'+statusLabel(s)+'"','fa-arrow-right');playChime();}
+    function deleteOrder(id){if(!confirm('Hapus pesanan ini?'))return;DB.deleteOrder(id);renderDashboard();showToast('Pesanan dihapus','fa-trash-can');}
+    function clearAllOrders(){if(!confirm('Hapus SEMUA pesanan?'))return;DB.deleteAllOrders();renderDashboard();showToast('Semua pesanan dihapus','fa-trash-can');}
+    function createLeaves(){var c=document.getElementById('leafContainer');if(!c)return;var colors=['var(--thaitea)','var(--greentea)','var(--accent)'];for(var i=0;i<8;i++){var l=document.createElement('div');l.className='tea-leaf';var sz=6+Math.random()*8;l.style.cssText='width:'+sz+'px;height:'+(sz*1.4)+'px;left:'+(Math.random()*100)+'%;background:'+colors[i%3]+';animation-duration:'+(12+Math.random()*18)+'s;animation-delay:'+(Math.random()*15)+'s;';c.appendChild(l);}}
+    function setupScrollEffects(){var nb=document.getElementById('navbar');window.addEventListener('scroll',function(){nb.classList.toggle('scrolled',window.scrollY>20);},{passive:true});var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target);}});},{threshold:0.15});document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});}
     document.querySelectorAll('.modal-overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o){o.classList.remove('active');document.body.style.overflow='';}});});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.modal-overlay.active').forEach(function(m){m.classList.remove('active');});document.body.style.overflow='';closeCart();}});
-
-    document.addEventListener('DOMContentLoaded',function(){ renderMenu(); updateCartUI(); createLeaves(); setupScrollEffects(); });
+    document.addEventListener('DOMContentLoaded',function(){renderMenu();updateCartUI();createLeaves();setupScrollEffects();});
     </script>
 </body>
 </html>
