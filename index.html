@@ -49,6 +49,8 @@
         .hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:blobFloat 10s ease-in-out infinite alternate;z-index:2;}
         @keyframes blobFloat{0%{transform:translate(0,0) scale(1);}100%{transform:translate(20px,-15px) scale(1.08);}}
         .deco-line{position:absolute;width:1px;opacity:0.05;background:linear-gradient(to bottom,transparent,var(--accent),transparent);z-index:2;}
+        
+        /* EFEK DAUN DIAKTIFKAN KEMBALI */
         .tea-leaf{position:absolute;border-radius:0 50% 50% 50%;opacity:0;animation:leafFloat linear infinite;z-index:2;}
         @keyframes leafFloat{
             0%{transform:translateY(100vh) rotate(0deg) scale(0.8);opacity:0;}
@@ -56,6 +58,7 @@
             85%{opacity:0.4;}
             100%{transform:translateY(-10vh) rotate(400deg) scale(1);opacity:0;}
         }
+        
         .steam-line{animation:steamRise 3s ease-in-out infinite;transform-origin:bottom center;}
         @keyframes steamRise{0%{transform:translateY(0) scaleX(1);opacity:0.35;}50%{transform:translateY(-20px) scaleX(1.4);opacity:0.12;}100%{transform:translateY(-40px) scaleX(0.6);opacity:0;}}
 
@@ -140,7 +143,6 @@
             .cart-panel{width:100vw;}
             .menu-card-visual{height:180px;}
             .hero-title{font-size:3.8rem!important;}
-            .hero-subtitle{font-size:0.95rem!important;}
             .hero-badge{font-size:10px!important;padding:6px 12px!important;}
             .hero-btns{flex-direction:column!important;}
             .hero-btns .btn-primary,.hero-btns .btn-outline{max-width:100%!important;width:100%!important;}
@@ -188,41 +190,21 @@
             <div class="deco-line" style="height:20%;top:30%;right:15%;"></div>
             <div class="hero-blob" style="width:280px;height:280px;background:rgba(200,155,30,0.15);top:8%;left:-5%;"></div>
             <div class="hero-blob" style="width:200px;height:200px;background:rgba(46,125,50,0.08);bottom:12%;right:-3%;animation-delay:4s;"></div>
+            
+            <!-- EFEK DAUN DIAKTIFKAN KEMBALI -->
             <div id="leafContainer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+            
             <div class="relative z-10 text-center px-5 max-w-3xl mx-auto">
-                <div class="flex justify-center mb-6 sm:mb-8">
-                    <svg viewBox="0 0 220 200" width="150" height="135" class="hero-cup cup-shadow sm:hidden" aria-hidden="true" style="width:150px;height:135px;">
-                        <ellipse cx="105" cy="180" rx="85" ry="16" fill="rgba(26,46,26,0.08)" stroke="rgba(26,46,26,0.1)" stroke-width="1"/>
-                        <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="rgba(255,255,255,0.88)" stroke="rgba(200,155,30,0.3)" stroke-width="1.5"/>
-                        <path d="M148 96 Q185 96 185 130 Q185 162 148 162" fill="none" stroke="rgba(200,155,30,0.3)" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M53 90 L61 158 Q78 176 125 176 L145 158 Q153 90 145 90 Z" fill="var(--thaitea)" opacity="0.78"/>
-                        <ellipse cx="100" cy="93" rx="42" ry="7" fill="rgba(255,255,255,0.4)"/>
-                        <path class="steam-line" d="M82 64 Q76 42 82 20" stroke="rgba(200,155,30,0.4)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.3"/>
-                        <path class="steam-line" d="M105 58 Q99 36 105 14" stroke="rgba(200,155,30,0.4)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.25" style="animation-delay:0.5s"/>
-                        <path class="steam-line" d="M128 64 Q122 42 128 20" stroke="rgba(200,155,30,0.4)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.3" style="animation-delay:1s"/>
-                    </svg>
-                    <svg viewBox="0 0 220 200" width="190" height="170" class="hero-cup cup-shadow hidden sm:block" aria-hidden="true" style="width:190px;height:170px;">
-                        <ellipse cx="105" cy="180" rx="85" ry="16" fill="rgba(26,46,26,0.08)" stroke="rgba(26,46,26,0.1)" stroke-width="1"/>
-                        <path d="M48 78 L58 162 Q78 185 128 185 L148 162 Q158 78 148 78 Z" fill="rgba(255,255,255,0.88)" stroke="rgba(200,155,30,0.3)" stroke-width="1.5"/>
-                        <path d="M148 96 Q185 96 185 130 Q185 162 148 162" fill="none" stroke="rgba(200,155,30,0.3)" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M53 90 L61 158 Q78 176 125 176 L145 158 Q153 90 145 90 Z" fill="var(--thaitea)" opacity="0.78"/>
-                        <ellipse cx="100" cy="93" rx="42" ry="7" fill="rgba(255,255,255,0.4)"/>
-                        <path d="M65 130 Q100 125 140 132" stroke="rgba(255,255,255,0.15)" stroke-width="8" fill="none" stroke-linecap="round"/>
-                        <path class="steam-line" d="M82 64 Q76 42 82 20" stroke="rgba(200,155,30,0.4)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.3"/>
-                        <path class="steam-line" d="M105 58 Q99 36 105 14" stroke="rgba(200,155,30,0.4)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.25" style="animation-delay:0.5s"/>
-                        <path class="steam-line" d="M128 64 Q122 42 128 20" stroke="rgba(200,155,30,0.4)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.3" style="animation-delay:1s"/>
-                    </svg>
-                </div>
-                <div class="hero-badge inline-flex items-center gap-2 px-4 py-2 rounded-full mb-5" style="background:rgba(255,248,225,0.85);border:1px solid rgba(200,155,30,0.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">
-                    <div class="w-2 h-2 rounded-full" style="background:var(--accent);"></div>
-                    <span class="text-[11px] sm:text-xs font-semibold tracking-widest uppercase" style="color:var(--thaitea-dark);">Premium Tea Drink</span>
-                </div>
-                <h1 class="font-display font-bold hero-title" style="font-size:5.5rem;line-height:0.95;color:var(--fg);letter-spacing:-1px;text-shadow:0 4px 15px rgba(255,255,255,0.9), 0 2px 4px rgba(0,0,0,0.2);">EsKa</h1>
-                <p class="hero-subtitle mt-4 text-base sm:text-lg font-light tracking-wide" style="color:var(--fg);opacity:0.9;line-height:1.6;text-shadow:0 2px 10px rgba(255,255,255,0.85);">Rasanya Creamy Kental<br class="sm:hidden"> Dan Authentic</p>
+                
+                <!-- GAMBAR GELAS, BADGE PREMIUM TEA, DAN SUBTITLE TELAH DIHAPUS DI SINI -->
+                
+                <h1 class="font-display font-bold hero-title mt-10" style="font-size:5.5rem;line-height:0.95;color:var(--fg);letter-spacing:-1px;text-shadow:0 4px 15px rgba(255,255,255,0.9), 0 2px 4px rgba(0,0,0,0.2);">EsKa</h1>
+                
                 <div class="hero-btns mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 justify-center items-center">
                     <a href="#menu" class="btn-primary w-full sm:w-auto" style="text-decoration:none;max-width:280px;box-shadow:0 6px 24px rgba(200,155,30,0.3);"><i class="fas fa-mug-hot text-sm"></i> Lihat Menu</a>
                     <button onclick="sharePage()" class="btn-outline w-full sm:w-auto" style="max-width:280px;background:rgba(255,255,255,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);"><i class="fas fa-share-nodes text-sm"></i> Share EsKa</button>
                 </div>
+                
                 <div class="mt-14 sm:mt-16 animate-bounce" style="color:var(--fg);opacity:0.3;"><i class="fas fa-chevron-down"></i></div>
             </div>
         </section>
@@ -405,7 +387,7 @@
     function submitOrder(e){e.preventDefault();var name=document.getElementById('custName').value;var phone=document.getElementById('custPhone').value;var address=document.getElementById('custAddress').value;var valid=true;if(!name){document.getElementById('errName').classList.remove('hidden');valid=false;}else{document.getElementById('errName').classList.add('hidden');}if(!phone){document.getElementById('errPhone').classList.remove('hidden');valid=false;}else{document.getElementById('errPhone').classList.add('hidden');}if(!address){document.getElementById('errAddress').classList.remove('hidden');valid=false;}else{document.getElementById('errAddress').classList.add('hidden');}if(!valid)return;var btn=document.getElementById('submitBtn');btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Memproses...';var order={id:DB.generateId(),createdAt:new Date().toISOString(),items:cart.map(function(c){return{id:c.drinkId,name:c.name,variant:c.variant,size:c.size,sizeLabel:c.sizeLabel,price:c.price,qty:c.qty};}),customer:{name:name,phone:phone,address:address},total:getCartTotal(),status:'pending'};DB.saveOrder(order);sendToSheet(order);cart=[];updateCartUI();closeCheckout();document.getElementById('checkoutForm').reset();currentOrder=order;showConfirm(order);btn.disabled=false;btn.innerHTML='<i class="fas fa-check text-sm"></i> Konfirmasi Pesanan';}
     function showConfirm(order){document.getElementById('confirmOrderId').textContent=order.id;var d=document.getElementById('confirmDetails');d.innerHTML='<div class="flex items-center justify-between text-sm mb-2"><span style="color:var(--muted);">Nama</span><span class="font-medium">'+order.customer.name+'</span></div><div class="flex items-center justify-between text-sm mb-2"><span style="color:var(--muted);">No. HP</span><span class="font-medium">'+order.customer.phone+'</span></div><div class="flex items-center justify-between text-sm mb-2"><span style="color:var(--muted);">Alamat</span><span class="font-medium text-right" style="max-width:60%;">'+order.customer.address+'</span></div><div class="border-t my-3" style="border-color:var(--border);"></div>'+order.items.map(function(i){return '<div class="flex items-center justify-between text-sm mb-1"><span>'+i.qty+'x '+i.name+' ('+i.sizeLabel+')</span><span>'+formatFull(i.price*i.qty)+'</span></div>';}).join('')+'<div class="flex items-center justify-between mt-3 pt-3 border-t" style="border-color:var(--border);"><span class="font-bold">Total</span><span class="font-bold" style="color:var(--accent);">'+formatFull(order.total)+'</span></div>';document.getElementById('confirmModal').classList.add('active');}
     function shareOrder(){if(!currentOrder)return;var o=currentOrder;var text='Pesanan EsKa '+o.id+'%0A%0A';text+='Nama: '+o.customer.name+'%0A';text+='No. HP: '+o.customer.phone+'%0A';text+='Alamat: '+o.customer.address+'%0A%0A';text+='Pesanan:%0A';o.items.forEach(function(i){text+='- '+i.qty+'x '+i.name+' ('+i.sizeLabel+') - '+formatFull(i.price*i.qty)+'%0A';});text+='%0ATotal: '+formatFull(o.total)+'%0A%0ATerima kasih!';window.open('https://wa.me/?text='+text,'_blank');}
-    function sharePage(){var url=window.location.href;if(navigator.share){navigator.share({title:'EsKa - Premium Tea',text:'// initLeaves();  <- kode ini akan diabaikan dan tidak berjalan',url:url}).catch(function(e){});}else{window.open('https://wa.me/?text=EsKa%20-%20Rasanya%20Creamy%20Kental%20Dan%20Authentic%20'+url,'_blank');}}
+    function sharePage(){var url=window.location.href;if(navigator.share){navigator.share({title:'EsKa - Premium Tea',text:'Rasanya Creamy Kental Dan Authentic',url:url}).catch(function(e){});}else{window.open('https://wa.me/?text=EsKa%20-%20Rasanya%20Creamy%20Kental%20Dan%20Authentic%20'+url,'_blank');}}
     function goHome(){window.scrollTo({top:0,behavior:'smooth'});document.getElementById('confirmModal').classList.remove('active');document.body.style.overflow='';}
     function openDashboard(){document.getElementById('pinModal').classList.add('active');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('pinInput').focus();},100);}
     function closePinModal(){document.getElementById('pinModal').classList.remove('active');document.getElementById('pinInput').value='';document.getElementById('pinError').classList.add('hidden');document.querySelectorAll('#pinDots .pin-dot').forEach(function(d){d.classList.remove('filled');});}
@@ -414,10 +396,18 @@
     function updateOrderStatus(id){var o=DB.getOrders().find(function(x){return x.id===id;});if(o){var ns=nextStatus(o.status);if(ns){DB.updateStatus(id,ns);renderDashboard();showToast('Status pesanan diperbarui ke '+nextStatusLabel(o.status));}}}
     function clearAllOrders(){if(confirm('Hapus semua pesanan? Tindakan ini tidak dapat dibatalkan.')){DB.deleteAllOrders();renderDashboard();showToast('Semua pesanan telah dihapus','fa-trash');}}
     function closeDashboard(){document.getElementById('dashboardView').classList.remove('active');}
+    
+    /* FUNGSI EFEK DAUN DIAKTIFKAN KEMBALI */
     function initLeaves(){var c=document.getElementById('leafContainer');var colors=['#C89B1E','#2E7D32','#D4A72C'];for(var i=0;i<12;i++){var l=document.createElement('div');l.className='tea-leaf';l.style.left=Math.random()*100+'%';l.style.width=(8+Math.random()*12)+'px';l.style.height=l.style.width;l.style.background=colors[i%3];l.style.animationDuration=(8+Math.random()*12)+'s';l.style.animationDelay=(Math.random()*5)+'s';c.appendChild(l);}}
+    
     function initReveal(){var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:0.1});document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});}
     function initNavbar(){var n=document.getElementById('navbar');window.addEventListener('scroll',function(){if(window.scrollY>10)n.classList.add('scrolled');else n.classList.remove('scrolled');});}
-    document.addEventListener('DOMContentLoaded',function(){renderMenu();initLeaves();initReveal();initNavbar();});
+    document.addEventListener('DOMContentLoaded',function(){
+        renderMenu();
+        initLeaves(); // DIAKTIFKAN KEMBALI
+        initReveal();
+        initNavbar();
+    });
     window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hero-cup').forEach(function(c){c.style.opacity='1';});},100);});
     </script>
 </body>
