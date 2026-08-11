@@ -143,18 +143,22 @@
             .cart-panel{width:100vw;}
             .menu-card-visual{height:180px;}
             .hero-title{font-size:3.8rem!important;}
-            .hero-badge{font-size:10px!important;padding:6px 12px!important;}
             .hero-btns{flex-direction:column!important;}
             .hero-btns .btn-primary,.hero-btns .btn-outline{max-width:100%!important;width:100%!important;}
             .modal-overlay{padding:0;align-items:flex-end;}
             .modal-content{border-radius:24px 24px 0 0;max-height:90vh;max-height:90dvh;}
             .toast-container{top:72px;left:12px;right:12px;}
-            .hero-cup{width:130px!important;height:120px!important;}
+            
+            /* AGAR WALLPAPER TIDAK TERPOTONG (FULL) DI HP */
+            .hero {
+                background-size: contain, 240px 280px !important;
+                background-position: center center !important;
+                background-color: #F5E6C8; /* Warna dasar menyatu dengan gambar */
+            }
         }
         @media(max-width:380px){
             .hero-title{font-size:3rem!important;}
             .menu-card-visual{height:160px;}
-            .hero-cup{width:110px!important;height:100px!important;}
         }
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}}
         @media(print){.navbar,.cart-fab,.cart-panel,.cart-backdrop,.modal-overlay,footer{display:none!important;}.full-view{position:static;}}
@@ -195,8 +199,6 @@
             <div id="leafContainer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
             
             <div class="relative z-10 text-center px-5 max-w-3xl mx-auto">
-                
-                <!-- GAMBAR GELAS, BADGE PREMIUM TEA, DAN SUBTITLE TELAH DIHAPUS DI SINI -->
                 
                 <h1 class="font-display font-bold hero-title mt-10" style="font-size:5.5rem;line-height:0.95;color:var(--fg);letter-spacing:-1px;text-shadow:0 4px 15px rgba(255,255,255,0.9), 0 2px 4px rgba(0,0,0,0.2);">EsKa</h1>
                 
@@ -397,14 +399,13 @@
     function clearAllOrders(){if(confirm('Hapus semua pesanan? Tindakan ini tidak dapat dibatalkan.')){DB.deleteAllOrders();renderDashboard();showToast('Semua pesanan telah dihapus','fa-trash');}}
     function closeDashboard(){document.getElementById('dashboardView').classList.remove('active');}
     
-    /* FUNGSI EFEK DAUN DIAKTIFKAN KEMBALI */
     function initLeaves(){var c=document.getElementById('leafContainer');var colors=['#C89B1E','#2E7D32','#D4A72C'];for(var i=0;i<12;i++){var l=document.createElement('div');l.className='tea-leaf';l.style.left=Math.random()*100+'%';l.style.width=(8+Math.random()*12)+'px';l.style.height=l.style.width;l.style.background=colors[i%3];l.style.animationDuration=(8+Math.random()*12)+'s';l.style.animationDelay=(Math.random()*5)+'s';c.appendChild(l);}}
     
     function initReveal(){var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:0.1});document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});}
     function initNavbar(){var n=document.getElementById('navbar');window.addEventListener('scroll',function(){if(window.scrollY>10)n.classList.add('scrolled');else n.classList.remove('scrolled');});}
     document.addEventListener('DOMContentLoaded',function(){
         renderMenu();
-        initLeaves(); // DIAKTIFKAN KEMBALI
+        initLeaves(); 
         initReveal();
         initNavbar();
     });
